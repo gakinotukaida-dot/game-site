@@ -1839,9 +1839,16 @@ buildGenreChips();
 // === 「無料でもらえる」横断レンズ：./data/free_promos.json を読む。無い/空/壊れ＝黙ってセクション非表示（CCU表示は無傷）。===
 // 表示は静か（根幹9）・両方A（Steam/Epic 別ブロック・混ぜない）・v1はテキストのみ（画像は将来 両ストア対称で追加）。
 function fmtShort(iso){ if(!iso) return null; const d=new Date(iso); return isNaN(d)?null:d.toLocaleString("ja-JP",{timeZone:"Asia/Tokyo",month:"numeric",day:"numeric",hour:"2-digit",minute:"2-digit"}); }
+// 閲覧時の時計で終了済みを判定する（書き出しは1日4回なので、その間に終わった配布を「配布中」に見せない）。
+// ends_at が無い・読めない項目は「終了済み」と見なさない（＝従来どおり「ストアで確認」で出す）。
+function freeEnded(it){ if(!it||!it.ends_at) return false; const d=new Date(it.ends_at); return !isNaN(d) && d.getTime()<=Date.now(); }
+// 残り24時間未満のときだけ、残り時間（切り捨て・最小1）を返す。それ以外は null（日時だけを出す）。
+function freeLeft(iso){ if(!iso) return null; const d=new Date(iso); if(isNaN(d)) return null;
+  const h=(d.getTime()-Date.now())/3600000; return (h>0 && h<24) ? Math.max(1,Math.floor(h)) : null; }
 function freeRow(it){
   const t=fmtShort(it.ends_at);
-  const ends = t ? `<span class="freeends">〜${esc(t)} まで</span>` : `<span class="freeends unknown">ストアで確認</span>`;
+  const left=freeLeft(it.ends_at);
+  const ends = t ? `<span class="freeends">〜${esc(t)} まで${left?esc(L("（あと"+left+"時間）"," ("+left+"h left)")):""}</span>` : `<span class="freeends unknown">ストアで確認</span>`;
   const name = it.url ? `<a class="freelink" href="${esc(safeUrl(it.url))}" target="_blank" rel="noopener noreferrer">${esc(it.title)}</a>` : `<span class="freelink">${esc(it.title)}</span>`;
   return `<li class="freerow">${name}<span class="chip note">0円でもらえる</span>${ends}</li>`;
 }
@@ -1855,7 +1862,7 @@ function buildFreeHtml(d){           // 純関数（DOM非依存・テスト容�
   // ストアの区切り（両方A・混ぜない）は保ったまま、Steam→Epic の順で通し番号を振って上位3件だけを表に出す。
   const flat=[];
   [["Steam",d.stores.steam],["Epic",d.stores.epic]].forEach(pair=>{
-    if(Array.isArray(pair[1])) pair[1].forEach(it=>{ if(it) flat.push({lab:pair[0],it:it}); });
+    if(Array.isArray(pair[1])) pair[1].forEach(it=>{ if(it && !freeEnded(it)) flat.push({lab:pair[0],it:it}); });
   });
   if(!flat.length) return "";        // 0件＝空文字＝節ごと出さない（呼び出し側の hidden 制御は変えない）
   const group=list=>{                // 連続する同一ストアをまとめて元の freeStoreBlock に渡す
