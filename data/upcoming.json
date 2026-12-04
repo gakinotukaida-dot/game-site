@@ -3,22 +3,22 @@
   "schema": "upcoming_v5",
   "source": "games(coming_soon/release_date) + 実測シグナル(体験版/Twitch/告知/開発元実績/ジャンル) + prelaunch_model",
   "note": "発売前の羽根予想。spike_prob=跳ね確率＝自社実績で較正したモデルの出力（参考・外れうる）。モデルが無い場合は expect のみ（実測シグナルの有無）。発売日が今日以前の作品は除外（coming_soon フラグが古い“居座り”も落とす）。",
-  "generated_at": "2026-12-04T13:56:59.472595+00:00",
+  "generated_at": "2026-12-04T23:30:40.621664+00:00",
   "model": {
     "schema": "prelaunch_model_v2",
     "readiness": "validated",
-    "base_rate": 0.033518,
-    "n_pairs": 12650,
+    "base_rate": 0.033472,
+    "n_pairs": 12727,
     "hit_threshold": 1000,
     "validation_oos": {
-      "eval_n": 3695,
-      "eval_base": 0.02977,
-      "top_decile_rate": 0.19512,
-      "top_decile_lift": 6.55,
-      "mean_prob_hit": 0.29611,
-      "mean_prob_miss": 0.0268
+      "eval_n": 3719,
+      "eval_base": 0.02985,
+      "top_decile_rate": 0.19407,
+      "top_decile_lift": 6.5,
+      "mean_prob_hit": 0.29423,
+      "mean_prob_miss": 0.02678
     },
-    "generated_at": "2026-12-04T13:54:02.711969+00:00"
+    "generated_at": "2026-12-04T23:16:52.943987+00:00"
   },
   "params": {
     "limit": 200,
@@ -27,15 +27,15 @@
       "game"
     ]
   },
-  "count": 166,
+  "count": 172,
   "rows": [
     {
       "appid": 2659460,
       "name": "Blood of Rome",
-      "release": null,
+      "release": "8 Dec, 2026",
       "release_known": false,
       "coming_soon": true,
-      "spike_prob": 0.1499,
+      "spike_prob": 0.3021,
       "expect": "high",
       "conf": "high",
       "factors": [
@@ -48,35 +48,192 @@
           "name": "demo_ccu",
           "dir": "up",
           "bucket": "mid"
+        },
+        {
+          "name": "genre",
+          "dir": "up",
+          "bucket": "hot"
         }
       ],
-      "active_signals": 2,
-      "demo_ccu": 65,
+      "active_signals": 4,
+      "demo_ccu": 96,
       "twitch_peak": null,
       "streamers": 0,
       "news_count": 5,
       "has_news": true,
-      "dev_best_peak": null,
+      "dev_best_peak": 96,
       "dev_best_reviews": null,
       "web_news": null,
       "web_views": null,
       "web_reach": null,
       "is_free": false,
-      "header_image": null,
-      "has_japanese": null,
-      "genres": [],
+      "header_image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2659460/0800d4eae4fff319e49940c3dc4f943f8f47df1e/header.jpg?t=1796407408",
+      "has_japanese": true,
+      "genres": [
+        "Action",
+        "Indie",
+        "RPG",
+        "Strategy"
+      ],
       "price": null,
       "review": null,
       "detail": {
-        "developers": [],
-        "publishers": [],
-        "genres": [],
-        "categories": [],
-        "dlc_count": null,
-        "release": null,
-        "website": null,
-        "siblings": [],
+        "developers": [
+          "Pixelatus"
+        ],
+        "publishers": [
+          "Pixelatus"
+        ],
+        "genres": [
+          "Action",
+          "Indie",
+          "RPG",
+          "Strategy"
+        ],
+        "categories": [
+          "Single-player",
+          "Multi-player",
+          "Co-op",
+          "Online Co-op",
+          "Steam Achievements",
+          "Full controller support",
+          "Adjustable Text Size"
+        ],
+        "dlc_count": 0,
+        "release": "8 Dec, 2026",
+        "website": "https://pixelatustudio.com",
+        "siblings": [
+          {
+            "appid": 5510710,
+            "name": "Blood of Rome Demo",
+            "ccu": 73
+          }
+        ],
         "price": null,
+        "review": null
+      }
+    },
+    {
+      "appid": 5006320,
+      "name": "A-Train 9 PRIME LINE",
+      "release": "9 Dec, 2026",
+      "release_known": false,
+      "coming_soon": true,
+      "spike_prob": 0.2252,
+      "expect": "high",
+      "conf": "high",
+      "factors": [
+        {
+          "name": "news_count",
+          "dir": "up",
+          "bucket": "high"
+        },
+        {
+          "name": "dev_best_reviews",
+          "dir": "up",
+          "bucket": "high"
+        },
+        {
+          "name": "genre",
+          "dir": "up",
+          "bucket": "warm"
+        }
+      ],
+      "active_signals": 4,
+      "demo_ccu": null,
+      "twitch_peak": null,
+      "streamers": 0,
+      "news_count": 4,
+      "has_news": true,
+      "dev_best_peak": 581,
+      "dev_best_reviews": 6123,
+      "web_news": null,
+      "web_views": null,
+      "web_reach": null,
+      "is_free": false,
+      "header_image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5006320/a887ad56fb795e412b92a0ae443a05a810b4b8f7/header.jpg?t=1795756090",
+      "has_japanese": true,
+      "genres": [
+        "Simulation"
+      ],
+      "price": {
+        "currency": "JPY",
+        "initial": 1848000,
+        "final": 1848000,
+        "discount_percent": 0
+      },
+      "review": null,
+      "detail": {
+        "developers": [
+          "ARTDINK"
+        ],
+        "publishers": [
+          "ARTDINK",
+          "KOMODO"
+        ],
+        "genres": [
+          "Simulation"
+        ],
+        "categories": [
+          "Single-player",
+          "Steam Achievements",
+          "Steam Workshop",
+          "Adjustable Text Size",
+          "Custom Volume Controls",
+          "Mouse Only Option",
+          "#category_playable_at_your_own_pace"
+        ],
+        "dlc_count": 0,
+        "release": "9 Dec, 2026",
+        "website": "https://www.atrain.jp/title/a9pl/",
+        "siblings": [
+          {
+            "appid": 2893570,
+            "name": "DRAGON QUEST I & II HD-2D Remake",
+            "ccu": 176
+          },
+          {
+            "appid": 2701660,
+            "name": "DRAGON QUEST III HD-2D Remake",
+            "ccu": 152
+          },
+          {
+            "appid": 1850510,
+            "name": "TRIANGLE STRATEGY",
+            "ccu": 69
+          },
+          {
+            "appid": 1685460,
+            "name": "A-Train: All Aboard! Tourism",
+            "ccu": 38
+          },
+          {
+            "appid": 3106160,
+            "name": "A-Train 9 V5.0 : Japan Train Simulator Ultimate Edition",
+            "ccu": 37
+          },
+          {
+            "appid": 492090,
+            "name": "A-Train PC Classic",
+            "ccu": 21
+          },
+          {
+            "appid": 824550,
+            "name": "SD GUNDAM BATTLE ALLIANCE",
+            "ccu": 15
+          },
+          {
+            "appid": 2447420,
+            "name": "A-Train9 TRAIN CONSTRUCTION",
+            "ccu": 12
+          }
+        ],
+        "price": {
+          "currency": "JPY",
+          "initial": 1848000,
+          "final": 1848000,
+          "discount_percent": 0
+        },
         "review": null
       }
     },
@@ -86,7 +243,7 @@
       "release": "Coming soon",
       "release_known": false,
       "coming_soon": true,
-      "spike_prob": 0.1317,
+      "spike_prob": 0.1324,
       "expect": "high",
       "conf": "high",
       "factors": [
@@ -157,127 +314,91 @@
       }
     },
     {
-      "appid": 3891160,
-      "name": "CRYMELIGHT",
-      "release": "Coming soon",
+      "appid": 5573180,
+      "name": "Acheris : Bell of the Forsaken",
+      "release": "8 Dec, 2026",
       "release_known": false,
       "coming_soon": true,
-      "spike_prob": 0.0663,
+      "spike_prob": 0.0606,
       "expect": "mid",
       "conf": "high",
       "factors": [
         {
           "name": "news_count",
           "dir": "up",
-          "bucket": "high"
-        },
-        {
-          "name": "dev_best_reviews",
-          "dir": "up",
-          "bucket": "high"
+          "bucket": "low"
         },
         {
           "name": "genre",
           "dir": "up",
-          "bucket": "warm"
+          "bucket": "hot"
+        },
+        {
+          "name": "dev_best_reviews",
+          "dir": "up",
+          "bucket": "low"
         }
       ],
-      "active_signals": 5,
-      "demo_ccu": 29,
+      "active_signals": 4,
+      "demo_ccu": null,
       "twitch_peak": null,
       "streamers": 0,
-      "news_count": 16,
+      "news_count": 2,
       "has_news": true,
-      "dev_best_peak": 618,
-      "dev_best_reviews": 1461,
+      "dev_best_peak": 1,
+      "dev_best_reviews": 126,
       "web_news": null,
       "web_views": null,
       "web_reach": null,
       "is_free": false,
-      "header_image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3891160/94a480b65a72e911aaff1914891be42832db28d9/header.jpg?t=1795070578",
+      "header_image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5573180/1576a69b6861096d9261e67553f6a9e998fee0fd/header.jpg?t=1796021090",
       "has_japanese": true,
       "genres": [
         "Action",
-        "Indie"
+        "Indie",
+        "RPG"
       ],
       "price": null,
-      "review": {
-        "positive": 0,
-        "total": 0,
-        "pct": null
-      },
+      "review": null,
       "detail": {
         "developers": [
-          "FURYU CORPORATION",
-          "Winning Entertainment Group Inc."
+          "Minami",
+          "PLAY Mephistowaltz"
         ],
         "publishers": [
-          "FURYU CORPORATION"
+          "PLAY Mephistowaltz"
         ],
         "genres": [
           "Action",
-          "Indie"
+          "Indie",
+          "RPG"
         ],
         "categories": [
           "Single-player",
           "Steam Achievements",
           "Full controller support",
-          "Camera Comfort",
           "Custom Volume Controls",
-          "Adjustable Difficulty",
-          "Gamepad Recommended"
+          "Keyboard Only Option",
+          "Mouse Only Option",
+          "#category_playable_at_your_own_pace"
         ],
-        "dlc_count": 1,
-        "release": "Coming soon",
-        "website": "https://www.cs.furyu.jp/crymelight/en/",
+        "dlc_count": 0,
+        "release": "8 Dec, 2026",
+        "website": "http://PLAYMephistowaltz.com",
         "siblings": [
           {
-            "appid": 4017880,
-            "name": "アノマリス／ANOMALITH",
-            "ccu": 44
-          },
-          {
-            "appid": 981750,
-            "name": "CRYSTAR",
-            "ccu": 28
-          },
-          {
-            "appid": 4864600,
-            "name": "CRYMELIGHT (Demo)",
-            "ccu": 14
-          },
-          {
-            "appid": 4682820,
-            "name": "ANOMALITH (Demo)",
-            "ccu": 2
-          },
-          {
-            "appid": 2288070,
-            "name": "The Ninja Saviors: Return of the Warriors",
-            "ccu": 2
-          },
-          {
-            "appid": 3406620,
-            "name": "VARLET",
-            "ccu": 2
-          },
-          {
-            "appid": 2436340,
-            "name": "ゆらぎ荘の幽奈さん 湯けむり迷宮 極み",
+            "appid": 2889460,
+            "name": "Route8",
             "ccu": 1
           },
           {
-            "appid": 4251710,
-            "name": "EXSTETRA",
+            "appid": 2728950,
+            "name": "Potty Knight Saga",
             "ccu": 1
           }
         ],
         "price": null,
-        "review": {
-          "positive": 0,
-          "total": 0,
-          "pct": null
-        }
+        "review": null
       }
     },
     {
@@ -286,7 +407,7 @@
       "release": "7 Dec, 2026",
       "release_known": false,
       "coming_soon": true,
-      "spike_prob": 0.0533,
+      "spike_prob": 0.0534,
       "expect": "mid",
       "conf": "high",
       "factors": [
@@ -358,12 +479,256 @@
       }
     },
     {
+      "appid": 4603100,
+      "name": "Asana",
+      "release": "9 Dec, 2026",
+      "release_known": false,
+      "coming_soon": true,
+      "spike_prob": 0.0534,
+      "expect": "mid",
+      "conf": "high",
+      "factors": [
+        {
+          "name": "news_count",
+          "dir": "up",
+          "bucket": "high"
+        },
+        {
+          "name": "genre",
+          "dir": "up",
+          "bucket": "warm"
+        }
+      ],
+      "active_signals": 2,
+      "demo_ccu": null,
+      "twitch_peak": null,
+      "streamers": 0,
+      "news_count": 5,
+      "has_news": true,
+      "dev_best_peak": null,
+      "dev_best_reviews": null,
+      "web_news": null,
+      "web_views": null,
+      "web_reach": null,
+      "is_free": false,
+      "header_image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4603100/78b4c36bd96ae1770154069af660992bf5670eff/header.jpg?t=1796323345",
+      "has_japanese": true,
+      "genres": [
+        "Adventure",
+        "Casual",
+        "Indie"
+      ],
+      "price": null,
+      "review": {
+        "positive": 0,
+        "total": 0,
+        "pct": null
+      },
+      "detail": {
+        "developers": [
+          "Testudo"
+        ],
+        "publishers": [
+          "Testudo"
+        ],
+        "genres": [
+          "Adventure",
+          "Casual",
+          "Indie"
+        ],
+        "categories": [
+          "Single-player",
+          "Steam Achievements",
+          "Keyboard Only Option",
+          "Mouse Only Option",
+          "Partial Controller Support",
+          "Steam Cloud",
+          "Family Sharing"
+        ],
+        "dlc_count": 0,
+        "release": "9 Dec, 2026",
+        "website": null,
+        "siblings": [],
+        "price": null,
+        "review": {
+          "positive": 0,
+          "total": 0,
+          "pct": null
+        }
+      }
+    },
+    {
+      "appid": 5058790,
+      "name": "Circuit Brakers",
+      "release": "8 Dec, 2026",
+      "release_known": false,
+      "coming_soon": true,
+      "spike_prob": 0.0534,
+      "expect": "mid",
+      "conf": "high",
+      "factors": [
+        {
+          "name": "news_count",
+          "dir": "up",
+          "bucket": "high"
+        },
+        {
+          "name": "genre",
+          "dir": "up",
+          "bucket": "warm"
+        }
+      ],
+      "active_signals": 2,
+      "demo_ccu": null,
+      "twitch_peak": null,
+      "streamers": 0,
+      "news_count": 3,
+      "has_news": true,
+      "dev_best_peak": null,
+      "dev_best_reviews": null,
+      "web_news": null,
+      "web_views": null,
+      "web_reach": null,
+      "is_free": false,
+      "header_image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5058790/7cc487b031921e9c52a273333e604a749636f8a6/header.jpg?t=1793794048",
+      "has_japanese": false,
+      "genres": [
+        "Indie",
+        "Racing"
+      ],
+      "price": null,
+      "review": {
+        "positive": 0,
+        "total": 0,
+        "pct": null
+      },
+      "detail": {
+        "developers": [
+          "Loony Code"
+        ],
+        "publishers": [
+          "Loony Code"
+        ],
+        "genres": [
+          "Indie",
+          "Racing"
+        ],
+        "categories": [
+          "Single-player",
+          "Multi-player",
+          "PvP",
+          "Online PvP",
+          "LAN PvP",
+          "Shared/Split Screen PvP",
+          "Shared/Split Screen"
+        ],
+        "dlc_count": 2,
+        "release": "8 Dec, 2026",
+        "website": "https://loonycode.wordpress.com/circuit-brakers/",
+        "siblings": [],
+        "price": null,
+        "review": {
+          "positive": 0,
+          "total": 0,
+          "pct": null
+        }
+      }
+    },
+    {
+      "appid": 5367810,
+      "name": "Blacksmith of sword master ~ IDLE ~",
+      "release": "8 Dec, 2026",
+      "release_known": false,
+      "coming_soon": true,
+      "spike_prob": 0.053,
+      "expect": "mid",
+      "conf": "high",
+      "factors": [
+        {
+          "name": "news_count",
+          "dir": "up",
+          "bucket": "low"
+        },
+        {
+          "name": "genre",
+          "dir": "up",
+          "bucket": "hot"
+        },
+        {
+          "name": "dev_best_reviews",
+          "dir": "up",
+          "bucket": "low"
+        }
+      ],
+      "active_signals": 5,
+      "demo_ccu": null,
+      "twitch_peak": null,
+      "streamers": 0,
+      "news_count": 1,
+      "has_news": true,
+      "dev_best_peak": 2,
+      "dev_best_reviews": 29,
+      "web_news": null,
+      "web_views": null,
+      "web_reach": null,
+      "is_free": true,
+      "header_image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5367810/2d60e93f3e70a3da47281b343cae1a743e1ed2b3/header.jpg?t=1794899119",
+      "has_japanese": true,
+      "genres": [
+        "Casual",
+        "Indie",
+        "RPG",
+        "Simulation",
+        "Free To Play",
+        "Early Access"
+      ],
+      "price": null,
+      "review": null,
+      "detail": {
+        "developers": [
+          "MAF Studio"
+        ],
+        "publishers": [
+          "Naddic Games"
+        ],
+        "genres": [
+          "Casual",
+          "Indie",
+          "RPG",
+          "Simulation",
+          "Free To Play",
+          "Early Access"
+        ],
+        "categories": [
+          "Single-player",
+          "Steam Achievements",
+          "In-App Purchases",
+          "Custom Volume Controls",
+          "Mouse Only Option",
+          "#category_playable_at_your_own_pace",
+          "Playable without Timed Input"
+        ],
+        "dlc_count": 0,
+        "release": "8 Dec, 2026",
+        "website": null,
+        "siblings": [
+          {
+            "appid": 1343350,
+            "name": "ACE:Alice Card Episode",
+            "ccu": 1
+          }
+        ],
+        "price": null,
+        "review": null
+      }
+    },
+    {
       "appid": 4085100,
       "name": "Ashes of Midgard",
       "release": "Coming soon",
       "release_known": false,
       "coming_soon": true,
-      "spike_prob": 0.0529,
+      "spike_prob": 0.0528,
       "expect": "mid",
       "conf": "high",
       "factors": [
@@ -444,7 +809,7 @@
       "release": "7 Dec, 2026",
       "release_known": false,
       "coming_soon": true,
-      "spike_prob": 0.0529,
+      "spike_prob": 0.0528,
       "expect": "mid",
       "conf": "high",
       "factors": [
@@ -510,12 +875,89 @@
       }
     },
     {
+      "appid": 4238660,
+      "name": "Braveforce: The Lost Dominion of the Void",
+      "release": "9 Dec, 2026",
+      "release_known": false,
+      "coming_soon": true,
+      "spike_prob": 0.0528,
+      "expect": "mid",
+      "conf": "high",
+      "factors": [
+        {
+          "name": "news_count",
+          "dir": "up",
+          "bucket": "low"
+        },
+        {
+          "name": "genre",
+          "dir": "up",
+          "bucket": "hot"
+        }
+      ],
+      "active_signals": 2,
+      "demo_ccu": null,
+      "twitch_peak": null,
+      "streamers": 0,
+      "news_count": 1,
+      "has_news": true,
+      "dev_best_peak": null,
+      "dev_best_reviews": null,
+      "web_news": null,
+      "web_views": null,
+      "web_reach": null,
+      "is_free": false,
+      "header_image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4238660/6d24a2b4773457b5762d9e405944fa0115efb668/header.jpg?t=1794925074",
+      "has_japanese": true,
+      "genres": [
+        "Indie",
+        "RPG"
+      ],
+      "price": null,
+      "review": {
+        "positive": 0,
+        "total": 0,
+        "pct": null
+      },
+      "detail": {
+        "developers": [
+          "GamingImomushi"
+        ],
+        "publishers": [
+          "GamingImomushi"
+        ],
+        "genres": [
+          "Indie",
+          "RPG"
+        ],
+        "categories": [
+          "Single-player",
+          "Full controller support",
+          "Custom Volume Controls",
+          "Keyboard Only Option",
+          "#category_playable_at_your_own_pace",
+          "Playable without Timed Input",
+          "Save Anytime"
+        ],
+        "dlc_count": 1,
+        "release": "9 Dec, 2026",
+        "website": null,
+        "siblings": [],
+        "price": null,
+        "review": {
+          "positive": 0,
+          "total": 0,
+          "pct": null
+        }
+      }
+    },
+    {
       "appid": 5007890,
       "name": "CHAINSPIRE",
       "release": "2026",
       "release_known": false,
       "coming_soon": true,
-      "spike_prob": 0.0529,
+      "spike_prob": 0.0528,
       "expect": "mid",
       "conf": "high",
       "factors": [
@@ -604,166 +1046,12 @@
       }
     },
     {
-      "appid": 5006320,
-      "name": "A-Train 9 PRIME LINE",
-      "release": null,
-      "release_known": false,
-      "coming_soon": true,
-      "spike_prob": 0.0475,
-      "expect": "low",
-      "conf": "mid",
-      "factors": [
-        {
-          "name": "news_count",
-          "dir": "up",
-          "bucket": "high"
-        }
-      ],
-      "active_signals": 1,
-      "demo_ccu": null,
-      "twitch_peak": null,
-      "streamers": 0,
-      "news_count": 4,
-      "has_news": true,
-      "dev_best_peak": null,
-      "dev_best_reviews": null,
-      "web_news": null,
-      "web_views": null,
-      "web_reach": null,
-      "is_free": false,
-      "header_image": null,
-      "has_japanese": null,
-      "genres": [],
-      "price": null,
-      "review": null,
-      "detail": {
-        "developers": [],
-        "publishers": [],
-        "genres": [],
-        "categories": [],
-        "dlc_count": null,
-        "release": null,
-        "website": null,
-        "siblings": [],
-        "price": null,
-        "review": null
-      }
-    },
-    {
-      "appid": 4603100,
-      "name": "Asana",
-      "release": null,
-      "release_known": false,
-      "coming_soon": true,
-      "spike_prob": 0.0475,
-      "expect": "low",
-      "conf": "mid",
-      "factors": [
-        {
-          "name": "news_count",
-          "dir": "up",
-          "bucket": "high"
-        }
-      ],
-      "active_signals": 1,
-      "demo_ccu": null,
-      "twitch_peak": null,
-      "streamers": 0,
-      "news_count": 5,
-      "has_news": true,
-      "dev_best_peak": null,
-      "dev_best_reviews": null,
-      "web_news": null,
-      "web_views": null,
-      "web_reach": null,
-      "is_free": false,
-      "header_image": null,
-      "has_japanese": null,
-      "genres": [],
-      "price": null,
-      "review": {
-        "positive": 0,
-        "total": 0,
-        "pct": null
-      },
-      "detail": {
-        "developers": [],
-        "publishers": [],
-        "genres": [],
-        "categories": [],
-        "dlc_count": null,
-        "release": null,
-        "website": null,
-        "siblings": [],
-        "price": null,
-        "review": {
-          "positive": 0,
-          "total": 0,
-          "pct": null
-        }
-      }
-    },
-    {
-      "appid": 5058790,
-      "name": "Circuit Brakers",
-      "release": null,
-      "release_known": false,
-      "coming_soon": true,
-      "spike_prob": 0.0475,
-      "expect": "low",
-      "conf": "mid",
-      "factors": [
-        {
-          "name": "news_count",
-          "dir": "up",
-          "bucket": "high"
-        }
-      ],
-      "active_signals": 1,
-      "demo_ccu": null,
-      "twitch_peak": null,
-      "streamers": 0,
-      "news_count": 3,
-      "has_news": true,
-      "dev_best_peak": null,
-      "dev_best_reviews": null,
-      "web_news": null,
-      "web_views": null,
-      "web_reach": null,
-      "is_free": false,
-      "header_image": null,
-      "has_japanese": null,
-      "genres": [],
-      "price": null,
-      "review": {
-        "positive": 0,
-        "total": 0,
-        "pct": null
-      },
-      "detail": {
-        "developers": [],
-        "publishers": [],
-        "genres": [],
-        "categories": [],
-        "dlc_count": null,
-        "release": null,
-        "website": null,
-        "siblings": [],
-        "price": null,
-        "review": {
-          "positive": 0,
-          "total": 0,
-          "pct": null
-        }
-      }
-    },
-    {
       "appid": 3369220,
       "name": "BitBeasts",
       "release": "To be announced",
       "release_known": false,
       "coming_soon": true,
-      "spike_prob": 0.0435,
+      "spike_prob": 0.0436,
       "expect": "low",
       "conf": "high",
       "factors": [
@@ -846,12 +1134,221 @@
       }
     },
     {
+      "appid": 4136150,
+      "name": "Caster Crew",
+      "release": "Coming soon",
+      "release_known": false,
+      "coming_soon": true,
+      "spike_prob": 0.0295,
+      "expect": "low",
+      "conf": "high",
+      "factors": [
+        {
+          "name": "news_count",
+          "dir": "up",
+          "bucket": "high"
+        },
+        {
+          "name": "genre",
+          "dir": "up",
+          "bucket": "hot"
+        }
+      ],
+      "active_signals": 4,
+      "demo_ccu": 2,
+      "twitch_peak": null,
+      "streamers": 0,
+      "news_count": 9,
+      "has_news": true,
+      "dev_best_peak": 2,
+      "dev_best_reviews": null,
+      "web_news": null,
+      "web_views": null,
+      "web_reach": null,
+      "is_free": false,
+      "header_image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4136150/325dfae268145990b8de8d72edd5bcb109aca8a8/header.jpg?t=1796061617",
+      "has_japanese": true,
+      "genres": [
+        "Action",
+        "Indie",
+        "RPG",
+        "Early Access"
+      ],
+      "price": null,
+      "review": {
+        "positive": 0,
+        "total": 0,
+        "pct": null
+      },
+      "detail": {
+        "developers": [
+          "Meeiron Studio",
+          "-KaSiDid-",
+          "Ploparov"
+        ],
+        "publishers": [
+          "Meeiron Studio"
+        ],
+        "genres": [
+          "Action",
+          "Indie",
+          "RPG",
+          "Early Access"
+        ],
+        "categories": [
+          "Single-player",
+          "Multi-player",
+          "Co-op",
+          "Online Co-op",
+          "Family Sharing"
+        ],
+        "dlc_count": 1,
+        "release": "Coming soon",
+        "website": null,
+        "siblings": [
+          {
+            "appid": 5241170,
+            "name": "Caster Crew Demo",
+            "ccu": 1
+          }
+        ],
+        "price": null,
+        "review": {
+          "positive": 0,
+          "total": 0,
+          "pct": null
+        }
+      }
+    },
+    {
+      "appid": 3820000,
+      "name": "BOT.VINNIK Chess Masters Academy",
+      "release": "8 Dec, 2026",
+      "release_known": false,
+      "coming_soon": true,
+      "spike_prob": 0.0233,
+      "expect": "low",
+      "conf": "high",
+      "factors": [
+        {
+          "name": "news_count",
+          "dir": "up",
+          "bucket": "low"
+        },
+        {
+          "name": "dev_best_reviews",
+          "dir": "up",
+          "bucket": "low"
+        },
+        {
+          "name": "genre",
+          "dir": "up",
+          "bucket": "warm"
+        }
+      ],
+      "active_signals": 4,
+      "demo_ccu": null,
+      "twitch_peak": null,
+      "streamers": 0,
+      "news_count": 2,
+      "has_news": true,
+      "dev_best_peak": 2,
+      "dev_best_reviews": 128,
+      "web_news": null,
+      "web_views": null,
+      "web_reach": null,
+      "is_free": false,
+      "header_image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3820000/304727d13a2068b02f9d5f231ee7fee3df348542/header.jpg?t=1795529253",
+      "has_japanese": true,
+      "genres": [
+        "Casual",
+        "Indie",
+        "Sports",
+        "Strategy"
+      ],
+      "price": null,
+      "review": {
+        "positive": 0,
+        "total": 0,
+        "pct": null
+      },
+      "detail": {
+        "developers": [
+          "Deep Green Games"
+        ],
+        "publishers": [
+          "Deep Green Games"
+        ],
+        "genres": [
+          "Casual",
+          "Indie",
+          "Sports",
+          "Strategy"
+        ],
+        "categories": [
+          "Single-player",
+          "Steam Achievements",
+          "Adjustable Text Size",
+          "Color Alternatives",
+          "Mouse Only Option",
+          "#category_playable_at_your_own_pace",
+          "Playable without Timed Input"
+        ],
+        "dlc_count": 0,
+        "release": "8 Dec, 2026",
+        "website": null,
+        "siblings": [
+          {
+            "appid": 1339900,
+            "name": "BOT.vinnik Chess: Combination Lessons",
+            "ccu": 2
+          },
+          {
+            "appid": 4219330,
+            "name": "BOT.vinnik Chess: Legendary Queens",
+            "ccu": 1
+          },
+          {
+            "appid": 4263370,
+            "name": "BOT.vinnik Chess: USSR vs the World",
+            "ccu": 1
+          },
+          {
+            "appid": 2016540,
+            "name": "Chess Pills",
+            "ccu": 1
+          },
+          {
+            "appid": 1711190,
+            "name": "BOT.vinnik Chess: Early USSR Championships",
+            "ccu": 1
+          },
+          {
+            "appid": 1395540,
+            "name": "BOT.vinnik Chess: Winning Patterns",
+            "ccu": 1
+          },
+          {
+            "appid": 1493840,
+            "name": "BOT.vinnik Chess: Opening Traps",
+            "ccu": 1
+          }
+        ],
+        "price": null,
+        "review": {
+          "positive": 0,
+          "total": 0,
+          "pct": null
+        }
+      }
+    },
+    {
       "appid": 5567200,
       "name": "1000 Milliarden Dollar - Kohle und Stahl",
       "release": "Coming soon",
       "release_known": false,
       "coming_soon": true,
-      "spike_prob": 0.0203,
+      "spike_prob": 0.0202,
       "expect": "low",
       "conf": "high",
       "factors": [
@@ -915,7 +1412,7 @@
       "release": "6 Dec, 2026",
       "release_known": false,
       "coming_soon": true,
-      "spike_prob": 0.0203,
+      "spike_prob": 0.0202,
       "expect": "low",
       "conf": "high",
       "factors": [
@@ -980,7 +1477,7 @@
       "release": "8 Dec, 2026",
       "release_known": false,
       "coming_soon": true,
-      "spike_prob": 0.0203,
+      "spike_prob": 0.0202,
       "expect": "low",
       "conf": "high",
       "factors": [
@@ -1051,7 +1548,7 @@
       "release": "To be announced",
       "release_known": false,
       "coming_soon": true,
-      "spike_prob": 0.0203,
+      "spike_prob": 0.0202,
       "expect": "low",
       "conf": "high",
       "factors": [
@@ -1125,7 +1622,7 @@
       "release": "Coming soon",
       "release_known": false,
       "coming_soon": true,
-      "spike_prob": 0.0203,
+      "spike_prob": 0.0202,
       "expect": "low",
       "conf": "high",
       "factors": [
@@ -1198,12 +1695,89 @@
       }
     },
     {
+      "appid": 4868800,
+      "name": "Abyss Haul",
+      "release": "9 Dec, 2026",
+      "release_known": false,
+      "coming_soon": true,
+      "spike_prob": 0.0202,
+      "expect": "low",
+      "conf": "high",
+      "factors": [
+        {
+          "name": "news_count",
+          "dir": "up",
+          "bucket": "low"
+        },
+        {
+          "name": "genre",
+          "dir": "up",
+          "bucket": "warm"
+        }
+      ],
+      "active_signals": 2,
+      "demo_ccu": null,
+      "twitch_peak": null,
+      "streamers": 0,
+      "news_count": 2,
+      "has_news": true,
+      "dev_best_peak": null,
+      "dev_best_reviews": null,
+      "web_news": null,
+      "web_views": null,
+      "web_reach": null,
+      "is_free": false,
+      "header_image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4868800/01bef5bf44016a842a6c7bba3e584a3c515a0fc5/header.jpg?t=1796138762",
+      "has_japanese": true,
+      "genres": [
+        "Casual",
+        "Indie",
+        "Simulation"
+      ],
+      "price": null,
+      "review": {
+        "positive": 0,
+        "total": 0,
+        "pct": null
+      },
+      "detail": {
+        "developers": [
+          "ArtlogicGames"
+        ],
+        "publishers": [
+          "ArtlogicGames",
+          "Zero Stress"
+        ],
+        "genres": [
+          "Casual",
+          "Indie",
+          "Simulation"
+        ],
+        "categories": [
+          "Single-player",
+          "Steam Achievements",
+          "Steam Cloud",
+          "Family Sharing"
+        ],
+        "dlc_count": 1,
+        "release": "9 Dec, 2026",
+        "website": "https://imx.gg/abyss-haul",
+        "siblings": [],
+        "price": null,
+        "review": {
+          "positive": 0,
+          "total": 0,
+          "pct": null
+        }
+      }
+    },
+    {
       "appid": 4016100,
       "name": "Alien War One",
       "release": "January 2027",
       "release_known": false,
       "coming_soon": true,
-      "spike_prob": 0.0203,
+      "spike_prob": 0.0202,
       "expect": "low",
       "conf": "high",
       "factors": [
@@ -1277,7 +1851,7 @@
       "release": "Q4 2026",
       "release_known": false,
       "coming_soon": true,
-      "spike_prob": 0.0203,
+      "spike_prob": 0.0202,
       "expect": "low",
       "conf": "high",
       "factors": [
@@ -1345,12 +1919,91 @@
       }
     },
     {
+      "appid": 2139330,
+      "name": "Auto Immune",
+      "release": "7 Dec, 2026",
+      "release_known": false,
+      "coming_soon": true,
+      "spike_prob": 0.0202,
+      "expect": "low",
+      "conf": "high",
+      "factors": [
+        {
+          "name": "news_count",
+          "dir": "up",
+          "bucket": "low"
+        },
+        {
+          "name": "genre",
+          "dir": "up",
+          "bucket": "warm"
+        }
+      ],
+      "active_signals": 2,
+      "demo_ccu": null,
+      "twitch_peak": null,
+      "streamers": 0,
+      "news_count": 2,
+      "has_news": true,
+      "dev_best_peak": null,
+      "dev_best_reviews": null,
+      "web_news": null,
+      "web_views": null,
+      "web_reach": null,
+      "is_free": false,
+      "header_image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2139330/0a5962e6ac4675326019aa2f72de887d71b6c5cc/header.jpg?t=1796056839",
+      "has_japanese": false,
+      "genres": [
+        "Casual",
+        "Strategy",
+        "Early Access"
+      ],
+      "price": null,
+      "review": {
+        "positive": 0,
+        "total": 0,
+        "pct": null
+      },
+      "detail": {
+        "developers": [
+          "Distant Signal Games"
+        ],
+        "publishers": [
+          "Distant Signal Games"
+        ],
+        "genres": [
+          "Casual",
+          "Strategy",
+          "Early Access"
+        ],
+        "categories": [
+          "Single-player",
+          "Multi-player",
+          "PvP",
+          "Online PvP",
+          "Steam Achievements",
+          "Camera Comfort",
+          "Custom Volume Controls"
+        ],
+        "dlc_count": 1,
+        "release": "7 Dec, 2026",
+        "website": null,
+        "siblings": [],
+        "price": null,
+        "review": {
+          "positive": 0,
+          "total": 0,
+          "pct": null
+        }
+      }
+    },
+    {
       "appid": 4502760,
       "name": "Beeline",
       "release": "6 Dec, 2026",
       "release_known": false,
       "coming_soon": true,
-      "spike_prob": 0.0203,
+      "spike_prob": 0.0202,
       "expect": "low",
       "conf": "high",
       "factors": [
@@ -1427,7 +2080,7 @@
       "release": "7 Dec, 2026",
       "release_known": false,
       "coming_soon": true,
-      "spike_prob": 0.0203,
+      "spike_prob": 0.0202,
       "expect": "low",
       "conf": "high",
       "factors": [
@@ -1503,384 +2156,27 @@
       }
     },
     {
-      "appid": 4868800,
-      "name": "Abyss Haul",
-      "release": null,
-      "release_known": false,
-      "coming_soon": true,
-      "spike_prob": 0.018,
-      "expect": "low",
-      "conf": "mid",
-      "factors": [
-        {
-          "name": "news_count",
-          "dir": "up",
-          "bucket": "low"
-        }
-      ],
-      "active_signals": 1,
-      "demo_ccu": null,
-      "twitch_peak": null,
-      "streamers": 0,
-      "news_count": 2,
-      "has_news": true,
-      "dev_best_peak": null,
-      "dev_best_reviews": null,
-      "web_news": null,
-      "web_views": null,
-      "web_reach": null,
-      "is_free": false,
-      "header_image": null,
-      "has_japanese": null,
-      "genres": [],
-      "price": null,
-      "review": {
-        "positive": 0,
-        "total": 0,
-        "pct": null
-      },
-      "detail": {
-        "developers": [],
-        "publishers": [],
-        "genres": [],
-        "categories": [],
-        "dlc_count": null,
-        "release": null,
-        "website": null,
-        "siblings": [],
-        "price": null,
-        "review": {
-          "positive": 0,
-          "total": 0,
-          "pct": null
-        }
-      }
-    },
-    {
-      "appid": 5573180,
-      "name": "Acheris : Bell of the Forsaken",
-      "release": null,
-      "release_known": false,
-      "coming_soon": true,
-      "spike_prob": 0.018,
-      "expect": "low",
-      "conf": "mid",
-      "factors": [
-        {
-          "name": "news_count",
-          "dir": "up",
-          "bucket": "low"
-        }
-      ],
-      "active_signals": 1,
-      "demo_ccu": null,
-      "twitch_peak": null,
-      "streamers": 0,
-      "news_count": 2,
-      "has_news": true,
-      "dev_best_peak": null,
-      "dev_best_reviews": null,
-      "web_news": null,
-      "web_views": null,
-      "web_reach": null,
-      "is_free": false,
-      "header_image": null,
-      "has_japanese": null,
-      "genres": [],
-      "price": null,
-      "review": null,
-      "detail": {
-        "developers": [],
-        "publishers": [],
-        "genres": [],
-        "categories": [],
-        "dlc_count": null,
-        "release": null,
-        "website": null,
-        "siblings": [],
-        "price": null,
-        "review": null
-      }
-    },
-    {
-      "appid": 3437190,
-      "name": "Always With You: Meow & Mystery",
-      "release": null,
-      "release_known": false,
-      "coming_soon": true,
-      "spike_prob": 0.018,
-      "expect": "low",
-      "conf": "mid",
-      "factors": [
-        {
-          "name": "news_count",
-          "dir": "up",
-          "bucket": "low"
-        }
-      ],
-      "active_signals": 1,
-      "demo_ccu": null,
-      "twitch_peak": null,
-      "streamers": 0,
-      "news_count": 2,
-      "has_news": true,
-      "dev_best_peak": null,
-      "dev_best_reviews": null,
-      "web_news": null,
-      "web_views": null,
-      "web_reach": null,
-      "is_free": false,
-      "header_image": null,
-      "has_japanese": null,
-      "genres": [],
-      "price": null,
-      "review": {
-        "positive": 0,
-        "total": 0,
-        "pct": null
-      },
-      "detail": {
-        "developers": [],
-        "publishers": [],
-        "genres": [],
-        "categories": [],
-        "dlc_count": null,
-        "release": null,
-        "website": null,
-        "siblings": [],
-        "price": null,
-        "review": {
-          "positive": 0,
-          "total": 0,
-          "pct": null
-        }
-      }
-    },
-    {
-      "appid": 2139330,
-      "name": "Auto Immune",
-      "release": null,
-      "release_known": false,
-      "coming_soon": true,
-      "spike_prob": 0.018,
-      "expect": "low",
-      "conf": "mid",
-      "factors": [
-        {
-          "name": "news_count",
-          "dir": "up",
-          "bucket": "low"
-        }
-      ],
-      "active_signals": 1,
-      "demo_ccu": null,
-      "twitch_peak": null,
-      "streamers": 0,
-      "news_count": 2,
-      "has_news": true,
-      "dev_best_peak": null,
-      "dev_best_reviews": null,
-      "web_news": null,
-      "web_views": null,
-      "web_reach": null,
-      "is_free": false,
-      "header_image": null,
-      "has_japanese": null,
-      "genres": [],
-      "price": null,
-      "review": {
-        "positive": 0,
-        "total": 0,
-        "pct": null
-      },
-      "detail": {
-        "developers": [],
-        "publishers": [],
-        "genres": [],
-        "categories": [],
-        "dlc_count": null,
-        "release": null,
-        "website": null,
-        "siblings": [],
-        "price": null,
-        "review": {
-          "positive": 0,
-          "total": 0,
-          "pct": null
-        }
-      }
-    },
-    {
-      "appid": 3820000,
-      "name": "BOT.VINNIK Chess Masters Academy",
-      "release": null,
-      "release_known": false,
-      "coming_soon": true,
-      "spike_prob": 0.018,
-      "expect": "low",
-      "conf": "mid",
-      "factors": [
-        {
-          "name": "news_count",
-          "dir": "up",
-          "bucket": "low"
-        }
-      ],
-      "active_signals": 1,
-      "demo_ccu": null,
-      "twitch_peak": null,
-      "streamers": 0,
-      "news_count": 2,
-      "has_news": true,
-      "dev_best_peak": null,
-      "dev_best_reviews": null,
-      "web_news": null,
-      "web_views": null,
-      "web_reach": null,
-      "is_free": false,
-      "header_image": null,
-      "has_japanese": null,
-      "genres": [],
-      "price": null,
-      "review": {
-        "positive": 0,
-        "total": 0,
-        "pct": null
-      },
-      "detail": {
-        "developers": [],
-        "publishers": [],
-        "genres": [],
-        "categories": [],
-        "dlc_count": null,
-        "release": null,
-        "website": null,
-        "siblings": [],
-        "price": null,
-        "review": {
-          "positive": 0,
-          "total": 0,
-          "pct": null
-        }
-      }
-    },
-    {
-      "appid": 5367810,
-      "name": "Blacksmith of sword master ~ IDLE ~",
-      "release": null,
-      "release_known": false,
-      "coming_soon": true,
-      "spike_prob": 0.018,
-      "expect": "low",
-      "conf": "mid",
-      "factors": [
-        {
-          "name": "news_count",
-          "dir": "up",
-          "bucket": "low"
-        }
-      ],
-      "active_signals": 1,
-      "demo_ccu": null,
-      "twitch_peak": null,
-      "streamers": 0,
-      "news_count": 1,
-      "has_news": true,
-      "dev_best_peak": null,
-      "dev_best_reviews": null,
-      "web_news": null,
-      "web_views": null,
-      "web_reach": null,
-      "is_free": false,
-      "header_image": null,
-      "has_japanese": null,
-      "genres": [],
-      "price": null,
-      "review": null,
-      "detail": {
-        "developers": [],
-        "publishers": [],
-        "genres": [],
-        "categories": [],
-        "dlc_count": null,
-        "release": null,
-        "website": null,
-        "siblings": [],
-        "price": null,
-        "review": null
-      }
-    },
-    {
-      "appid": 4238660,
-      "name": "Braveforce: The Lost Dominion of the Void",
-      "release": null,
-      "release_known": false,
-      "coming_soon": true,
-      "spike_prob": 0.018,
-      "expect": "low",
-      "conf": "mid",
-      "factors": [
-        {
-          "name": "news_count",
-          "dir": "up",
-          "bucket": "low"
-        }
-      ],
-      "active_signals": 1,
-      "demo_ccu": null,
-      "twitch_peak": null,
-      "streamers": 0,
-      "news_count": 1,
-      "has_news": true,
-      "dev_best_peak": null,
-      "dev_best_reviews": null,
-      "web_news": null,
-      "web_views": null,
-      "web_reach": null,
-      "is_free": false,
-      "header_image": null,
-      "has_japanese": null,
-      "genres": [],
-      "price": null,
-      "review": {
-        "positive": 0,
-        "total": 0,
-        "pct": null
-      },
-      "detail": {
-        "developers": [],
-        "publishers": [],
-        "genres": [],
-        "categories": [],
-        "dlc_count": null,
-        "release": null,
-        "website": null,
-        "siblings": [],
-        "price": null,
-        "review": {
-          "positive": 0,
-          "total": 0,
-          "pct": null
-        }
-      }
-    },
-    {
       "appid": 5381380,
       "name": "Chad Billionaire",
-      "release": null,
+      "release": "8 Dec, 2026",
       "release_known": false,
       "coming_soon": true,
-      "spike_prob": 0.018,
+      "spike_prob": 0.0202,
       "expect": "low",
-      "conf": "mid",
+      "conf": "high",
       "factors": [
         {
           "name": "news_count",
           "dir": "up",
           "bucket": "low"
+        },
+        {
+          "name": "genre",
+          "dir": "up",
+          "bucket": "warm"
         }
       ],
-      "active_signals": 1,
+      "active_signals": 2,
       "demo_ccu": null,
       "twitch_peak": null,
       "streamers": 0,
@@ -1892,19 +2188,38 @@
       "web_views": null,
       "web_reach": null,
       "is_free": false,
-      "header_image": null,
-      "has_japanese": null,
-      "genres": [],
+      "header_image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5381380/213acf73a38d3d98bc93be56e1c268e66df290bf/header.jpg?t=1795371266",
+      "has_japanese": false,
+      "genres": [
+        "Casual",
+        "Indie",
+        "Simulation",
+        "Strategy"
+      ],
       "price": null,
       "review": null,
       "detail": {
-        "developers": [],
-        "publishers": [],
-        "genres": [],
-        "categories": [],
-        "dlc_count": null,
-        "release": null,
-        "website": null,
+        "developers": [
+          "Dynomega Studios"
+        ],
+        "publishers": [
+          "Dynomega Studios"
+        ],
+        "genres": [
+          "Casual",
+          "Indie",
+          "Simulation",
+          "Strategy"
+        ],
+        "categories": [
+          "Single-player",
+          "Steam Achievements",
+          "Steam Cloud",
+          "Family Sharing"
+        ],
+        "dlc_count": 0,
+        "release": "8 Dec, 2026",
+        "website": "https://chadbillionaire.com/",
         "siblings": [],
         "price": null,
         "review": null
@@ -1913,20 +2228,25 @@
     {
       "appid": 5265640,
       "name": "Click or Wait",
-      "release": null,
+      "release": "8 Dec, 2026",
       "release_known": false,
       "coming_soon": true,
-      "spike_prob": 0.018,
+      "spike_prob": 0.0202,
       "expect": "low",
-      "conf": "mid",
+      "conf": "high",
       "factors": [
         {
           "name": "news_count",
           "dir": "up",
           "bucket": "low"
+        },
+        {
+          "name": "genre",
+          "dir": "up",
+          "bucket": "warm"
         }
       ],
-      "active_signals": 1,
+      "active_signals": 2,
       "demo_ccu": null,
       "twitch_peak": null,
       "streamers": 0,
@@ -1938,18 +2258,38 @@
       "web_views": null,
       "web_reach": null,
       "is_free": false,
-      "header_image": null,
-      "has_japanese": null,
-      "genres": [],
+      "header_image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5265640/ae7ff82e1588cc497ee261eae1e1271ae1337a77/header.jpg?t=1793537464",
+      "has_japanese": false,
+      "genres": [
+        "Casual",
+        "Indie",
+        "Simulation"
+      ],
       "price": null,
       "review": null,
       "detail": {
-        "developers": [],
-        "publishers": [],
-        "genres": [],
-        "categories": [],
-        "dlc_count": null,
-        "release": null,
+        "developers": [
+          "Joachim Regel"
+        ],
+        "publishers": [
+          "Joachim Regel Interactive"
+        ],
+        "genres": [
+          "Casual",
+          "Indie",
+          "Simulation"
+        ],
+        "categories": [
+          "Single-player",
+          "Steam Achievements",
+          "Custom Volume Controls",
+          "Mouse Only Option",
+          "Playable without Timed Input",
+          "Save Anytime",
+          "Touch Only Option"
+        ],
+        "dlc_count": 0,
+        "release": "8 Dec, 2026",
         "website": null,
         "siblings": [],
         "price": null,
@@ -1962,7 +2302,7 @@
       "release": "Coming soon",
       "release_known": false,
       "coming_soon": true,
-      "spike_prob": 0.0165,
+      "spike_prob": 0.0168,
       "expect": "low",
       "conf": "high",
       "factors": [
@@ -2042,7 +2382,7 @@
       "release": "Coming soon",
       "release_known": false,
       "coming_soon": true,
-      "spike_prob": 0.0163,
+      "spike_prob": 0.0165,
       "expect": "low",
       "conf": "high",
       "factors": [
@@ -2164,7 +2504,7 @@
       "release": "Coming soon",
       "release_known": false,
       "coming_soon": true,
-      "spike_prob": 0.0163,
+      "spike_prob": 0.0165,
       "expect": "low",
       "conf": "high",
       "factors": [
@@ -2245,7 +2585,7 @@
       "release": "Coming soon",
       "release_known": false,
       "coming_soon": true,
-      "spike_prob": 0.016,
+      "spike_prob": 0.0158,
       "expect": "low",
       "conf": "high",
       "factors": [
@@ -2335,7 +2675,7 @@
       "release": "Coming soon",
       "release_known": false,
       "coming_soon": true,
-      "spike_prob": 0.0152,
+      "spike_prob": 0.0154,
       "expect": "low",
       "conf": "high",
       "factors": [
@@ -2412,7 +2752,7 @@
       "release": "Coming soon",
       "release_known": false,
       "coming_soon": true,
-      "spike_prob": 0.0152,
+      "spike_prob": 0.0154,
       "expect": "low",
       "conf": "high",
       "factors": [
@@ -2489,7 +2829,7 @@
       "release": "6 Dec, 2026",
       "release_known": false,
       "coming_soon": true,
-      "spike_prob": 0.0151,
+      "spike_prob": 0.0146,
       "expect": "low",
       "conf": "high",
       "factors": [
@@ -2510,7 +2850,7 @@
         }
       ],
       "active_signals": 5,
-      "demo_ccu": 15,
+      "demo_ccu": 18,
       "twitch_peak": null,
       "streamers": 0,
       "news_count": 1,
@@ -2564,11 +2904,222 @@
             "ccu": 22
           },
           {
+            "appid": 4466460,
+            "name": "Oomi’s Nook (Demo)",
+            "ccu": 18
+          },
+          {
             "appid": 2543170,
             "name": "Turlock Holmes (Demo)",
             "ccu": 3
           }
         ],
+        "price": null,
+        "review": {
+          "positive": 0,
+          "total": 0,
+          "pct": null
+        }
+      }
+    },
+    {
+      "appid": 3954930,
+      "name": "10 calls",
+      "release": "Coming soon",
+      "release_known": false,
+      "coming_soon": true,
+      "spike_prob": 0.0143,
+      "expect": "low",
+      "conf": "mid",
+      "factors": [
+        {
+          "name": "genre",
+          "dir": "up",
+          "bucket": "hot"
+        }
+      ],
+      "active_signals": 1,
+      "demo_ccu": null,
+      "twitch_peak": null,
+      "streamers": 0,
+      "news_count": 0,
+      "has_news": false,
+      "dev_best_peak": null,
+      "dev_best_reviews": null,
+      "web_news": null,
+      "web_views": null,
+      "web_reach": null,
+      "is_free": false,
+      "header_image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3954930/0f3f720e3aed2959fba83f9e26d048d163216ab2/header.jpg?t=1793799654",
+      "has_japanese": true,
+      "genres": [
+        "Action",
+        "Indie",
+        "Massively Multiplayer"
+      ],
+      "price": null,
+      "review": null,
+      "detail": {
+        "developers": [
+          "QuadCom Interractive"
+        ],
+        "publishers": [
+          "Brightika, Inc."
+        ],
+        "genres": [
+          "Action",
+          "Indie",
+          "Massively Multiplayer"
+        ],
+        "categories": [
+          "Single-player",
+          "Multi-player",
+          "PvP",
+          "Online PvP",
+          "Co-op",
+          "Online Co-op",
+          "Custom Volume Controls"
+        ],
+        "dlc_count": 0,
+        "release": "Coming soon",
+        "website": null,
+        "siblings": [],
+        "price": null,
+        "review": null
+      }
+    },
+    {
+      "appid": 5562520,
+      "name": "7 Eclipsed Fates",
+      "release": "Coming soon",
+      "release_known": false,
+      "coming_soon": true,
+      "spike_prob": 0.0143,
+      "expect": "low",
+      "conf": "mid",
+      "factors": [
+        {
+          "name": "genre",
+          "dir": "up",
+          "bucket": "hot"
+        }
+      ],
+      "active_signals": 1,
+      "demo_ccu": null,
+      "twitch_peak": null,
+      "streamers": 0,
+      "news_count": 0,
+      "has_news": false,
+      "dev_best_peak": null,
+      "dev_best_reviews": null,
+      "web_news": null,
+      "web_views": null,
+      "web_reach": null,
+      "is_free": false,
+      "header_image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5562520/99c0fb72c305ea0191b6c155e105c091059ed75f/header.jpg?t=1795290200",
+      "has_japanese": true,
+      "genres": [
+        "Adventure",
+        "Indie",
+        "RPG",
+        "Strategy"
+      ],
+      "price": null,
+      "review": null,
+      "detail": {
+        "developers": [
+          "Blue7ravis"
+        ],
+        "publishers": [
+          "Blue7ravis"
+        ],
+        "genres": [
+          "Adventure",
+          "Indie",
+          "RPG",
+          "Strategy"
+        ],
+        "categories": [
+          "Single-player",
+          "Family Sharing"
+        ],
+        "dlc_count": 0,
+        "release": "Coming soon",
+        "website": null,
+        "siblings": [],
+        "price": null,
+        "review": null
+      }
+    },
+    {
+      "appid": 4121780,
+      "name": "AI守护天使 AI Eternal Companion",
+      "release": "Coming soon",
+      "release_known": false,
+      "coming_soon": true,
+      "spike_prob": 0.0143,
+      "expect": "low",
+      "conf": "mid",
+      "factors": [
+        {
+          "name": "genre",
+          "dir": "up",
+          "bucket": "hot"
+        }
+      ],
+      "active_signals": 1,
+      "demo_ccu": null,
+      "twitch_peak": null,
+      "streamers": 0,
+      "news_count": 0,
+      "has_news": false,
+      "dev_best_peak": null,
+      "dev_best_reviews": null,
+      "web_news": null,
+      "web_views": null,
+      "web_reach": null,
+      "is_free": false,
+      "header_image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4121780/8138f1c57ee775da0b95dd90ab0e037c2cc5681e/header.jpg?t=1794578341",
+      "has_japanese": false,
+      "genres": [
+        "Action",
+        "Adventure",
+        "Casual",
+        "Indie",
+        "Racing",
+        "RPG",
+        "Simulation"
+      ],
+      "price": null,
+      "review": {
+        "positive": 0,
+        "total": 0,
+        "pct": null
+      },
+      "detail": {
+        "developers": [
+          "拥有三A大作开发经验的程序员"
+        ],
+        "publishers": [
+          "拥有三A大作宣发履历的发行人"
+        ],
+        "genres": [
+          "Action",
+          "Adventure",
+          "Casual",
+          "Indie",
+          "Racing",
+          "RPG",
+          "Simulation"
+        ],
+        "categories": [
+          "Single-player",
+          "Family Sharing"
+        ],
+        "dlc_count": 0,
+        "release": "Coming soon",
+        "website": null,
+        "siblings": [],
         "price": null,
         "review": {
           "positive": 0,
@@ -2669,218 +3220,12 @@
       }
     },
     {
-      "appid": 3954930,
-      "name": "10 calls",
-      "release": "Coming soon",
-      "release_known": false,
-      "coming_soon": true,
-      "spike_prob": 0.014,
-      "expect": "low",
-      "conf": "mid",
-      "factors": [
-        {
-          "name": "genre",
-          "dir": "up",
-          "bucket": "hot"
-        }
-      ],
-      "active_signals": 1,
-      "demo_ccu": null,
-      "twitch_peak": null,
-      "streamers": 0,
-      "news_count": 0,
-      "has_news": false,
-      "dev_best_peak": null,
-      "dev_best_reviews": null,
-      "web_news": null,
-      "web_views": null,
-      "web_reach": null,
-      "is_free": false,
-      "header_image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3954930/0f3f720e3aed2959fba83f9e26d048d163216ab2/header.jpg?t=1793799654",
-      "has_japanese": true,
-      "genres": [
-        "Action",
-        "Indie",
-        "Massively Multiplayer"
-      ],
-      "price": null,
-      "review": null,
-      "detail": {
-        "developers": [
-          "QuadCom Interractive"
-        ],
-        "publishers": [
-          "Brightika, Inc."
-        ],
-        "genres": [
-          "Action",
-          "Indie",
-          "Massively Multiplayer"
-        ],
-        "categories": [
-          "Single-player",
-          "Multi-player",
-          "PvP",
-          "Online PvP",
-          "Co-op",
-          "Online Co-op",
-          "Custom Volume Controls"
-        ],
-        "dlc_count": 0,
-        "release": "Coming soon",
-        "website": null,
-        "siblings": [],
-        "price": null,
-        "review": null
-      }
-    },
-    {
-      "appid": 5562520,
-      "name": "7 Eclipsed Fates",
-      "release": "Coming soon",
-      "release_known": false,
-      "coming_soon": true,
-      "spike_prob": 0.014,
-      "expect": "low",
-      "conf": "mid",
-      "factors": [
-        {
-          "name": "genre",
-          "dir": "up",
-          "bucket": "hot"
-        }
-      ],
-      "active_signals": 1,
-      "demo_ccu": null,
-      "twitch_peak": null,
-      "streamers": 0,
-      "news_count": 0,
-      "has_news": false,
-      "dev_best_peak": null,
-      "dev_best_reviews": null,
-      "web_news": null,
-      "web_views": null,
-      "web_reach": null,
-      "is_free": false,
-      "header_image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5562520/99c0fb72c305ea0191b6c155e105c091059ed75f/header.jpg?t=1795290200",
-      "has_japanese": true,
-      "genres": [
-        "Adventure",
-        "Indie",
-        "RPG",
-        "Strategy"
-      ],
-      "price": null,
-      "review": null,
-      "detail": {
-        "developers": [
-          "Blue7ravis"
-        ],
-        "publishers": [
-          "Blue7ravis"
-        ],
-        "genres": [
-          "Adventure",
-          "Indie",
-          "RPG",
-          "Strategy"
-        ],
-        "categories": [
-          "Single-player",
-          "Family Sharing"
-        ],
-        "dlc_count": 0,
-        "release": "Coming soon",
-        "website": null,
-        "siblings": [],
-        "price": null,
-        "review": null
-      }
-    },
-    {
-      "appid": 4121780,
-      "name": "AI守护天使 AI Eternal Companion",
-      "release": "Coming soon",
-      "release_known": false,
-      "coming_soon": true,
-      "spike_prob": 0.014,
-      "expect": "low",
-      "conf": "mid",
-      "factors": [
-        {
-          "name": "genre",
-          "dir": "up",
-          "bucket": "hot"
-        }
-      ],
-      "active_signals": 1,
-      "demo_ccu": null,
-      "twitch_peak": null,
-      "streamers": 0,
-      "news_count": 0,
-      "has_news": false,
-      "dev_best_peak": null,
-      "dev_best_reviews": null,
-      "web_news": null,
-      "web_views": null,
-      "web_reach": null,
-      "is_free": false,
-      "header_image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4121780/8138f1c57ee775da0b95dd90ab0e037c2cc5681e/header.jpg?t=1794578341",
-      "has_japanese": false,
-      "genres": [
-        "Action",
-        "Adventure",
-        "Casual",
-        "Indie",
-        "Racing",
-        "RPG",
-        "Simulation"
-      ],
-      "price": null,
-      "review": {
-        "positive": 0,
-        "total": 0,
-        "pct": null
-      },
-      "detail": {
-        "developers": [
-          "拥有三A大作开发经验的程序员"
-        ],
-        "publishers": [
-          "拥有三A大作宣发履历的发行人"
-        ],
-        "genres": [
-          "Action",
-          "Adventure",
-          "Casual",
-          "Indie",
-          "Racing",
-          "RPG",
-          "Simulation"
-        ],
-        "categories": [
-          "Single-player",
-          "Family Sharing"
-        ],
-        "dlc_count": 0,
-        "release": "Coming soon",
-        "website": null,
-        "siblings": [],
-        "price": null,
-        "review": {
-          "positive": 0,
-          "total": 0,
-          "pct": null
-        }
-      }
-    },
-    {
       "appid": 5204770,
       "name": "Adventurer's Inn",
       "release": "Coming soon",
       "release_known": false,
       "coming_soon": true,
-      "spike_prob": 0.014,
+      "spike_prob": 0.0143,
       "expect": "low",
       "conf": "mid",
       "factors": [
@@ -2952,7 +3297,7 @@
       "release": "Coming soon",
       "release_known": false,
       "coming_soon": true,
-      "spike_prob": 0.014,
+      "spike_prob": 0.0143,
       "expect": "low",
       "conf": "mid",
       "factors": [
@@ -3028,7 +3373,7 @@
       "release": "Coming soon",
       "release_known": false,
       "coming_soon": true,
-      "spike_prob": 0.014,
+      "spike_prob": 0.0143,
       "expect": "low",
       "conf": "mid",
       "factors": [
@@ -3100,12 +3445,86 @@
       }
     },
     {
+      "appid": 4340180,
+      "name": "Ash of the Covenant",
+      "release": "8 Dec, 2026",
+      "release_known": false,
+      "coming_soon": true,
+      "spike_prob": 0.0143,
+      "expect": "low",
+      "conf": "mid",
+      "factors": [
+        {
+          "name": "genre",
+          "dir": "up",
+          "bucket": "hot"
+        }
+      ],
+      "active_signals": 1,
+      "demo_ccu": null,
+      "twitch_peak": null,
+      "streamers": 0,
+      "news_count": 0,
+      "has_news": false,
+      "dev_best_peak": null,
+      "dev_best_reviews": null,
+      "web_news": null,
+      "web_views": null,
+      "web_reach": null,
+      "is_free": false,
+      "header_image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4340180/dfa2c33f096adf751f6ff5a16c53879540d11d0d/header.jpg?t=1796320647",
+      "has_japanese": false,
+      "genres": [
+        "Action",
+        "Indie",
+        "RPG"
+      ],
+      "price": null,
+      "review": {
+        "positive": 0,
+        "total": 0,
+        "pct": null
+      },
+      "detail": {
+        "developers": [
+          "Divine Studios"
+        ],
+        "publishers": [
+          "Divine Studios"
+        ],
+        "genres": [
+          "Action",
+          "Indie",
+          "RPG"
+        ],
+        "categories": [
+          "Single-player",
+          "Multi-player",
+          "Co-op",
+          "Online Co-op",
+          "Steam Achievements",
+          "Full controller support",
+          "Adjustable Text Size"
+        ],
+        "dlc_count": 0,
+        "release": "8 Dec, 2026",
+        "website": null,
+        "siblings": [],
+        "price": null,
+        "review": {
+          "positive": 0,
+          "total": 0,
+          "pct": null
+        }
+      }
+    },
+    {
       "appid": 4461450,
       "name": "Backpack Roguelike",
       "release": "2027",
       "release_known": false,
       "coming_soon": true,
-      "spike_prob": 0.014,
+      "spike_prob": 0.0143,
       "expect": "low",
       "conf": "mid",
       "factors": [
@@ -3179,7 +3598,7 @@
       "release": "Coming soon",
       "release_known": false,
       "coming_soon": true,
-      "spike_prob": 0.014,
+      "spike_prob": 0.0143,
       "expect": "low",
       "conf": "mid",
       "factors": [
@@ -3249,12 +3668,90 @@
       }
     },
     {
+      "appid": 4123410,
+      "name": "Ball Breakers",
+      "release": "Coming soon",
+      "release_known": false,
+      "coming_soon": true,
+      "spike_prob": 0.0143,
+      "expect": "low",
+      "conf": "mid",
+      "factors": [
+        {
+          "name": "genre",
+          "dir": "up",
+          "bucket": "hot"
+        }
+      ],
+      "active_signals": 1,
+      "demo_ccu": null,
+      "twitch_peak": null,
+      "streamers": 0,
+      "news_count": 0,
+      "has_news": false,
+      "dev_best_peak": null,
+      "dev_best_reviews": null,
+      "web_news": null,
+      "web_views": null,
+      "web_reach": null,
+      "is_free": false,
+      "header_image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4123410/c460f36d51a48e3b92c66147d10b2fff5788350d/header.jpg?t=1782731934",
+      "has_japanese": true,
+      "genres": [
+        "Action",
+        "Casual",
+        "Indie",
+        "Massively Multiplayer",
+        "Sports"
+      ],
+      "price": null,
+      "review": {
+        "positive": 0,
+        "total": 0,
+        "pct": null
+      },
+      "detail": {
+        "developers": [
+          "Slick Games"
+        ],
+        "publishers": [
+          "Slick Games"
+        ],
+        "genres": [
+          "Action",
+          "Casual",
+          "Indie",
+          "Massively Multiplayer",
+          "Sports"
+        ],
+        "categories": [
+          "Single-player",
+          "Multi-player",
+          "PvP",
+          "Online PvP",
+          "Co-op",
+          "Online Co-op",
+          "Cross-Platform Multiplayer"
+        ],
+        "dlc_count": 1,
+        "release": "Coming soon",
+        "website": "https://slick-games.com/",
+        "siblings": [],
+        "price": null,
+        "review": {
+          "positive": 0,
+          "total": 0,
+          "pct": null
+        }
+      }
+    },
+    {
       "appid": 5269890,
       "name": "Biden Blast",
       "release": "21 Jan, 2027",
       "release_known": false,
       "coming_soon": true,
-      "spike_prob": 0.014,
+      "spike_prob": 0.0143,
       "expect": "low",
       "conf": "mid",
       "factors": [
@@ -3317,12 +3814,89 @@
       }
     },
     {
+      "appid": 5421150,
+      "name": "Big Climb",
+      "release": "15 Jan, 2027",
+      "release_known": false,
+      "coming_soon": true,
+      "spike_prob": 0.0143,
+      "expect": "low",
+      "conf": "mid",
+      "factors": [
+        {
+          "name": "genre",
+          "dir": "up",
+          "bucket": "hot"
+        }
+      ],
+      "active_signals": 1,
+      "demo_ccu": null,
+      "twitch_peak": null,
+      "streamers": 0,
+      "news_count": 0,
+      "has_news": false,
+      "dev_best_peak": null,
+      "dev_best_reviews": 0,
+      "web_news": null,
+      "web_views": null,
+      "web_reach": null,
+      "is_free": false,
+      "header_image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5421150/2c48ab0481b187fc3e6f5034d30fc3df2d40743b/header.jpg?t=1795982922",
+      "has_japanese": false,
+      "genres": [
+        "Action",
+        "Adventure",
+        "Massively Multiplayer"
+      ],
+      "price": null,
+      "review": null,
+      "detail": {
+        "developers": [
+          "SKYWARD FRAME"
+        ],
+        "publishers": [
+          "SKYWARD FRAME"
+        ],
+        "genres": [
+          "Action",
+          "Adventure",
+          "Massively Multiplayer"
+        ],
+        "categories": [
+          "Single-player",
+          "Multi-player",
+          "Co-op",
+          "Online Co-op",
+          "LAN Co-op",
+          "Shared/Split Screen Co-op",
+          "Shared/Split Screen"
+        ],
+        "dlc_count": 0,
+        "release": "15 Jan, 2027",
+        "website": null,
+        "siblings": [
+          {
+            "appid": 5007890,
+            "name": "CHAINSPIRE",
+            "ccu": null
+          },
+          {
+            "appid": 5500980,
+            "name": "Big Climb Demo",
+            "ccu": null
+          }
+        ],
+        "price": null,
+        "review": null
+      }
+    },
+    {
       "appid": 2648070,
       "name": "Birthday Boy and Benny",
       "release": "Coming soon",
       "release_known": false,
       "coming_soon": true,
-      "spike_prob": 0.014,
+      "spike_prob": 0.0143,
       "expect": "low",
       "conf": "mid",
       "factors": [
@@ -3394,7 +3968,7 @@
       "release": "Coming soon",
       "release_known": false,
       "coming_soon": true,
-      "spike_prob": 0.014,
+      "spike_prob": 0.0143,
       "expect": "low",
       "conf": "mid",
       "factors": [
@@ -3470,7 +4044,7 @@
       "release": "Coming soon",
       "release_known": false,
       "coming_soon": true,
-      "spike_prob": 0.014,
+      "spike_prob": 0.0143,
       "expect": "low",
       "conf": "mid",
       "factors": [
@@ -3544,7 +4118,7 @@
       "release": "Coming soon",
       "release_known": false,
       "coming_soon": true,
-      "spike_prob": 0.0137,
+      "spike_prob": 0.0135,
       "expect": "low",
       "conf": "high",
       "factors": [
@@ -3617,66 +4191,12 @@
       }
     },
     {
-      "appid": 4612030,
-      "name": "Avian Deity",
-      "release": null,
-      "release_known": false,
-      "coming_soon": true,
-      "spike_prob": 0.0123,
-      "expect": "low",
-      "conf": "high",
-      "factors": [
-        {
-          "name": "news_count",
-          "dir": "up",
-          "bucket": "high"
-        }
-      ],
-      "active_signals": 2,
-      "demo_ccu": 2,
-      "twitch_peak": null,
-      "streamers": 0,
-      "news_count": 7,
-      "has_news": true,
-      "dev_best_peak": null,
-      "dev_best_reviews": null,
-      "web_news": null,
-      "web_views": null,
-      "web_reach": null,
-      "is_free": false,
-      "header_image": null,
-      "has_japanese": null,
-      "genres": [],
-      "price": null,
-      "review": {
-        "positive": 0,
-        "total": 0,
-        "pct": null
-      },
-      "detail": {
-        "developers": [],
-        "publishers": [],
-        "genres": [],
-        "categories": [],
-        "dlc_count": null,
-        "release": null,
-        "website": null,
-        "siblings": [],
-        "price": null,
-        "review": {
-          "positive": 0,
-          "total": 0,
-          "pct": null
-        }
-      }
-    },
-    {
       "appid": 3161350,
       "name": "COSETTE: THE UNTITLED GAME",
       "release": "To be announced",
       "release_known": false,
       "coming_soon": true,
-      "spike_prob": 0.0123,
+      "spike_prob": 0.0124,
       "expect": "low",
       "conf": "high",
       "factors": [
@@ -3747,7 +4267,7 @@
       "release": "Coming soon",
       "release_known": false,
       "coming_soon": true,
-      "spike_prob": 0.0114,
+      "spike_prob": 0.0116,
       "expect": "low",
       "conf": "high",
       "factors": [
@@ -3826,7 +4346,7 @@
       "release": "Coming soon",
       "release_known": false,
       "coming_soon": true,
-      "spike_prob": 0.0114,
+      "spike_prob": 0.0116,
       "expect": "low",
       "conf": "high",
       "factors": [
@@ -3910,7 +4430,7 @@
       "release": "Q4 2027",
       "release_known": false,
       "coming_soon": true,
-      "spike_prob": 0.0114,
+      "spike_prob": 0.0116,
       "expect": "low",
       "conf": "high",
       "factors": [
@@ -3992,7 +4512,7 @@
       "release": "2027",
       "release_known": false,
       "coming_soon": true,
-      "spike_prob": 0.0114,
+      "spike_prob": 0.0116,
       "expect": "low",
       "conf": "high",
       "factors": [
@@ -4069,12 +4589,90 @@
       }
     },
     {
+      "appid": 4612030,
+      "name": "Avian Deity",
+      "release": "8 Dec, 2026",
+      "release_known": false,
+      "coming_soon": true,
+      "spike_prob": 0.0111,
+      "expect": "low",
+      "conf": "high",
+      "factors": [
+        {
+          "name": "news_count",
+          "dir": "up",
+          "bucket": "high"
+        },
+        {
+          "name": "genre",
+          "dir": "up",
+          "bucket": "warm"
+        }
+      ],
+      "active_signals": 4,
+      "demo_ccu": 2,
+      "twitch_peak": null,
+      "streamers": 0,
+      "news_count": 7,
+      "has_news": true,
+      "dev_best_peak": 4,
+      "dev_best_reviews": 0,
+      "web_news": null,
+      "web_views": null,
+      "web_reach": null,
+      "is_free": false,
+      "header_image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4612030/25b9e1acf791587148dc67af69eacbb630a33950/header.jpg?t=1796192657",
+      "has_japanese": false,
+      "genres": [
+        "Indie",
+        "Strategy"
+      ],
+      "price": null,
+      "review": {
+        "positive": 0,
+        "total": 0,
+        "pct": null
+      },
+      "detail": {
+        "developers": [
+          "Cubby Studio"
+        ],
+        "publishers": [
+          "Cubby Studio"
+        ],
+        "genres": [
+          "Indie",
+          "Strategy"
+        ],
+        "categories": [
+          "Single-player",
+          "Family Sharing"
+        ],
+        "dlc_count": 1,
+        "release": "8 Dec, 2026",
+        "website": null,
+        "siblings": [
+          {
+            "appid": 4980880,
+            "name": "雀神·喵喵麻将 Demo",
+            "ccu": 2
+          }
+        ],
+        "price": null,
+        "review": {
+          "positive": 0,
+          "total": 0,
+          "pct": null
+        }
+      }
+    },
+    {
       "appid": 4996240,
       "name": "Bone to Pick / ボーン・トゥ・ピック 〜骨から始まる事件簿〜",
       "release": "April 2027",
       "release_known": false,
       "coming_soon": true,
-      "spike_prob": 0.0112,
+      "spike_prob": 0.0111,
       "expect": "low",
       "conf": "high",
       "factors": [
@@ -4154,7 +4752,7 @@
       "release": "To be announced",
       "release_known": false,
       "coming_soon": true,
-      "spike_prob": 0.0111,
+      "spike_prob": 0.011,
       "expect": "low",
       "conf": "high",
       "factors": [
@@ -4320,7 +4918,7 @@
       "release": "Coming soon",
       "release_known": false,
       "coming_soon": true,
-      "spike_prob": 0.0066,
+      "spike_prob": 0.0067,
       "expect": "low",
       "conf": "high",
       "factors": [
@@ -4410,13 +5008,13 @@
             "ccu": 2
           },
           {
-            "appid": 608760,
-            "name": "Doodle Devil",
+            "appid": 598940,
+            "name": "Doodle Mafia",
             "ccu": 2
           },
           {
-            "appid": 598940,
-            "name": "Doodle Mafia",
+            "appid": 608760,
+            "name": "Doodle Devil",
             "ccu": 2
           },
           {
@@ -4444,7 +5042,7 @@
       "release": "Coming soon",
       "release_known": false,
       "coming_soon": true,
-      "spike_prob": 0.0061,
+      "spike_prob": 0.0062,
       "expect": "low",
       "conf": "high",
       "factors": [
@@ -4560,7 +5158,7 @@
       "release": "2026",
       "release_known": false,
       "coming_soon": true,
-      "spike_prob": 0.0061,
+      "spike_prob": 0.0062,
       "expect": "low",
       "conf": "high",
       "factors": [
@@ -4640,12 +5238,91 @@
       }
     },
     {
+      "appid": 5508960,
+      "name": "Achievement Clicker 2026 Pro",
+      "release": "8 Dec, 2026",
+      "release_known": false,
+      "coming_soon": true,
+      "spike_prob": 0.0062,
+      "expect": "low",
+      "conf": "high",
+      "factors": [
+        {
+          "name": "dev_best_reviews",
+          "dir": "up",
+          "bucket": "low"
+        },
+        {
+          "name": "genre",
+          "dir": "up",
+          "bucket": "warm"
+        }
+      ],
+      "active_signals": 3,
+      "demo_ccu": null,
+      "twitch_peak": null,
+      "streamers": 0,
+      "news_count": 0,
+      "has_news": false,
+      "dev_best_peak": 14,
+      "dev_best_reviews": 39,
+      "web_news": null,
+      "web_views": null,
+      "web_reach": null,
+      "is_free": false,
+      "header_image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5508960/f26cdadb8f6ac965b571dc351df3d8379a5349e9/header.jpg?t=1796372686",
+      "has_japanese": true,
+      "genres": [
+        "Action",
+        "Indie",
+        "Simulation"
+      ],
+      "price": null,
+      "review": null,
+      "detail": {
+        "developers": [
+          "PotDev"
+        ],
+        "publishers": [
+          "PotDev"
+        ],
+        "genres": [
+          "Action",
+          "Indie",
+          "Simulation"
+        ],
+        "categories": [
+          "Single-player",
+          "Steam Achievements",
+          "Steam Leaderboards",
+          "Family Sharing"
+        ],
+        "dlc_count": 0,
+        "release": "8 Dec, 2026",
+        "website": null,
+        "siblings": [
+          {
+            "appid": 4567510,
+            "name": "Potato Simulato: Together",
+            "ccu": 1
+          },
+          {
+            "appid": 5088880,
+            "name": "Arctic Shop Simulator Demo",
+            "ccu": null
+          }
+        ],
+        "price": null,
+        "review": null
+      }
+    },
+    {
       "appid": 5433360,
       "name": "Artificial Intrusion",
       "release": "7 Dec, 2026",
       "release_known": false,
       "coming_soon": true,
-      "spike_prob": 0.0061,
+      "spike_prob": 0.0062,
       "expect": "low",
       "conf": "high",
       "factors": [
@@ -4740,7 +5417,7 @@
       "release": "Q4 2027",
       "release_known": false,
       "coming_soon": true,
-      "spike_prob": 0.0061,
+      "spike_prob": 0.0062,
       "expect": "low",
       "conf": "high",
       "factors": [
@@ -4836,7 +5513,7 @@
       "release": "Coming soon",
       "release_known": false,
       "coming_soon": true,
-      "spike_prob": 0.0061,
+      "spike_prob": 0.0062,
       "expect": "low",
       "conf": "high",
       "factors": [
@@ -4926,7 +5603,7 @@
       "release": "Coming soon",
       "release_known": false,
       "coming_soon": true,
-      "spike_prob": 0.0061,
+      "spike_prob": 0.0062,
       "expect": "low",
       "conf": "high",
       "factors": [
@@ -5002,93 +5679,12 @@
       }
     },
     {
-      "appid": 3915640,
-      "name": "Cardoom",
-      "release": "7 Dec, 2026",
-      "release_known": false,
-      "coming_soon": true,
-      "spike_prob": 0.0061,
-      "expect": "low",
-      "conf": "high",
-      "factors": [
-        {
-          "name": "dev_best_reviews",
-          "dir": "up",
-          "bucket": "low"
-        },
-        {
-          "name": "genre",
-          "dir": "up",
-          "bucket": "warm"
-        }
-      ],
-      "active_signals": 3,
-      "demo_ccu": null,
-      "twitch_peak": null,
-      "streamers": 0,
-      "news_count": 0,
-      "has_news": false,
-      "dev_best_peak": 9,
-      "dev_best_reviews": 88,
-      "web_news": null,
-      "web_views": null,
-      "web_reach": null,
-      "is_free": false,
-      "header_image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3915640/0b068cdb5ddf7dd0c66a23c6c447b57dfb8270ec/header.jpg?t=1795773150",
-      "has_japanese": false,
-      "genres": [
-        "Strategy"
-      ],
-      "price": null,
-      "review": {
-        "positive": 0,
-        "total": 0,
-        "pct": null
-      },
-      "detail": {
-        "developers": [
-          "KJGames"
-        ],
-        "publishers": [
-          "KJGames"
-        ],
-        "genres": [
-          "Strategy"
-        ],
-        "categories": [
-          "Single-player",
-          "Steam Achievements",
-          "Adjustable Difficulty",
-          "Mouse Only Option",
-          "#category_playable_at_your_own_pace",
-          "Playable without Timed Input",
-          "Steam Cloud"
-        ],
-        "dlc_count": 0,
-        "release": "7 Dec, 2026",
-        "website": null,
-        "siblings": [
-          {
-            "appid": 3868720,
-            "name": "Doomfields",
-            "ccu": 1
-          }
-        ],
-        "price": null,
-        "review": {
-          "positive": 0,
-          "total": 0,
-          "pct": null
-        }
-      }
-    },
-    {
       "appid": 4544960,
       "name": "Charades Universe",
       "release": "Coming soon",
       "release_known": false,
       "coming_soon": true,
-      "spike_prob": 0.0061,
+      "spike_prob": 0.0062,
       "expect": "low",
       "conf": "high",
       "factors": [
@@ -5207,12 +5803,321 @@
       }
     },
     {
+      "appid": 5599790,
+      "name": "Chicken Origins",
+      "release": "9 Dec, 2026",
+      "release_known": false,
+      "coming_soon": true,
+      "spike_prob": 0.0062,
+      "expect": "low",
+      "conf": "high",
+      "factors": [
+        {
+          "name": "dev_best_reviews",
+          "dir": "up",
+          "bucket": "low"
+        },
+        {
+          "name": "genre",
+          "dir": "up",
+          "bucket": "warm"
+        }
+      ],
+      "active_signals": 3,
+      "demo_ccu": null,
+      "twitch_peak": null,
+      "streamers": 0,
+      "news_count": 0,
+      "has_news": false,
+      "dev_best_peak": 1,
+      "dev_best_reviews": 192,
+      "web_news": null,
+      "web_views": null,
+      "web_reach": null,
+      "is_free": false,
+      "header_image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5599790/486f11f76983eacaeaa19cf62ced6777c430a16a/header.jpg?t=1795638747",
+      "has_japanese": true,
+      "genres": [
+        "Casual",
+        "Indie",
+        "Simulation",
+        "Strategy"
+      ],
+      "price": null,
+      "review": null,
+      "detail": {
+        "developers": [
+          "Sordar Studios"
+        ],
+        "publishers": [
+          "Sordar Studios"
+        ],
+        "genres": [
+          "Casual",
+          "Indie",
+          "Simulation",
+          "Strategy"
+        ],
+        "categories": [
+          "Single-player",
+          "Adjustable Text Size",
+          "Custom Volume Controls",
+          "Mouse Only Option",
+          "#category_playable_at_your_own_pace",
+          "Playable without Timed Input",
+          "Subtitle Options"
+        ],
+        "dlc_count": 0,
+        "release": "9 Dec, 2026",
+        "website": "https://sordarstudios.com/",
+        "siblings": [
+          {
+            "appid": 3229140,
+            "name": "Echoes Of The House",
+            "ccu": 1
+          },
+          {
+            "appid": 3272590,
+            "name": "Echoes Of The House (Demo)",
+            "ccu": 1
+          },
+          {
+            "appid": 3834600,
+            "name": "House of Empty Names",
+            "ccu": 1
+          },
+          {
+            "appid": 4003750,
+            "name": "House of Empty Names (Demo)",
+            "ccu": 1
+          }
+        ],
+        "price": null,
+        "review": null
+      }
+    },
+    {
+      "appid": 4933910,
+      "name": "Christmas Wonderland 8",
+      "release": "Coming soon",
+      "release_known": false,
+      "coming_soon": true,
+      "spike_prob": 0.0062,
+      "expect": "low",
+      "conf": "high",
+      "factors": [
+        {
+          "name": "dev_best_reviews",
+          "dir": "up",
+          "bucket": "low"
+        },
+        {
+          "name": "genre",
+          "dir": "up",
+          "bucket": "warm"
+        }
+      ],
+      "active_signals": 3,
+      "demo_ccu": null,
+      "twitch_peak": null,
+      "streamers": 0,
+      "news_count": 0,
+      "has_news": false,
+      "dev_best_peak": 2,
+      "dev_best_reviews": 8,
+      "web_news": null,
+      "web_views": null,
+      "web_reach": null,
+      "is_free": false,
+      "header_image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4933910/0ea4271c8286a31a6b0937843f699bc9049c7dd3/header.jpg?t=1794907384",
+      "has_japanese": false,
+      "genres": [
+        "Adventure",
+        "Casual",
+        "Indie"
+      ],
+      "price": null,
+      "review": null,
+      "detail": {
+        "developers": [
+          "Casual Arts"
+        ],
+        "publishers": [
+          "Casual Arts"
+        ],
+        "genres": [
+          "Adventure",
+          "Casual",
+          "Indie"
+        ],
+        "categories": [
+          "Single-player",
+          "Family Sharing"
+        ],
+        "dlc_count": 0,
+        "release": "Coming soon",
+        "website": "https://casual-arts.com/xmas8/xmas8.shtm",
+        "siblings": [
+          {
+            "appid": 1535270,
+            "name": "Vacation Adventures: Park Ranger 4",
+            "ccu": 2
+          },
+          {
+            "appid": 1542160,
+            "name": "Vacation Adventures: Park Ranger 5",
+            "ccu": 2
+          },
+          {
+            "appid": 1944560,
+            "name": "Vacation Adventures: Park Ranger 13",
+            "ccu": 1
+          },
+          {
+            "appid": 5052460,
+            "name": "Vacation Adventures: Cruise Director Mega Bundle 1",
+            "ccu": 1
+          },
+          {
+            "appid": 3590610,
+            "name": "Vacation Adventures: Park Ranger 17 Collectors Edition",
+            "ccu": 1
+          },
+          {
+            "appid": 4655410,
+            "name": "Vacation Adventures: Park Ranger 18 Collectors Edition",
+            "ccu": 1
+          },
+          {
+            "appid": 4196660,
+            "name": "Christmas Wonderland 16: Collector's Edition",
+            "ccu": 1
+          },
+          {
+            "appid": 1655850,
+            "name": "Vacation Adventures: Park Ranger 6",
+            "ccu": 1
+          }
+        ],
+        "price": null,
+        "review": null
+      }
+    },
+    {
+      "appid": 5323740,
+      "name": "Christmas Yarn 5",
+      "release": "7 Dec, 2026",
+      "release_known": false,
+      "coming_soon": true,
+      "spike_prob": 0.0062,
+      "expect": "low",
+      "conf": "high",
+      "factors": [
+        {
+          "name": "dev_best_reviews",
+          "dir": "up",
+          "bucket": "low"
+        },
+        {
+          "name": "genre",
+          "dir": "up",
+          "bucket": "warm"
+        }
+      ],
+      "active_signals": 3,
+      "demo_ccu": null,
+      "twitch_peak": null,
+      "streamers": 0,
+      "news_count": 0,
+      "has_news": false,
+      "dev_best_peak": 3,
+      "dev_best_reviews": 67,
+      "web_news": null,
+      "web_views": null,
+      "web_reach": null,
+      "is_free": false,
+      "header_image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5323740/445278ecc23b1a3a05cb9979f116347bdb49a8ad/header.jpg?t=1794120792",
+      "has_japanese": false,
+      "genres": [
+        "Casual"
+      ],
+      "price": null,
+      "review": null,
+      "detail": {
+        "developers": [
+          "Ironcode Gaming"
+        ],
+        "publishers": [
+          "Ironcode Gaming"
+        ],
+        "genres": [
+          "Casual"
+        ],
+        "categories": [
+          "Single-player",
+          "Steam Achievements",
+          "Custom Volume Controls",
+          "Adjustable Difficulty",
+          "Mouse Only Option",
+          "#category_playable_at_your_own_pace",
+          "Playable without Timed Input"
+        ],
+        "dlc_count": 0,
+        "release": "7 Dec, 2026",
+        "website": null,
+        "siblings": [
+          {
+            "appid": 4809760,
+            "name": "Tower Of Wishes 5: Indonesia",
+            "ccu": 2
+          },
+          {
+            "appid": 336020,
+            "name": "Pahelika: Secret Legends",
+            "ccu": 1
+          },
+          {
+            "appid": 1306110,
+            "name": "Angkor: Celebrations - Match 3 Puzzle",
+            "ccu": 1
+          },
+          {
+            "appid": 1596450,
+            "name": "Kaya Joshi: Magical Detective",
+            "ccu": 1
+          },
+          {
+            "appid": 4030450,
+            "name": "Halloween Trouble 7: The Apprentice",
+            "ccu": 1
+          },
+          {
+            "appid": 5207370,
+            "name": "Halloween Trouble 8 Collector's Edition",
+            "ccu": 1
+          },
+          {
+            "appid": 1746120,
+            "name": "Halloween Trouble 3: Match 3 Puzzle",
+            "ccu": 1
+          },
+          {
+            "appid": 1589880,
+            "name": "Tower Of Wishes: Match 3 Puzzle",
+            "ccu": 1
+          }
+        ],
+        "price": null,
+        "review": null
+      }
+    },
+    {
       "appid": 5131070,
       "name": "BEAR THE BURN: A Stock Market Deckbuilder",
       "release": "Coming soon",
       "release_known": false,
       "coming_soon": true,
-      "spike_prob": 0.0059,
+      "spike_prob": 0.0058,
       "expect": "low",
       "conf": "high",
       "factors": [
@@ -5314,12 +6219,95 @@
       }
     },
     {
-      "appid": 4609090,
-      "name": "A Game About Feeding Pigeons",
-      "release": "Coming soon",
+      "appid": 4654240,
+      "name": "Beyond The Blight",
+      "release": "8 Dec, 2026",
       "release_known": false,
       "coming_soon": true,
-      "spike_prob": 0.0052,
+      "spike_prob": 0.0058,
+      "expect": "low",
+      "conf": "high",
+      "factors": [
+        {
+          "name": "news_count",
+          "dir": "up",
+          "bucket": "low"
+        },
+        {
+          "name": "dev_best_reviews",
+          "dir": "up",
+          "bucket": "low"
+        },
+        {
+          "name": "genre",
+          "dir": "up",
+          "bucket": "warm"
+        }
+      ],
+      "active_signals": 5,
+      "demo_ccu": 7,
+      "twitch_peak": null,
+      "streamers": 0,
+      "news_count": 1,
+      "has_news": true,
+      "dev_best_peak": 16,
+      "dev_best_reviews": 5,
+      "web_news": null,
+      "web_views": null,
+      "web_reach": null,
+      "is_free": false,
+      "header_image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4654240/0709aca0a0f0a72a4fbbfe2e9ed93062d857001d/header.jpg?t=1795411224",
+      "has_japanese": true,
+      "genres": [
+        "Casual",
+        "Simulation"
+      ],
+      "price": null,
+      "review": {
+        "positive": 0,
+        "total": 0,
+        "pct": null
+      },
+      "detail": {
+        "developers": [
+          "Midnight Steep"
+        ],
+        "publishers": [
+          "Midnight Steep"
+        ],
+        "genres": [
+          "Casual",
+          "Simulation"
+        ],
+        "categories": [
+          "Single-player",
+          "Family Sharing"
+        ],
+        "dlc_count": 2,
+        "release": "8 Dec, 2026",
+        "website": null,
+        "siblings": [
+          {
+            "appid": 5218120,
+            "name": "Beyond The Blight Demo",
+            "ccu": 7
+          }
+        ],
+        "price": null,
+        "review": {
+          "positive": 0,
+          "total": 0,
+          "pct": null
+        }
+      }
+    },
+    {
+      "appid": 5549530,
+      "name": "A Gift for Everyone",
+      "release": "8 Dec, 2026",
+      "release_known": false,
+      "coming_soon": true,
+      "spike_prob": 0.0053,
       "expect": "low",
       "conf": "mid",
       "factors": [
@@ -5341,7 +6329,73 @@
       "web_views": null,
       "web_reach": null,
       "is_free": false,
-      "header_image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4609090/d81231104244ef84512532896d549bada29540a4/header.jpg?t=1794987081",
+      "header_image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5549530/b4df62d262dee8674f194a461a02c11341610112/header.jpg?t=1794850282",
+      "has_japanese": true,
+      "genres": [
+        "Casual",
+        "Indie",
+        "Simulation"
+      ],
+      "price": null,
+      "review": null,
+      "detail": {
+        "developers": [
+          "Santa Claus"
+        ],
+        "publishers": [
+          "Santa Claus"
+        ],
+        "genres": [
+          "Casual",
+          "Indie",
+          "Simulation"
+        ],
+        "categories": [
+          "Single-player",
+          "Multi-player",
+          "Co-op",
+          "Online Co-op",
+          "Full controller support",
+          "Adjustable Text Size",
+          "Camera Comfort"
+        ],
+        "dlc_count": 0,
+        "release": "8 Dec, 2026",
+        "website": null,
+        "siblings": [],
+        "price": null,
+        "review": null
+      }
+    },
+    {
+      "appid": 4021090,
+      "name": "ALPENGLIDE",
+      "release": "7 Dec, 2026",
+      "release_known": false,
+      "coming_soon": true,
+      "spike_prob": 0.0053,
+      "expect": "low",
+      "conf": "mid",
+      "factors": [
+        {
+          "name": "genre",
+          "dir": "up",
+          "bucket": "warm"
+        }
+      ],
+      "active_signals": 1,
+      "demo_ccu": null,
+      "twitch_peak": null,
+      "streamers": 0,
+      "news_count": 0,
+      "has_news": false,
+      "dev_best_peak": null,
+      "dev_best_reviews": null,
+      "web_news": null,
+      "web_views": null,
+      "web_reach": null,
+      "is_free": false,
+      "header_image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4021090/8fd4e511249f43688048485a1063b168470d2494/header.jpg?t=1795924353",
       "has_japanese": false,
       "genres": [
         "Casual",
@@ -5352,10 +6406,10 @@
       "review": null,
       "detail": {
         "developers": [
-          "PigeonMaster"
+          "Mikayo"
         ],
         "publishers": [
-          "PigeonMaster"
+          "Mikayo"
         ],
         "genres": [
           "Casual",
@@ -5365,11 +6419,15 @@
         "categories": [
           "Single-player",
           "Steam Achievements",
-          "Family Sharing"
+          "Full controller support",
+          "Camera Comfort",
+          "Gamepad Recommended",
+          "Playable without Timed Input",
+          "Steam Input API Support"
         ],
         "dlc_count": 0,
-        "release": "Coming soon",
-        "website": null,
+        "release": "7 Dec, 2026",
+        "website": "https://mikayo.io/alpenglide/",
         "siblings": [],
         "price": null,
         "review": null
@@ -5381,7 +6439,7 @@
       "release": "Coming soon",
       "release_known": false,
       "coming_soon": true,
-      "spike_prob": 0.0052,
+      "spike_prob": 0.0053,
       "expect": "low",
       "conf": "mid",
       "factors": [
@@ -5442,12 +6500,151 @@
       }
     },
     {
+      "appid": 4651810,
+      "name": "Adventures in tower defence land",
+      "release": "9 Dec, 2026",
+      "release_known": false,
+      "coming_soon": true,
+      "spike_prob": 0.0053,
+      "expect": "low",
+      "conf": "mid",
+      "factors": [
+        {
+          "name": "genre",
+          "dir": "up",
+          "bucket": "warm"
+        }
+      ],
+      "active_signals": 1,
+      "demo_ccu": null,
+      "twitch_peak": null,
+      "streamers": 0,
+      "news_count": 0,
+      "has_news": false,
+      "dev_best_peak": null,
+      "dev_best_reviews": null,
+      "web_news": null,
+      "web_views": null,
+      "web_reach": null,
+      "is_free": false,
+      "header_image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4651810/c6404187119f31937b8a787beb2ec4ede90edd0b/header.jpg?t=1792423417",
+      "has_japanese": false,
+      "genres": [
+        "Action",
+        "Casual",
+        "Indie",
+        "Strategy"
+      ],
+      "price": null,
+      "review": {
+        "positive": 0,
+        "total": 0,
+        "pct": null
+      },
+      "detail": {
+        "developers": [
+          "Cube3830"
+        ],
+        "publishers": [
+          "Cube3830"
+        ],
+        "genres": [
+          "Action",
+          "Casual",
+          "Indie",
+          "Strategy"
+        ],
+        "categories": [
+          "Single-player",
+          "Camera Comfort",
+          "Custom Volume Controls",
+          "#category_playable_at_your_own_pace",
+          "Playable without Timed Input",
+          "Stereo Sound",
+          "Surround Sound"
+        ],
+        "dlc_count": 1,
+        "release": "9 Dec, 2026",
+        "website": null,
+        "siblings": [],
+        "price": null,
+        "review": {
+          "positive": 0,
+          "total": 0,
+          "pct": null
+        }
+      }
+    },
+    {
+      "appid": 5593910,
+      "name": "Alchemist's Codex",
+      "release": "7 Dec, 2026",
+      "release_known": false,
+      "coming_soon": true,
+      "spike_prob": 0.0053,
+      "expect": "low",
+      "conf": "mid",
+      "factors": [
+        {
+          "name": "genre",
+          "dir": "up",
+          "bucket": "warm"
+        }
+      ],
+      "active_signals": 1,
+      "demo_ccu": null,
+      "twitch_peak": null,
+      "streamers": 0,
+      "news_count": 0,
+      "has_news": false,
+      "dev_best_peak": null,
+      "dev_best_reviews": null,
+      "web_news": null,
+      "web_views": null,
+      "web_reach": null,
+      "is_free": false,
+      "header_image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5593910/4a9651ca235eaab67b5e48928d09254a0735ee83/header.jpg?t=1796247138",
+      "has_japanese": false,
+      "genres": [
+        "Casual",
+        "Indie",
+        "Simulation",
+        "Early Access"
+      ],
+      "price": null,
+      "review": null,
+      "detail": {
+        "developers": [
+          "Alchemist RT"
+        ],
+        "publishers": [
+          "Alchemist RT"
+        ],
+        "genres": [
+          "Casual",
+          "Indie",
+          "Simulation",
+          "Early Access"
+        ],
+        "categories": [
+          "Single-player",
+          "Family Sharing"
+        ],
+        "dlc_count": 0,
+        "release": "7 Dec, 2026",
+        "website": null,
+        "siblings": [],
+        "price": null,
+        "review": null
+      }
+    },
+    {
       "appid": 4597900,
       "name": "Ampsball",
       "release": "Coming soon",
       "release_known": false,
       "coming_soon": true,
-      "spike_prob": 0.0052,
+      "spike_prob": 0.0053,
       "expect": "low",
       "conf": "mid",
       "factors": [
@@ -5523,7 +6720,7 @@
       "release": "Coming soon",
       "release_known": false,
       "coming_soon": true,
-      "spike_prob": 0.0052,
+      "spike_prob": 0.0053,
       "expect": "low",
       "conf": "mid",
       "factors": [
@@ -5593,7 +6790,7 @@
       "release": "Coming soon",
       "release_known": false,
       "coming_soon": true,
-      "spike_prob": 0.0052,
+      "spike_prob": 0.0053,
       "expect": "low",
       "conf": "mid",
       "factors": [
@@ -5663,7 +6860,7 @@
       "release": "Coming soon",
       "release_known": false,
       "coming_soon": true,
-      "spike_prob": 0.0052,
+      "spike_prob": 0.0053,
       "expect": "low",
       "conf": "mid",
       "factors": [
@@ -5726,7 +6923,7 @@
       "release": "Coming soon",
       "release_known": false,
       "coming_soon": true,
-      "spike_prob": 0.0052,
+      "spike_prob": 0.0053,
       "expect": "low",
       "conf": "mid",
       "factors": [
@@ -5792,7 +6989,7 @@
       "release": "Coming soon",
       "release_known": false,
       "coming_soon": true,
-      "spike_prob": 0.0052,
+      "spike_prob": 0.0053,
       "expect": "low",
       "conf": "mid",
       "factors": [
@@ -5857,12 +7054,74 @@
       }
     },
     {
+      "appid": 4942010,
+      "name": "Astrolobe OS",
+      "release": "Coming soon",
+      "release_known": false,
+      "coming_soon": true,
+      "spike_prob": 0.0053,
+      "expect": "low",
+      "conf": "mid",
+      "factors": [
+        {
+          "name": "genre",
+          "dir": "up",
+          "bucket": "warm"
+        }
+      ],
+      "active_signals": 1,
+      "demo_ccu": null,
+      "twitch_peak": null,
+      "streamers": 0,
+      "news_count": 0,
+      "has_news": false,
+      "dev_best_peak": null,
+      "dev_best_reviews": null,
+      "web_news": null,
+      "web_views": null,
+      "web_reach": null,
+      "is_free": false,
+      "header_image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4942010/ddb9b8e153eccc78da034d7d3ba2d94476f38acc/header.jpg?t=1796072427",
+      "has_japanese": false,
+      "genres": [
+        "Action"
+      ],
+      "price": null,
+      "review": null,
+      "detail": {
+        "developers": [
+          "Astrolobe LLC"
+        ],
+        "publishers": [
+          "Astrolobe LLC"
+        ],
+        "genres": [
+          "Action"
+        ],
+        "categories": [
+          "Single-player",
+          "Multi-player",
+          "PvP",
+          "Online PvP",
+          "LAN PvP",
+          "Shared/Split Screen PvP",
+          "Co-op"
+        ],
+        "dlc_count": 0,
+        "release": "Coming soon",
+        "website": "https://astrolobe.com",
+        "siblings": [],
+        "price": null,
+        "review": null
+      }
+    },
+    {
       "appid": 5127680,
       "name": "BRAINFREEZE",
       "release": "Coming soon",
       "release_known": false,
       "coming_soon": true,
-      "spike_prob": 0.0052,
+      "spike_prob": 0.0053,
       "expect": "low",
       "conf": "mid",
       "factors": [
@@ -5931,7 +7190,7 @@
       "release": "Coming soon",
       "release_known": false,
       "coming_soon": true,
-      "spike_prob": 0.0052,
+      "spike_prob": 0.0053,
       "expect": "low",
       "conf": "mid",
       "factors": [
@@ -5995,12 +7254,74 @@
       }
     },
     {
+      "appid": 5628430,
+      "name": "Basketball Manager 2027",
+      "release": "8 Dec, 2026",
+      "release_known": false,
+      "coming_soon": true,
+      "spike_prob": 0.0053,
+      "expect": "low",
+      "conf": "mid",
+      "factors": [
+        {
+          "name": "genre",
+          "dir": "up",
+          "bucket": "warm"
+        }
+      ],
+      "active_signals": 1,
+      "demo_ccu": null,
+      "twitch_peak": null,
+      "streamers": 0,
+      "news_count": 0,
+      "has_news": false,
+      "dev_best_peak": null,
+      "dev_best_reviews": null,
+      "web_news": null,
+      "web_views": null,
+      "web_reach": null,
+      "is_free": false,
+      "header_image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5628430/d3fee5a7291f1c7e37cf3748cd83ac03d7ffc80e/header.jpg?t=1796143337",
+      "has_japanese": false,
+      "genres": [
+        "Simulation",
+        "Sports",
+        "Strategy"
+      ],
+      "price": null,
+      "review": null,
+      "detail": {
+        "developers": [
+          "VIN Studios"
+        ],
+        "publishers": [
+          "VIN Studios"
+        ],
+        "genres": [
+          "Simulation",
+          "Sports",
+          "Strategy"
+        ],
+        "categories": [
+          "Single-player",
+          "Includes level editor",
+          "Family Sharing"
+        ],
+        "dlc_count": 0,
+        "release": "8 Dec, 2026",
+        "website": "https://basketballmanager.eu",
+        "siblings": [],
+        "price": null,
+        "review": null
+      }
+    },
+    {
       "appid": 4360230,
       "name": "Be Positive!",
       "release": "Q1 2027",
       "release_known": false,
       "coming_soon": true,
-      "spike_prob": 0.0052,
+      "spike_prob": 0.0053,
       "expect": "low",
       "conf": "mid",
       "factors": [
@@ -6075,7 +7396,7 @@
       "release": "Coming soon",
       "release_known": false,
       "coming_soon": true,
-      "spike_prob": 0.0052,
+      "spike_prob": 0.0053,
       "expect": "low",
       "conf": "mid",
       "factors": [
@@ -6144,86 +7465,12 @@
       }
     },
     {
-      "appid": 3462780,
-      "name": "Bee Space",
-      "release": "7 Dec, 2026",
-      "release_known": false,
-      "coming_soon": true,
-      "spike_prob": 0.0052,
-      "expect": "low",
-      "conf": "mid",
-      "factors": [
-        {
-          "name": "genre",
-          "dir": "up",
-          "bucket": "warm"
-        }
-      ],
-      "active_signals": 1,
-      "demo_ccu": null,
-      "twitch_peak": null,
-      "streamers": 0,
-      "news_count": 0,
-      "has_news": false,
-      "dev_best_peak": null,
-      "dev_best_reviews": null,
-      "web_news": null,
-      "web_views": null,
-      "web_reach": null,
-      "is_free": false,
-      "header_image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3462780/be2acd8ada711262186da32f106550e57a8a5125/header.jpg?t=1795775349",
-      "has_japanese": true,
-      "genres": [
-        "Casual",
-        "Indie",
-        "Strategy"
-      ],
-      "price": null,
-      "review": {
-        "positive": 0,
-        "total": 0,
-        "pct": null
-      },
-      "detail": {
-        "developers": [
-          "Polykite Games"
-        ],
-        "publishers": [
-          "Polykite Games"
-        ],
-        "genres": [
-          "Casual",
-          "Indie",
-          "Strategy"
-        ],
-        "categories": [
-          "Single-player",
-          "Full controller support",
-          "DualShock Controller Support",
-          "DualShock Controller Support",
-          "DualSense Controller Support",
-          "DualSense Controller Support",
-          "Steam Cloud"
-        ],
-        "dlc_count": 0,
-        "release": "7 Dec, 2026",
-        "website": "https://beespacegame.com",
-        "siblings": [],
-        "price": null,
-        "review": {
-          "positive": 0,
-          "total": 0,
-          "pct": null
-        }
-      }
-    },
-    {
       "appid": 3998620,
       "name": "Beetle Battle Bros",
       "release": "Q1 2027",
       "release_known": false,
       "coming_soon": true,
-      "spike_prob": 0.0052,
+      "spike_prob": 0.0053,
       "expect": "low",
       "conf": "mid",
       "factors": [
@@ -6295,7 +7542,7 @@
       "release": "Coming soon",
       "release_known": false,
       "coming_soon": true,
-      "spike_prob": 0.0052,
+      "spike_prob": 0.0053,
       "expect": "low",
       "conf": "mid",
       "factors": [
@@ -6367,7 +7614,7 @@
       "release": "Coming soon",
       "release_known": false,
       "coming_soon": true,
-      "spike_prob": 0.0052,
+      "spike_prob": 0.0053,
       "expect": "low",
       "conf": "mid",
       "factors": [
@@ -6430,7 +7677,7 @@
       "release": "Coming soon",
       "release_known": false,
       "coming_soon": true,
-      "spike_prob": 0.0052,
+      "spike_prob": 0.0053,
       "expect": "low",
       "conf": "mid",
       "factors": [
@@ -6503,7 +7750,7 @@
       "release": "Coming soon",
       "release_known": false,
       "coming_soon": true,
-      "spike_prob": 0.0052,
+      "spike_prob": 0.0053,
       "expect": "low",
       "conf": "mid",
       "factors": [
@@ -6571,7 +7818,7 @@
       "release": "Coming soon",
       "release_known": false,
       "coming_soon": true,
-      "spike_prob": 0.0052,
+      "spike_prob": 0.0053,
       "expect": "low",
       "conf": "mid",
       "factors": [
@@ -6645,7 +7892,7 @@
       "release": "Coming soon",
       "release_known": false,
       "coming_soon": true,
-      "spike_prob": 0.0052,
+      "spike_prob": 0.0053,
       "expect": "low",
       "conf": "mid",
       "factors": [
@@ -6711,7 +7958,7 @@
       "release": "Coming soon",
       "release_known": false,
       "coming_soon": true,
-      "spike_prob": 0.0052,
+      "spike_prob": 0.0053,
       "expect": "low",
       "conf": "mid",
       "factors": [
@@ -6771,7 +8018,7 @@
       "release": "Coming soon",
       "release_known": false,
       "coming_soon": true,
-      "spike_prob": 0.0052,
+      "spike_prob": 0.0053,
       "expect": "low",
       "conf": "mid",
       "factors": [
@@ -6838,7 +8085,7 @@
       "release": "Coming soon",
       "release_known": false,
       "coming_soon": true,
-      "spike_prob": 0.0052,
+      "spike_prob": 0.0053,
       "expect": "low",
       "conf": "mid",
       "factors": [
@@ -6909,7 +8156,7 @@
       "release": "Coming soon",
       "release_known": false,
       "coming_soon": true,
-      "spike_prob": 0.0052,
+      "spike_prob": 0.0053,
       "expect": "low",
       "conf": "mid",
       "factors": [
@@ -6986,7 +8233,7 @@
       "release": "Coming soon",
       "release_known": false,
       "coming_soon": true,
-      "spike_prob": 0.0052,
+      "spike_prob": 0.0053,
       "expect": "low",
       "conf": "mid",
       "factors": [
@@ -7047,12 +8294,219 @@
       }
     },
     {
+      "appid": 3770340,
+      "name": "Bull Gone Wild",
+      "release": "8 Dec, 2026",
+      "release_known": false,
+      "coming_soon": true,
+      "spike_prob": 0.0053,
+      "expect": "low",
+      "conf": "mid",
+      "factors": [
+        {
+          "name": "genre",
+          "dir": "up",
+          "bucket": "warm"
+        }
+      ],
+      "active_signals": 1,
+      "demo_ccu": null,
+      "twitch_peak": null,
+      "streamers": 0,
+      "news_count": 0,
+      "has_news": false,
+      "dev_best_peak": null,
+      "dev_best_reviews": null,
+      "web_news": null,
+      "web_views": null,
+      "web_reach": null,
+      "is_free": false,
+      "header_image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3770340/972ebcea6afa1152224af5be44814a5a2d06f132/header.jpg?t=1795792573",
+      "has_japanese": true,
+      "genres": [
+        "Action",
+        "Casual",
+        "Indie",
+        "Simulation"
+      ],
+      "price": null,
+      "review": {
+        "positive": 0,
+        "total": 0,
+        "pct": null
+      },
+      "detail": {
+        "developers": [
+          "Nepxel Studio",
+          "Bebyak P"
+        ],
+        "publishers": [
+          "Nepxel Studio"
+        ],
+        "genres": [
+          "Action",
+          "Casual",
+          "Indie",
+          "Simulation"
+        ],
+        "categories": [
+          "Single-player",
+          "Steam Achievements",
+          "Full controller support",
+          "Custom Volume Controls",
+          "Gamepad Recommended",
+          "Stereo Sound",
+          "Surround Sound"
+        ],
+        "dlc_count": 0,
+        "release": "8 Dec, 2026",
+        "website": null,
+        "siblings": [],
+        "price": null,
+        "review": {
+          "positive": 0,
+          "total": 0,
+          "pct": null
+        }
+      }
+    },
+    {
+      "appid": 5540210,
+      "name": "Buttracers",
+      "release": "8 Dec, 2026",
+      "release_known": false,
+      "coming_soon": true,
+      "spike_prob": 0.0053,
+      "expect": "low",
+      "conf": "mid",
+      "factors": [
+        {
+          "name": "genre",
+          "dir": "up",
+          "bucket": "warm"
+        }
+      ],
+      "active_signals": 1,
+      "demo_ccu": null,
+      "twitch_peak": null,
+      "streamers": 0,
+      "news_count": 0,
+      "has_news": false,
+      "dev_best_peak": null,
+      "dev_best_reviews": null,
+      "web_news": null,
+      "web_views": null,
+      "web_reach": null,
+      "is_free": false,
+      "header_image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5540210/474ad95acc744401406290e861f9b661c469a604/header.jpg?t=1795599232",
+      "has_japanese": false,
+      "genres": [
+        "Indie",
+        "Racing"
+      ],
+      "price": null,
+      "review": null,
+      "detail": {
+        "developers": [
+          "Dignity Optional"
+        ],
+        "publishers": [
+          "Dignity Optional"
+        ],
+        "genres": [
+          "Indie",
+          "Racing"
+        ],
+        "categories": [
+          "Single-player",
+          "Multi-player",
+          "PvP",
+          "Online PvP",
+          "Shared/Split Screen PvP",
+          "Shared/Split Screen",
+          "Steam Achievements"
+        ],
+        "dlc_count": 0,
+        "release": "8 Dec, 2026",
+        "website": null,
+        "siblings": [],
+        "price": null,
+        "review": null
+      }
+    },
+    {
+      "appid": 5300870,
+      "name": "CATLINES",
+      "release": "8 Dec, 2026",
+      "release_known": false,
+      "coming_soon": true,
+      "spike_prob": 0.0053,
+      "expect": "low",
+      "conf": "mid",
+      "factors": [
+        {
+          "name": "genre",
+          "dir": "up",
+          "bucket": "warm"
+        }
+      ],
+      "active_signals": 1,
+      "demo_ccu": null,
+      "twitch_peak": null,
+      "streamers": 0,
+      "news_count": 0,
+      "has_news": false,
+      "dev_best_peak": null,
+      "dev_best_reviews": null,
+      "web_news": null,
+      "web_views": null,
+      "web_reach": null,
+      "is_free": false,
+      "header_image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5300870/8a6974b38b2f6924a8790d89f8e25f15dce040dd/header.jpg?t=1795775164",
+      "has_japanese": true,
+      "genres": [
+        "Casual",
+        "Indie",
+        "Simulation"
+      ],
+      "price": null,
+      "review": null,
+      "detail": {
+        "developers": [
+          "Ambi"
+        ],
+        "publishers": [
+          "Ambi"
+        ],
+        "genres": [
+          "Casual",
+          "Indie",
+          "Simulation"
+        ],
+        "categories": [
+          "Single-player",
+          "Multi-player",
+          "Co-op",
+          "Online Co-op",
+          "Steam Achievements",
+          "Adjustable Text Size",
+          "Custom Volume Controls"
+        ],
+        "dlc_count": 0,
+        "release": "8 Dec, 2026",
+        "website": null,
+        "siblings": [],
+        "price": null,
+        "review": null
+      }
+    },
+    {
       "appid": 3672050,
       "name": "CHIMP WAR",
       "release": "Coming soon",
       "release_known": false,
       "coming_soon": true,
-      "spike_prob": 0.0052,
+      "spike_prob": 0.0053,
       "expect": "low",
       "conf": "mid",
       "factors": [
@@ -7124,7 +8578,7 @@
       "release": "Coming soon",
       "release_known": false,
       "coming_soon": true,
-      "spike_prob": 0.0052,
+      "spike_prob": 0.0053,
       "expect": "low",
       "conf": "mid",
       "factors": [
@@ -7190,7 +8644,7 @@
       "release": "Q4 2026",
       "release_known": false,
       "coming_soon": true,
-      "spike_prob": 0.0052,
+      "spike_prob": 0.0053,
       "expect": "low",
       "conf": "mid",
       "factors": [
@@ -7256,12 +8710,208 @@
       }
     },
     {
+      "appid": 5586200,
+      "name": "CTRL+ALT+BURN",
+      "release": "8 Dec, 2026",
+      "release_known": false,
+      "coming_soon": true,
+      "spike_prob": 0.0053,
+      "expect": "low",
+      "conf": "mid",
+      "factors": [
+        {
+          "name": "genre",
+          "dir": "up",
+          "bucket": "warm"
+        }
+      ],
+      "active_signals": 1,
+      "demo_ccu": null,
+      "twitch_peak": null,
+      "streamers": 0,
+      "news_count": 0,
+      "has_news": false,
+      "dev_best_peak": null,
+      "dev_best_reviews": null,
+      "web_news": null,
+      "web_views": null,
+      "web_reach": null,
+      "is_free": false,
+      "header_image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5586200/9f97460c686cc477cee6370767ab7a37be82ac62/header.jpg?t=1795983353",
+      "has_japanese": false,
+      "genres": [
+        "Casual",
+        "Simulation"
+      ],
+      "price": null,
+      "review": null,
+      "detail": {
+        "developers": [
+          "HYB"
+        ],
+        "publishers": [
+          "HYB"
+        ],
+        "genres": [
+          "Casual",
+          "Simulation"
+        ],
+        "categories": [
+          "Single-player",
+          "Multi-player",
+          "Co-op",
+          "Online Co-op",
+          "LAN Co-op",
+          "Steam Achievements",
+          "Steam Cloud"
+        ],
+        "dlc_count": 0,
+        "release": "8 Dec, 2026",
+        "website": null,
+        "siblings": [],
+        "price": null,
+        "review": null
+      }
+    },
+    {
+      "appid": 5282620,
+      "name": "Car? What Car?",
+      "release": "7 Dec, 2026",
+      "release_known": false,
+      "coming_soon": true,
+      "spike_prob": 0.0053,
+      "expect": "low",
+      "conf": "mid",
+      "factors": [
+        {
+          "name": "genre",
+          "dir": "up",
+          "bucket": "warm"
+        }
+      ],
+      "active_signals": 1,
+      "demo_ccu": null,
+      "twitch_peak": null,
+      "streamers": 0,
+      "news_count": 0,
+      "has_news": false,
+      "dev_best_peak": null,
+      "dev_best_reviews": null,
+      "web_news": null,
+      "web_views": null,
+      "web_reach": null,
+      "is_free": false,
+      "header_image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5282620/cf7d6041b196b3449902858df8d3ad68e4abf45d/header.jpg?t=1796329371",
+      "has_japanese": false,
+      "genres": [
+        "Action",
+        "Casual",
+        "Indie",
+        "Simulation",
+        "Strategy"
+      ],
+      "price": null,
+      "review": null,
+      "detail": {
+        "developers": [
+          "WINYCH GAMES"
+        ],
+        "publishers": [
+          "WINYCH GAMES"
+        ],
+        "genres": [
+          "Action",
+          "Casual",
+          "Indie",
+          "Simulation",
+          "Strategy"
+        ],
+        "categories": [
+          "Single-player",
+          "Steam Achievements",
+          "Custom Volume Controls",
+          "Mouse Only Option",
+          "Playable without Timed Input",
+          "Steam Cloud",
+          "Family Sharing"
+        ],
+        "dlc_count": 0,
+        "release": "7 Dec, 2026",
+        "website": null,
+        "siblings": [],
+        "price": null,
+        "review": null
+      }
+    },
+    {
+      "appid": 5623810,
+      "name": "Carpet Forge",
+      "release": "9 Dec, 2026",
+      "release_known": false,
+      "coming_soon": true,
+      "spike_prob": 0.0053,
+      "expect": "low",
+      "conf": "mid",
+      "factors": [
+        {
+          "name": "genre",
+          "dir": "up",
+          "bucket": "warm"
+        }
+      ],
+      "active_signals": 1,
+      "demo_ccu": null,
+      "twitch_peak": null,
+      "streamers": 0,
+      "news_count": 0,
+      "has_news": false,
+      "dev_best_peak": null,
+      "dev_best_reviews": null,
+      "web_news": null,
+      "web_views": null,
+      "web_reach": null,
+      "is_free": false,
+      "header_image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5623810/ebc922bd18e47bbb95fd0e9122128aacce22e877/header.jpg?t=1796399253",
+      "has_japanese": false,
+      "genres": [
+        "Strategy"
+      ],
+      "price": null,
+      "review": null,
+      "detail": {
+        "developers": [
+          "Mizar"
+        ],
+        "publishers": [
+          "Mizar"
+        ],
+        "genres": [
+          "Strategy"
+        ],
+        "categories": [
+          "Single-player",
+          "Steam Achievements",
+          "Adjustable Difficulty",
+          "Mouse Only Option",
+          "#category_playable_at_your_own_pace",
+          "Playable without Timed Input",
+          "Family Sharing"
+        ],
+        "dlc_count": 0,
+        "release": "9 Dec, 2026",
+        "website": "https://github.com/Lmbrtz/Carpet-Forge-Contact",
+        "siblings": [],
+        "price": null,
+        "review": null
+      }
+    },
+    {
       "appid": 3755770,
       "name": "Castle Cab",
       "release": "Coming soon",
       "release_known": false,
       "coming_soon": true,
-      "spike_prob": 0.0052,
+      "spike_prob": 0.0053,
       "expect": "low",
       "conf": "mid",
       "factors": [
@@ -7334,12 +8984,74 @@
       }
     },
     {
+      "appid": 5480350,
+      "name": "Casual Sokoban Pack",
+      "release": "8 Dec, 2026",
+      "release_known": false,
+      "coming_soon": true,
+      "spike_prob": 0.0053,
+      "expect": "low",
+      "conf": "mid",
+      "factors": [
+        {
+          "name": "genre",
+          "dir": "up",
+          "bucket": "warm"
+        }
+      ],
+      "active_signals": 1,
+      "demo_ccu": null,
+      "twitch_peak": null,
+      "streamers": 0,
+      "news_count": 0,
+      "has_news": false,
+      "dev_best_peak": null,
+      "dev_best_reviews": null,
+      "web_news": null,
+      "web_views": null,
+      "web_reach": null,
+      "is_free": false,
+      "header_image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5480350/fd9bb35757153ce9af79682d786f7bc2ff99b048/header.jpg?t=1796132248",
+      "has_japanese": true,
+      "genres": [
+        "Casual"
+      ],
+      "price": null,
+      "review": null,
+      "detail": {
+        "developers": [
+          "Perilla Devon"
+        ],
+        "publishers": [
+          "Perilla Devon"
+        ],
+        "genres": [
+          "Casual"
+        ],
+        "categories": [
+          "Single-player",
+          "Steam Achievements",
+          "Color Alternatives",
+          "Custom Volume Controls",
+          "#category_playable_at_your_own_pace",
+          "Playable without Timed Input",
+          "Steam Cloud"
+        ],
+        "dlc_count": 0,
+        "release": "8 Dec, 2026",
+        "website": null,
+        "siblings": [],
+        "price": null,
+        "review": null
+      }
+    },
+    {
       "appid": 4755150,
       "name": "Cataclysmic",
       "release": "4 Aug, 2027",
       "release_known": false,
       "coming_soon": true,
-      "spike_prob": 0.0052,
+      "spike_prob": 0.0053,
       "expect": "low",
       "conf": "mid",
       "factors": [
@@ -7410,7 +9122,7 @@
       "release": "Coming soon",
       "release_known": false,
       "coming_soon": true,
-      "spike_prob": 0.0052,
+      "spike_prob": 0.0053,
       "expect": "low",
       "conf": "mid",
       "factors": [
@@ -7481,7 +9193,7 @@
       "release": "7 Dec, 2026",
       "release_known": false,
       "coming_soon": true,
-      "spike_prob": 0.0052,
+      "spike_prob": 0.0053,
       "expect": "low",
       "conf": "mid",
       "factors": [
@@ -7543,7 +9255,7 @@
       "release": "6 Dec, 2026",
       "release_known": false,
       "coming_soon": true,
-      "spike_prob": 0.0052,
+      "spike_prob": 0.0053,
       "expect": "low",
       "conf": "mid",
       "factors": [
@@ -7605,7 +9317,7 @@
       "release": "Coming soon",
       "release_known": false,
       "coming_soon": true,
-      "spike_prob": 0.0052,
+      "spike_prob": 0.0053,
       "expect": "low",
       "conf": "mid",
       "factors": [
@@ -7681,7 +9393,7 @@
       "release": "Coming soon",
       "release_known": false,
       "coming_soon": true,
-      "spike_prob": 0.0052,
+      "spike_prob": 0.0053,
       "expect": "low",
       "conf": "mid",
       "factors": [
@@ -7748,16 +9460,22 @@
       }
     },
     {
-      "appid": 5629150,
-      "name": "A Chat with Naila",
-      "release": null,
+      "appid": 4411310,
+      "name": "Climb to the Moon",
+      "release": "Coming soon",
       "release_known": false,
       "coming_soon": true,
-      "spike_prob": 0.0047,
+      "spike_prob": 0.0053,
       "expect": "low",
-      "conf": "low",
-      "factors": [],
-      "active_signals": 0,
+      "conf": "mid",
+      "factors": [
+        {
+          "name": "genre",
+          "dir": "up",
+          "bucket": "warm"
+        }
+      ],
+      "active_signals": 1,
       "demo_ccu": null,
       "twitch_peak": null,
       "streamers": 0,
@@ -7769,209 +9487,13 @@
       "web_views": null,
       "web_reach": null,
       "is_free": false,
-      "header_image": null,
-      "has_japanese": null,
-      "genres": [],
-      "price": null,
-      "review": null,
-      "detail": {
-        "developers": [],
-        "publishers": [],
-        "genres": [],
-        "categories": [],
-        "dlc_count": null,
-        "release": null,
-        "website": null,
-        "siblings": [],
-        "price": null,
-        "review": null
-      }
-    },
-    {
-      "appid": 5549530,
-      "name": "A Gift for Everyone",
-      "release": null,
-      "release_known": false,
-      "coming_soon": true,
-      "spike_prob": 0.0047,
-      "expect": "low",
-      "conf": "low",
-      "factors": [],
-      "active_signals": 0,
-      "demo_ccu": null,
-      "twitch_peak": null,
-      "streamers": 0,
-      "news_count": 0,
-      "has_news": false,
-      "dev_best_peak": null,
-      "dev_best_reviews": null,
-      "web_news": null,
-      "web_views": null,
-      "web_reach": null,
-      "is_free": false,
-      "header_image": null,
-      "has_japanese": null,
-      "genres": [],
-      "price": null,
-      "review": null,
-      "detail": {
-        "developers": [],
-        "publishers": [],
-        "genres": [],
-        "categories": [],
-        "dlc_count": null,
-        "release": null,
-        "website": null,
-        "siblings": [],
-        "price": null,
-        "review": null
-      }
-    },
-    {
-      "appid": 4021090,
-      "name": "ALPENGLIDE",
-      "release": null,
-      "release_known": false,
-      "coming_soon": true,
-      "spike_prob": 0.0047,
-      "expect": "low",
-      "conf": "low",
-      "factors": [],
-      "active_signals": 0,
-      "demo_ccu": null,
-      "twitch_peak": null,
-      "streamers": 0,
-      "news_count": 0,
-      "has_news": false,
-      "dev_best_peak": null,
-      "dev_best_reviews": null,
-      "web_news": null,
-      "web_views": null,
-      "web_reach": null,
-      "is_free": false,
-      "header_image": null,
-      "has_japanese": null,
-      "genres": [],
-      "price": null,
-      "review": null,
-      "detail": {
-        "developers": [],
-        "publishers": [],
-        "genres": [],
-        "categories": [],
-        "dlc_count": null,
-        "release": null,
-        "website": null,
-        "siblings": [],
-        "price": null,
-        "review": null
-      }
-    },
-    {
-      "appid": 5590380,
-      "name": "ARC Raiders - The Shepherd Set",
-      "release": null,
-      "release_known": false,
-      "coming_soon": true,
-      "spike_prob": 0.0047,
-      "expect": "low",
-      "conf": "low",
-      "factors": [],
-      "active_signals": 0,
-      "demo_ccu": null,
-      "twitch_peak": null,
-      "streamers": 0,
-      "news_count": 0,
-      "has_news": false,
-      "dev_best_peak": null,
-      "dev_best_reviews": null,
-      "web_news": null,
-      "web_views": null,
-      "web_reach": null,
-      "is_free": false,
-      "header_image": null,
-      "has_japanese": null,
-      "genres": [],
-      "price": null,
-      "review": null,
-      "detail": {
-        "developers": [],
-        "publishers": [],
-        "genres": [],
-        "categories": [],
-        "dlc_count": null,
-        "release": null,
-        "website": null,
-        "siblings": [],
-        "price": null,
-        "review": null
-      }
-    },
-    {
-      "appid": 5508960,
-      "name": "Achievement Clicker 2026 Pro",
-      "release": null,
-      "release_known": false,
-      "coming_soon": true,
-      "spike_prob": 0.0047,
-      "expect": "low",
-      "conf": "low",
-      "factors": [],
-      "active_signals": 0,
-      "demo_ccu": null,
-      "twitch_peak": null,
-      "streamers": 0,
-      "news_count": 0,
-      "has_news": false,
-      "dev_best_peak": null,
-      "dev_best_reviews": null,
-      "web_news": null,
-      "web_views": null,
-      "web_reach": null,
-      "is_free": false,
-      "header_image": null,
-      "has_japanese": null,
-      "genres": [],
-      "price": null,
-      "review": null,
-      "detail": {
-        "developers": [],
-        "publishers": [],
-        "genres": [],
-        "categories": [],
-        "dlc_count": null,
-        "release": null,
-        "website": null,
-        "siblings": [],
-        "price": null,
-        "review": null
-      }
-    },
-    {
-      "appid": 4651810,
-      "name": "Adventures in tower defence land",
-      "release": null,
-      "release_known": false,
-      "coming_soon": true,
-      "spike_prob": 0.0047,
-      "expect": "low",
-      "conf": "low",
-      "factors": [],
-      "active_signals": 0,
-      "demo_ccu": null,
-      "twitch_peak": null,
-      "streamers": 0,
-      "news_count": 0,
-      "has_news": false,
-      "dev_best_peak": null,
-      "dev_best_reviews": null,
-      "web_news": null,
-      "web_views": null,
-      "web_reach": null,
-      "is_free": false,
-      "header_image": null,
-      "has_japanese": null,
-      "genres": [],
+      "header_image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4411310/85d22f83f373921046c344fe68846f12ba16ac68/header.jpg?t=1788559097",
+      "has_japanese": true,
+      "genres": [
+        "Casual",
+        "Indie",
+        "Simulation"
+      ],
       "price": null,
       "review": {
         "positive": 0,
@@ -7979,12 +9501,28 @@
         "pct": null
       },
       "detail": {
-        "developers": [],
-        "publishers": [],
-        "genres": [],
-        "categories": [],
-        "dlc_count": null,
-        "release": null,
+        "developers": [
+          "CONCORDE"
+        ],
+        "publishers": [
+          "CONCORDE"
+        ],
+        "genres": [
+          "Casual",
+          "Indie",
+          "Simulation"
+        ],
+        "categories": [
+          "Single-player",
+          "Multi-player",
+          "Co-op",
+          "Online Co-op",
+          "Camera Comfort",
+          "Custom Volume Controls",
+          "#category_playable_at_your_own_pace"
+        ],
+        "dlc_count": 0,
+        "release": "Coming soon",
         "website": null,
         "siblings": [],
         "price": null,
@@ -7996,16 +9534,22 @@
       }
     },
     {
-      "appid": 5593910,
-      "name": "Alchemist's Codex",
-      "release": null,
+      "appid": 5589790,
+      "name": "Club XV: Rugby Manager",
+      "release": "8 Dec, 2026",
       "release_known": false,
       "coming_soon": true,
-      "spike_prob": 0.0047,
+      "spike_prob": 0.0053,
       "expect": "low",
-      "conf": "low",
-      "factors": [],
-      "active_signals": 0,
+      "conf": "mid",
+      "factors": [
+        {
+          "name": "genre",
+          "dir": "up",
+          "bucket": "warm"
+        }
+      ],
+      "active_signals": 1,
       "demo_ccu": null,
       "twitch_peak": null,
       "streamers": 0,
@@ -8017,18 +9561,35 @@
       "web_views": null,
       "web_reach": null,
       "is_free": false,
-      "header_image": null,
-      "has_japanese": null,
-      "genres": [],
+      "header_image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5589790/a460853b495ef83eb09b6b0bd59c44be8ab7466c/header.jpg?t=1796148725",
+      "has_japanese": false,
+      "genres": [
+        "Simulation",
+        "Sports"
+      ],
       "price": null,
       "review": null,
       "detail": {
-        "developers": [],
-        "publishers": [],
-        "genres": [],
-        "categories": [],
-        "dlc_count": null,
-        "release": null,
+        "developers": [
+          "Gaming Ruby Productions"
+        ],
+        "publishers": [
+          "Gaming Ruby Productions"
+        ],
+        "genres": [
+          "Simulation",
+          "Sports"
+        ],
+        "categories": [
+          "Single-player",
+          "Adjustable Text Size",
+          "#category_contrast_controls",
+          "#category_playable_at_your_own_pace",
+          "Playable without Timed Input",
+          "Family Sharing"
+        ],
+        "dlc_count": 0,
+        "release": "8 Dec, 2026",
         "website": null,
         "siblings": [],
         "price": null,
@@ -8036,16 +9597,22 @@
       }
     },
     {
-      "appid": 4340180,
-      "name": "Ash of the Covenant",
-      "release": null,
+      "appid": 5577120,
+      "name": "Coaches Box 27",
+      "release": "December 2026",
       "release_known": false,
       "coming_soon": true,
-      "spike_prob": 0.0047,
+      "spike_prob": 0.0053,
       "expect": "low",
-      "conf": "low",
-      "factors": [],
-      "active_signals": 0,
+      "conf": "mid",
+      "factors": [
+        {
+          "name": "genre",
+          "dir": "up",
+          "bucket": "warm"
+        }
+      ],
+      "active_signals": 1,
       "demo_ccu": null,
       "twitch_peak": null,
       "streamers": 0,
@@ -8057,9 +9624,81 @@
       "web_views": null,
       "web_reach": null,
       "is_free": false,
-      "header_image": null,
-      "has_japanese": null,
-      "genres": [],
+      "header_image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5577120/5a19920dccadb03c5369bee59f1fd76042cd24bb/header.jpg?t=1796192879",
+      "has_japanese": false,
+      "genres": [
+        "Indie",
+        "Simulation",
+        "Sports",
+        "Strategy"
+      ],
+      "price": null,
+      "review": null,
+      "detail": {
+        "developers": [
+          "Meret Sports"
+        ],
+        "publishers": [
+          "Meret Sports"
+        ],
+        "genres": [
+          "Indie",
+          "Simulation",
+          "Sports",
+          "Strategy"
+        ],
+        "categories": [
+          "Single-player",
+          "Steam Achievements",
+          "Steam Workshop",
+          "Adjustable Text Size",
+          "#category_playable_at_your_own_pace",
+          "Playable without Timed Input",
+          "Save Anytime"
+        ],
+        "dlc_count": 0,
+        "release": "December 2026",
+        "website": null,
+        "siblings": [],
+        "price": null,
+        "review": null
+      }
+    },
+    {
+      "appid": 4511420,
+      "name": "Cold Site",
+      "release": "Coming soon",
+      "release_known": false,
+      "coming_soon": true,
+      "spike_prob": 0.0053,
+      "expect": "low",
+      "conf": "mid",
+      "factors": [
+        {
+          "name": "genre",
+          "dir": "up",
+          "bucket": "warm"
+        }
+      ],
+      "active_signals": 1,
+      "demo_ccu": null,
+      "twitch_peak": null,
+      "streamers": 0,
+      "news_count": 0,
+      "has_news": false,
+      "dev_best_peak": null,
+      "dev_best_reviews": 0,
+      "web_news": null,
+      "web_views": null,
+      "web_reach": null,
+      "is_free": false,
+      "header_image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4511420/dab324cd3d5c7611bcdb4530f409b7bd40d0139f/header.jpg?t=1781029698",
+      "has_japanese": false,
+      "genres": [
+        "Adventure",
+        "Indie",
+        "Early Access"
+      ],
       "price": null,
       "review": {
         "positive": 0,
@@ -8067,14 +9706,31 @@
         "pct": null
       },
       "detail": {
-        "developers": [],
-        "publishers": [],
-        "genres": [],
-        "categories": [],
-        "dlc_count": null,
-        "release": null,
-        "website": null,
-        "siblings": [],
+        "developers": [
+          "PHANTOM PRODUCTIONS YAZILIM LIMITED SIRKETI"
+        ],
+        "publishers": [
+          "PHANTOM PRODUCTIONS YAZILIM LIMITED SIRKETI"
+        ],
+        "genres": [
+          "Adventure",
+          "Indie",
+          "Early Access"
+        ],
+        "categories": [
+          "Single-player",
+          "Family Sharing"
+        ],
+        "dlc_count": 0,
+        "release": "Coming soon",
+        "website": "https://phantomproductions.com.tr/",
+        "siblings": [
+          {
+            "appid": 4828110,
+            "name": "Phantom Protocol",
+            "ccu": null
+          }
+        ],
         "price": null,
         "review": {
           "positive": 0,
@@ -8084,110 +9740,47 @@
       }
     },
     {
-      "appid": 5628430,
-      "name": "Basketball Manager 2027",
-      "release": null,
+      "appid": 3437190,
+      "name": "Always With You: Meow & Mystery",
+      "release": "8 Dec, 2026",
       "release_known": false,
       "coming_soon": true,
-      "spike_prob": 0.0047,
+      "spike_prob": 0.005,
       "expect": "low",
-      "conf": "low",
-      "factors": [],
-      "active_signals": 0,
-      "demo_ccu": null,
+      "conf": "high",
+      "factors": [
+        {
+          "name": "news_count",
+          "dir": "up",
+          "bucket": "low"
+        },
+        {
+          "name": "genre",
+          "dir": "up",
+          "bucket": "warm"
+        }
+      ],
+      "active_signals": 3,
+      "demo_ccu": 2,
       "twitch_peak": null,
       "streamers": 0,
-      "news_count": 0,
-      "has_news": false,
+      "news_count": 2,
+      "has_news": true,
       "dev_best_peak": null,
       "dev_best_reviews": null,
       "web_news": null,
       "web_views": null,
       "web_reach": null,
       "is_free": false,
-      "header_image": null,
-      "has_japanese": null,
-      "genres": [],
-      "price": null,
-      "review": null,
-      "detail": {
-        "developers": [],
-        "publishers": [],
-        "genres": [],
-        "categories": [],
-        "dlc_count": null,
-        "release": null,
-        "website": null,
-        "siblings": [],
-        "price": null,
-        "review": null
-      }
-    },
-    {
-      "appid": 5661670,
-      "name": "Bleeding Nightmare - Supporter Pack",
-      "release": null,
-      "release_known": false,
-      "coming_soon": true,
-      "spike_prob": 0.0047,
-      "expect": "low",
-      "conf": "low",
-      "factors": [],
-      "active_signals": 0,
-      "demo_ccu": null,
-      "twitch_peak": null,
-      "streamers": 0,
-      "news_count": 0,
-      "has_news": false,
-      "dev_best_peak": null,
-      "dev_best_reviews": null,
-      "web_news": null,
-      "web_views": null,
-      "web_reach": null,
-      "is_free": false,
-      "header_image": null,
-      "has_japanese": null,
-      "genres": [],
-      "price": null,
-      "review": null,
-      "detail": {
-        "developers": [],
-        "publishers": [],
-        "genres": [],
-        "categories": [],
-        "dlc_count": null,
-        "release": null,
-        "website": null,
-        "siblings": [],
-        "price": null,
-        "review": null
-      }
-    },
-    {
-      "appid": 4914850,
-      "name": "Bonded in Darkness",
-      "release": null,
-      "release_known": false,
-      "coming_soon": true,
-      "spike_prob": 0.0047,
-      "expect": "low",
-      "conf": "low",
-      "factors": [],
-      "active_signals": 0,
-      "demo_ccu": null,
-      "twitch_peak": null,
-      "streamers": 0,
-      "news_count": 0,
-      "has_news": false,
-      "dev_best_peak": null,
-      "dev_best_reviews": null,
-      "web_news": null,
-      "web_views": null,
-      "web_reach": null,
-      "is_free": false,
-      "header_image": null,
-      "has_japanese": null,
-      "genres": [],
+      "header_image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3437190/68ae313bdbfecb308dcaa4c3db81ce1096a2f648/header.jpg?t=1796028435",
+      "has_japanese": true,
+      "genres": [
+        "Action",
+        "Casual",
+        "Indie",
+        "Simulation",
+        "Strategy"
+      ],
       "price": null,
       "review": {
         "positive": 0,
@@ -8195,12 +9788,32 @@
         "pct": null
       },
       "detail": {
-        "developers": [],
-        "publishers": [],
-        "genres": [],
-        "categories": [],
-        "dlc_count": null,
-        "release": null,
+        "developers": [
+          "Snowyowl Studio"
+        ],
+        "publishers": [
+          "Snowyowl Studio",
+          "Antelus Games",
+          "Kunyu Games"
+        ],
+        "genres": [
+          "Action",
+          "Casual",
+          "Indie",
+          "Simulation",
+          "Strategy"
+        ],
+        "categories": [
+          "Single-player",
+          "Steam Achievements",
+          "Full controller support",
+          "Steam Cloud",
+          "Stats",
+          "Steam Leaderboards",
+          "Family Sharing"
+        ],
+        "dlc_count": 1,
+        "release": "8 Dec, 2026",
         "website": null,
         "siblings": [],
         "price": null,
@@ -8209,414 +9822,6 @@
           "total": 0,
           "pct": null
         }
-      }
-    },
-    {
-      "appid": 3770340,
-      "name": "Bull Gone Wild",
-      "release": null,
-      "release_known": false,
-      "coming_soon": true,
-      "spike_prob": 0.0047,
-      "expect": "low",
-      "conf": "low",
-      "factors": [],
-      "active_signals": 0,
-      "demo_ccu": null,
-      "twitch_peak": null,
-      "streamers": 0,
-      "news_count": 0,
-      "has_news": false,
-      "dev_best_peak": null,
-      "dev_best_reviews": null,
-      "web_news": null,
-      "web_views": null,
-      "web_reach": null,
-      "is_free": false,
-      "header_image": null,
-      "has_japanese": null,
-      "genres": [],
-      "price": null,
-      "review": {
-        "positive": 0,
-        "total": 0,
-        "pct": null
-      },
-      "detail": {
-        "developers": [],
-        "publishers": [],
-        "genres": [],
-        "categories": [],
-        "dlc_count": null,
-        "release": null,
-        "website": null,
-        "siblings": [],
-        "price": null,
-        "review": {
-          "positive": 0,
-          "total": 0,
-          "pct": null
-        }
-      }
-    },
-    {
-      "appid": 5540210,
-      "name": "Buttracers",
-      "release": null,
-      "release_known": false,
-      "coming_soon": true,
-      "spike_prob": 0.0047,
-      "expect": "low",
-      "conf": "low",
-      "factors": [],
-      "active_signals": 0,
-      "demo_ccu": null,
-      "twitch_peak": null,
-      "streamers": 0,
-      "news_count": 0,
-      "has_news": false,
-      "dev_best_peak": null,
-      "dev_best_reviews": null,
-      "web_news": null,
-      "web_views": null,
-      "web_reach": null,
-      "is_free": false,
-      "header_image": null,
-      "has_japanese": null,
-      "genres": [],
-      "price": null,
-      "review": null,
-      "detail": {
-        "developers": [],
-        "publishers": [],
-        "genres": [],
-        "categories": [],
-        "dlc_count": null,
-        "release": null,
-        "website": null,
-        "siblings": [],
-        "price": null,
-        "review": null
-      }
-    },
-    {
-      "appid": 5300870,
-      "name": "CATLINES",
-      "release": null,
-      "release_known": false,
-      "coming_soon": true,
-      "spike_prob": 0.0047,
-      "expect": "low",
-      "conf": "low",
-      "factors": [],
-      "active_signals": 0,
-      "demo_ccu": null,
-      "twitch_peak": null,
-      "streamers": 0,
-      "news_count": 0,
-      "has_news": false,
-      "dev_best_peak": null,
-      "dev_best_reviews": null,
-      "web_news": null,
-      "web_views": null,
-      "web_reach": null,
-      "is_free": false,
-      "header_image": null,
-      "has_japanese": null,
-      "genres": [],
-      "price": null,
-      "review": null,
-      "detail": {
-        "developers": [],
-        "publishers": [],
-        "genres": [],
-        "categories": [],
-        "dlc_count": null,
-        "release": null,
-        "website": null,
-        "siblings": [],
-        "price": null,
-        "review": null
-      }
-    },
-    {
-      "appid": 5586200,
-      "name": "CTRL+ALT+BURN",
-      "release": null,
-      "release_known": false,
-      "coming_soon": true,
-      "spike_prob": 0.0047,
-      "expect": "low",
-      "conf": "low",
-      "factors": [],
-      "active_signals": 0,
-      "demo_ccu": null,
-      "twitch_peak": null,
-      "streamers": 0,
-      "news_count": 0,
-      "has_news": false,
-      "dev_best_peak": null,
-      "dev_best_reviews": null,
-      "web_news": null,
-      "web_views": null,
-      "web_reach": null,
-      "is_free": false,
-      "header_image": null,
-      "has_japanese": null,
-      "genres": [],
-      "price": null,
-      "review": null,
-      "detail": {
-        "developers": [],
-        "publishers": [],
-        "genres": [],
-        "categories": [],
-        "dlc_count": null,
-        "release": null,
-        "website": null,
-        "siblings": [],
-        "price": null,
-        "review": null
-      }
-    },
-    {
-      "appid": 5282620,
-      "name": "Car? What Car?",
-      "release": null,
-      "release_known": false,
-      "coming_soon": true,
-      "spike_prob": 0.0047,
-      "expect": "low",
-      "conf": "low",
-      "factors": [],
-      "active_signals": 0,
-      "demo_ccu": null,
-      "twitch_peak": null,
-      "streamers": 0,
-      "news_count": 0,
-      "has_news": false,
-      "dev_best_peak": null,
-      "dev_best_reviews": null,
-      "web_news": null,
-      "web_views": null,
-      "web_reach": null,
-      "is_free": false,
-      "header_image": null,
-      "has_japanese": null,
-      "genres": [],
-      "price": null,
-      "review": null,
-      "detail": {
-        "developers": [],
-        "publishers": [],
-        "genres": [],
-        "categories": [],
-        "dlc_count": null,
-        "release": null,
-        "website": null,
-        "siblings": [],
-        "price": null,
-        "review": null
-      }
-    },
-    {
-      "appid": 5623810,
-      "name": "Carpet Forge",
-      "release": null,
-      "release_known": false,
-      "coming_soon": true,
-      "spike_prob": 0.0047,
-      "expect": "low",
-      "conf": "low",
-      "factors": [],
-      "active_signals": 0,
-      "demo_ccu": null,
-      "twitch_peak": null,
-      "streamers": 0,
-      "news_count": 0,
-      "has_news": false,
-      "dev_best_peak": null,
-      "dev_best_reviews": null,
-      "web_news": null,
-      "web_views": null,
-      "web_reach": null,
-      "is_free": false,
-      "header_image": null,
-      "has_japanese": null,
-      "genres": [],
-      "price": null,
-      "review": null,
-      "detail": {
-        "developers": [],
-        "publishers": [],
-        "genres": [],
-        "categories": [],
-        "dlc_count": null,
-        "release": null,
-        "website": null,
-        "siblings": [],
-        "price": null,
-        "review": null
-      }
-    },
-    {
-      "appid": 5480350,
-      "name": "Casual Sokoban Pack",
-      "release": null,
-      "release_known": false,
-      "coming_soon": true,
-      "spike_prob": 0.0047,
-      "expect": "low",
-      "conf": "low",
-      "factors": [],
-      "active_signals": 0,
-      "demo_ccu": null,
-      "twitch_peak": null,
-      "streamers": 0,
-      "news_count": 0,
-      "has_news": false,
-      "dev_best_peak": null,
-      "dev_best_reviews": null,
-      "web_news": null,
-      "web_views": null,
-      "web_reach": null,
-      "is_free": false,
-      "header_image": null,
-      "has_japanese": null,
-      "genres": [],
-      "price": null,
-      "review": null,
-      "detail": {
-        "developers": [],
-        "publishers": [],
-        "genres": [],
-        "categories": [],
-        "dlc_count": null,
-        "release": null,
-        "website": null,
-        "siblings": [],
-        "price": null,
-        "review": null
-      }
-    },
-    {
-      "appid": 5606040,
-      "name": "Chamber One: Devlog DLC",
-      "release": null,
-      "release_known": false,
-      "coming_soon": true,
-      "spike_prob": 0.0047,
-      "expect": "low",
-      "conf": "low",
-      "factors": [],
-      "active_signals": 0,
-      "demo_ccu": null,
-      "twitch_peak": null,
-      "streamers": 0,
-      "news_count": 0,
-      "has_news": false,
-      "dev_best_peak": null,
-      "dev_best_reviews": null,
-      "web_news": null,
-      "web_views": null,
-      "web_reach": null,
-      "is_free": false,
-      "header_image": null,
-      "has_japanese": null,
-      "genres": [],
-      "price": null,
-      "review": null,
-      "detail": {
-        "developers": [],
-        "publishers": [],
-        "genres": [],
-        "categories": [],
-        "dlc_count": null,
-        "release": null,
-        "website": null,
-        "siblings": [],
-        "price": null,
-        "review": null
-      }
-    },
-    {
-      "appid": 5599790,
-      "name": "Chicken Origins",
-      "release": null,
-      "release_known": false,
-      "coming_soon": true,
-      "spike_prob": 0.0047,
-      "expect": "low",
-      "conf": "low",
-      "factors": [],
-      "active_signals": 0,
-      "demo_ccu": null,
-      "twitch_peak": null,
-      "streamers": 0,
-      "news_count": 0,
-      "has_news": false,
-      "dev_best_peak": null,
-      "dev_best_reviews": null,
-      "web_news": null,
-      "web_views": null,
-      "web_reach": null,
-      "is_free": false,
-      "header_image": null,
-      "has_japanese": null,
-      "genres": [],
-      "price": null,
-      "review": null,
-      "detail": {
-        "developers": [],
-        "publishers": [],
-        "genres": [],
-        "categories": [],
-        "dlc_count": null,
-        "release": null,
-        "website": null,
-        "siblings": [],
-        "price": null,
-        "review": null
-      }
-    },
-    {
-      "appid": 5323740,
-      "name": "Christmas Yarn 5",
-      "release": null,
-      "release_known": false,
-      "coming_soon": true,
-      "spike_prob": 0.0047,
-      "expect": "low",
-      "conf": "low",
-      "factors": [],
-      "active_signals": 0,
-      "demo_ccu": null,
-      "twitch_peak": null,
-      "streamers": 0,
-      "news_count": 0,
-      "has_news": false,
-      "dev_best_peak": null,
-      "dev_best_reviews": null,
-      "web_news": null,
-      "web_views": null,
-      "web_reach": null,
-      "is_free": false,
-      "header_image": null,
-      "has_japanese": null,
-      "genres": [],
-      "price": null,
-      "review": null,
-      "detail": {
-        "developers": [],
-        "publishers": [],
-        "genres": [],
-        "categories": [],
-        "dlc_count": null,
-        "release": null,
-        "website": null,
-        "siblings": [],
-        "price": null,
-        "review": null
       }
     },
     {
@@ -8673,6 +9878,72 @@
         "dlc_count": 0,
         "release": "To be announced",
         "website": "https://8dc.app",
+        "siblings": [],
+        "price": null,
+        "review": null
+      }
+    },
+    {
+      "appid": 5629150,
+      "name": "A Chat with Naila",
+      "release": "9 Dec, 2026",
+      "release_known": false,
+      "coming_soon": true,
+      "spike_prob": 0.0046,
+      "expect": "low",
+      "conf": "high",
+      "factors": [
+        {
+          "name": "genre",
+          "dir": "up",
+          "bucket": "warm"
+        }
+      ],
+      "active_signals": 2,
+      "demo_ccu": null,
+      "twitch_peak": null,
+      "streamers": 0,
+      "news_count": 0,
+      "has_news": false,
+      "dev_best_peak": null,
+      "dev_best_reviews": null,
+      "web_news": null,
+      "web_views": null,
+      "web_reach": null,
+      "is_free": true,
+      "header_image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5629150/8304f99c6257aa477a55288a534fa20a11f098e8/header.jpg?t=1795536664",
+      "has_japanese": false,
+      "genres": [
+        "Adventure",
+        "Simulation",
+        "Free To Play"
+      ],
+      "price": null,
+      "review": null,
+      "detail": {
+        "developers": [
+          "m4u2ic3"
+        ],
+        "publishers": [
+          "m4u2ic3"
+        ],
+        "genres": [
+          "Adventure",
+          "Simulation",
+          "Free To Play"
+        ],
+        "categories": [
+          "Single-player",
+          "Steam Achievements",
+          "Custom Volume Controls",
+          "#category_playable_at_your_own_pace",
+          "Playable without Timed Input",
+          "Save Anytime",
+          "Stereo Sound"
+        ],
+        "dlc_count": 1,
+        "release": "9 Dec, 2026",
+        "website": null,
         "siblings": [],
         "price": null,
         "review": null
@@ -8959,6 +10230,80 @@
       }
     },
     {
+      "appid": 4914850,
+      "name": "Bonded in Darkness",
+      "release": "8 Dec, 2026",
+      "release_known": false,
+      "coming_soon": true,
+      "spike_prob": 0.0046,
+      "expect": "low",
+      "conf": "high",
+      "factors": [
+        {
+          "name": "genre",
+          "dir": "up",
+          "bucket": "warm"
+        }
+      ],
+      "active_signals": 2,
+      "demo_ccu": null,
+      "twitch_peak": null,
+      "streamers": 0,
+      "news_count": 0,
+      "has_news": false,
+      "dev_best_peak": null,
+      "dev_best_reviews": null,
+      "web_news": null,
+      "web_views": null,
+      "web_reach": null,
+      "is_free": true,
+      "header_image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4914850/12e49d331522a6480d2f04aa54f33d95cb815ef3/header.jpg?t=1795118558",
+      "has_japanese": false,
+      "genres": [
+        "Casual",
+        "Indie",
+        "Free To Play"
+      ],
+      "price": null,
+      "review": {
+        "positive": 0,
+        "total": 0,
+        "pct": null
+      },
+      "detail": {
+        "developers": [
+          "Cosmic Atelier"
+        ],
+        "publishers": [
+          "Cosmic Atelier"
+        ],
+        "genres": [
+          "Casual",
+          "Indie",
+          "Free To Play"
+        ],
+        "categories": [
+          "Single-player",
+          "Steam Achievements",
+          "Full controller support",
+          "Captions available",
+          "Color Alternatives",
+          "Custom Volume Controls",
+          "Keyboard Only Option"
+        ],
+        "dlc_count": 0,
+        "release": "8 Dec, 2026",
+        "website": null,
+        "siblings": [],
+        "price": null,
+        "review": {
+          "positive": 0,
+          "total": 0,
+          "pct": null
+        }
+      }
+    },
+    {
       "appid": 4025850,
       "name": "Botlands",
       "release": "To be announced",
@@ -9101,66 +10446,12 @@
       }
     },
     {
-      "appid": 4654240,
-      "name": "Beyond The Blight",
-      "release": null,
-      "release_known": false,
-      "coming_soon": true,
-      "spike_prob": 0.0045,
-      "expect": "low",
-      "conf": "high",
-      "factors": [
-        {
-          "name": "news_count",
-          "dir": "up",
-          "bucket": "low"
-        }
-      ],
-      "active_signals": 2,
-      "demo_ccu": 7,
-      "twitch_peak": null,
-      "streamers": 0,
-      "news_count": 1,
-      "has_news": true,
-      "dev_best_peak": null,
-      "dev_best_reviews": null,
-      "web_news": null,
-      "web_views": null,
-      "web_reach": null,
-      "is_free": false,
-      "header_image": null,
-      "has_japanese": null,
-      "genres": [],
-      "price": null,
-      "review": {
-        "positive": 0,
-        "total": 0,
-        "pct": null
-      },
-      "detail": {
-        "developers": [],
-        "publishers": [],
-        "genres": [],
-        "categories": [],
-        "dlc_count": null,
-        "release": null,
-        "website": null,
-        "siblings": [],
-        "price": null,
-        "review": {
-          "positive": 0,
-          "total": 0,
-          "pct": null
-        }
-      }
-    },
-    {
       "appid": 4651500,
       "name": "Alchemania",
       "release": "Coming soon",
       "release_known": false,
       "coming_soon": true,
-      "spike_prob": 0.0042,
+      "spike_prob": 0.0043,
       "expect": "low",
       "conf": "high",
       "factors": [
@@ -9236,7 +10527,7 @@
       "release": "7 Dec, 2026",
       "release_known": false,
       "coming_soon": true,
-      "spike_prob": 0.0042,
+      "spike_prob": 0.0043,
       "expect": "low",
       "conf": "high",
       "factors": [
@@ -9319,7 +10610,7 @@
       "release": "Coming soon",
       "release_known": false,
       "coming_soon": true,
-      "spike_prob": 0.0042,
+      "spike_prob": 0.0043,
       "expect": "low",
       "conf": "high",
       "factors": [
@@ -9394,7 +10685,7 @@
       "release": "Coming soon",
       "release_known": false,
       "coming_soon": true,
-      "spike_prob": 0.0042,
+      "spike_prob": 0.0043,
       "expect": "low",
       "conf": "high",
       "factors": [
@@ -9471,7 +10762,7 @@
       "release": "Coming soon",
       "release_known": false,
       "coming_soon": true,
-      "spike_prob": 0.0042,
+      "spike_prob": 0.0043,
       "expect": "low",
       "conf": "high",
       "factors": [
@@ -9547,7 +10838,7 @@
       "release": "Coming soon",
       "release_known": false,
       "coming_soon": true,
-      "spike_prob": 0.0042,
+      "spike_prob": 0.0043,
       "expect": "low",
       "conf": "high",
       "factors": [
@@ -9624,7 +10915,7 @@
       "release": "Q4 2026",
       "release_known": false,
       "coming_soon": true,
-      "spike_prob": 0.0042,
+      "spike_prob": 0.0043,
       "expect": "low",
       "conf": "high",
       "factors": [
@@ -9703,7 +10994,7 @@
       "release": "Q4 2026",
       "release_known": false,
       "coming_soon": true,
-      "spike_prob": 0.0042,
+      "spike_prob": 0.0043,
       "expect": "low",
       "conf": "high",
       "factors": [
@@ -9779,7 +11070,7 @@
       "release": "26 Feb, 2027",
       "release_known": false,
       "coming_soon": true,
-      "spike_prob": 0.0042,
+      "spike_prob": 0.0043,
       "expect": "low",
       "conf": "high",
       "factors": [
@@ -9847,7 +11138,7 @@
       "release": "Coming soon",
       "release_known": false,
       "coming_soon": true,
-      "spike_prob": 0.0042,
+      "spike_prob": 0.0043,
       "expect": "low",
       "conf": "high",
       "factors": [
@@ -9935,7 +11226,7 @@
       "release": "Coming soon",
       "release_known": false,
       "coming_soon": true,
-      "spike_prob": 0.0042,
+      "spike_prob": 0.0043,
       "expect": "low",
       "conf": "high",
       "factors": [
@@ -10617,6 +11908,88 @@
       }
     },
     {
+      "appid": 5418630,
+      "name": "BOO & BONES: Bring the Village Back to Life",
+      "release": "8 Dec, 2026",
+      "release_known": false,
+      "coming_soon": true,
+      "spike_prob": 0.0015,
+      "expect": "low",
+      "conf": "high",
+      "factors": [
+        {
+          "name": "dev_best_reviews",
+          "dir": "up",
+          "bucket": "low"
+        },
+        {
+          "name": "genre",
+          "dir": "up",
+          "bucket": "warm"
+        }
+      ],
+      "active_signals": 4,
+      "demo_ccu": 2,
+      "twitch_peak": null,
+      "streamers": 0,
+      "news_count": 0,
+      "has_news": false,
+      "dev_best_peak": 2,
+      "dev_best_reviews": 1,
+      "web_news": null,
+      "web_views": null,
+      "web_reach": null,
+      "is_free": false,
+      "header_image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5418630/62fb2c374dba48937dcf1dc08fdcad2741f08b4e/header.jpg?t=1796148878",
+      "has_japanese": true,
+      "genres": [
+        "Casual",
+        "Indie",
+        "Simulation"
+      ],
+      "price": null,
+      "review": null,
+      "detail": {
+        "developers": [
+          "Umbrae Corporation"
+        ],
+        "publishers": [
+          "Umbrae Corporation"
+        ],
+        "genres": [
+          "Casual",
+          "Indie",
+          "Simulation"
+        ],
+        "categories": [
+          "Single-player",
+          "Steam Achievements",
+          "Camera Comfort",
+          "Custom Volume Controls",
+          "#category_playable_at_your_own_pace",
+          "Playable without Timed Input",
+          "Save Anytime"
+        ],
+        "dlc_count": 0,
+        "release": "8 Dec, 2026",
+        "website": null,
+        "siblings": [
+          {
+            "appid": 5556210,
+            "name": "BOO & BONES: Bring the Village Back to Life Demo",
+            "ccu": 1
+          },
+          {
+            "appid": 4765780,
+            "name": "SOULMINE",
+            "ccu": null
+          }
+        ],
+        "price": null,
+        "review": null
+      }
+    },
+    {
       "appid": 4345060,
       "name": "BUDGE",
       "release": "Coming soon",
@@ -10904,6 +12277,87 @@
       }
     },
     {
+      "appid": 3915640,
+      "name": "Cardoom",
+      "release": "7 Dec, 2026",
+      "release_known": false,
+      "coming_soon": true,
+      "spike_prob": 0.0015,
+      "expect": "low",
+      "conf": "high",
+      "factors": [
+        {
+          "name": "dev_best_reviews",
+          "dir": "up",
+          "bucket": "low"
+        },
+        {
+          "name": "genre",
+          "dir": "up",
+          "bucket": "warm"
+        }
+      ],
+      "active_signals": 4,
+      "demo_ccu": 1,
+      "twitch_peak": null,
+      "streamers": 0,
+      "news_count": 0,
+      "has_news": false,
+      "dev_best_peak": 9,
+      "dev_best_reviews": 88,
+      "web_news": null,
+      "web_views": null,
+      "web_reach": null,
+      "is_free": false,
+      "header_image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3915640/0b068cdb5ddf7dd0c66a23c6c447b57dfb8270ec/header.jpg?t=1795773150",
+      "has_japanese": false,
+      "genres": [
+        "Strategy"
+      ],
+      "price": null,
+      "review": {
+        "positive": 0,
+        "total": 0,
+        "pct": null
+      },
+      "detail": {
+        "developers": [
+          "KJGames"
+        ],
+        "publishers": [
+          "KJGames"
+        ],
+        "genres": [
+          "Strategy"
+        ],
+        "categories": [
+          "Single-player",
+          "Steam Achievements",
+          "Adjustable Difficulty",
+          "Mouse Only Option",
+          "#category_playable_at_your_own_pace",
+          "Playable without Timed Input",
+          "Steam Cloud"
+        ],
+        "dlc_count": 0,
+        "release": "7 Dec, 2026",
+        "website": null,
+        "siblings": [
+          {
+            "appid": 3868720,
+            "name": "Doomfields",
+            "ccu": 1
+          }
+        ],
+        "price": null,
+        "review": {
+          "positive": 0,
+          "total": 0,
+          "pct": null
+        }
+      }
+    },
+    {
       "appid": 5092860,
       "name": "AimFit",
       "release": "Coming soon",
@@ -11171,46 +12625,6 @@
           "total": 0,
           "pct": null
         }
-      }
-    },
-    {
-      "appid": 5418630,
-      "name": "BOO & BONES: Bring the Village Back to Life",
-      "release": null,
-      "release_known": false,
-      "coming_soon": true,
-      "spike_prob": 0.0012,
-      "expect": "low",
-      "conf": "mid",
-      "factors": [],
-      "active_signals": 1,
-      "demo_ccu": 1,
-      "twitch_peak": null,
-      "streamers": 0,
-      "news_count": 0,
-      "has_news": false,
-      "dev_best_peak": null,
-      "dev_best_reviews": null,
-      "web_news": null,
-      "web_views": null,
-      "web_reach": null,
-      "is_free": false,
-      "header_image": null,
-      "has_japanese": null,
-      "genres": [],
-      "price": null,
-      "review": null,
-      "detail": {
-        "developers": [],
-        "publishers": [],
-        "genres": [],
-        "categories": [],
-        "dlc_count": null,
-        "release": null,
-        "website": null,
-        "siblings": [],
-        "price": null,
-        "review": null
       }
     },
     {
@@ -11520,6 +12934,168 @@
       }
     },
     {
+      "appid": 4947530,
+      "name": "Be A Chameleon",
+      "release": "Coming soon",
+      "release_known": false,
+      "coming_soon": true,
+      "spike_prob": 0.0011,
+      "expect": "low",
+      "conf": "high",
+      "factors": [
+        {
+          "name": "genre",
+          "dir": "up",
+          "bucket": "warm"
+        }
+      ],
+      "active_signals": 3,
+      "demo_ccu": 1,
+      "twitch_peak": null,
+      "streamers": 0,
+      "news_count": 0,
+      "has_news": false,
+      "dev_best_peak": 1,
+      "dev_best_reviews": null,
+      "web_news": null,
+      "web_views": null,
+      "web_reach": null,
+      "is_free": false,
+      "header_image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4947530/b4b146eae91d7736efc0efa8f7895b23f13fbf50/header.jpg?t=1793937769",
+      "has_japanese": false,
+      "genres": [
+        "Adventure",
+        "Casual",
+        "Indie",
+        "Simulation"
+      ],
+      "price": null,
+      "review": {
+        "positive": 0,
+        "total": 0,
+        "pct": null
+      },
+      "detail": {
+        "developers": [
+          "Treta Studios"
+        ],
+        "publishers": [
+          "Treta Studios"
+        ],
+        "genres": [
+          "Adventure",
+          "Casual",
+          "Indie",
+          "Simulation"
+        ],
+        "categories": [
+          "Single-player",
+          "Tracked Controller Support",
+          "VR Only",
+          "#category_playable_at_your_own_pace",
+          "Playable without Timed Input",
+          "Stereo Sound",
+          "Family Sharing"
+        ],
+        "dlc_count": 1,
+        "release": "Coming soon",
+        "website": null,
+        "siblings": [
+          {
+            "appid": 5368540,
+            "name": "Be A Chameleon Demo",
+            "ccu": 1
+          }
+        ],
+        "price": null,
+        "review": {
+          "positive": 0,
+          "total": 0,
+          "pct": null
+        }
+      }
+    },
+    {
+      "appid": 3462780,
+      "name": "Bee Space",
+      "release": "7 Dec, 2026",
+      "release_known": false,
+      "coming_soon": true,
+      "spike_prob": 0.0011,
+      "expect": "low",
+      "conf": "high",
+      "factors": [
+        {
+          "name": "genre",
+          "dir": "up",
+          "bucket": "warm"
+        }
+      ],
+      "active_signals": 3,
+      "demo_ccu": 1,
+      "twitch_peak": null,
+      "streamers": 0,
+      "news_count": 0,
+      "has_news": false,
+      "dev_best_peak": 1,
+      "dev_best_reviews": null,
+      "web_news": null,
+      "web_views": null,
+      "web_reach": null,
+      "is_free": false,
+      "header_image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3462780/be2acd8ada711262186da32f106550e57a8a5125/header.jpg?t=1795775349",
+      "has_japanese": true,
+      "genres": [
+        "Casual",
+        "Indie",
+        "Strategy"
+      ],
+      "price": null,
+      "review": {
+        "positive": 0,
+        "total": 0,
+        "pct": null
+      },
+      "detail": {
+        "developers": [
+          "Polykite Games"
+        ],
+        "publishers": [
+          "Polykite Games"
+        ],
+        "genres": [
+          "Casual",
+          "Indie",
+          "Strategy"
+        ],
+        "categories": [
+          "Single-player",
+          "Full controller support",
+          "DualShock Controller Support",
+          "DualShock Controller Support",
+          "DualSense Controller Support",
+          "DualSense Controller Support",
+          "Steam Cloud"
+        ],
+        "dlc_count": 0,
+        "release": "7 Dec, 2026",
+        "website": "https://beespacegame.com",
+        "siblings": [
+          {
+            "appid": 4809440,
+            "name": "Bee Space (Demo)",
+            "ccu": 1
+          }
+        ],
+        "price": null,
+        "review": {
+          "positive": 0,
+          "total": 0,
+          "pct": null
+        }
+      }
+    },
+    {
       "appid": 4712150,
       "name": "Black Hole Surfers",
       "release": "Coming soon",
@@ -11745,6 +13321,84 @@
           {
             "appid": 4742050,
             "name": "Catnip Cosmos (Demo)",
+            "ccu": 1
+          }
+        ],
+        "price": null,
+        "review": {
+          "positive": 0,
+          "total": 0,
+          "pct": null
+        }
+      }
+    },
+    {
+      "appid": 4287840,
+      "name": "Cold Decks",
+      "release": "Coming soon",
+      "release_known": false,
+      "coming_soon": true,
+      "spike_prob": 0.0011,
+      "expect": "low",
+      "conf": "high",
+      "factors": [
+        {
+          "name": "genre",
+          "dir": "up",
+          "bucket": "warm"
+        }
+      ],
+      "active_signals": 3,
+      "demo_ccu": 1,
+      "twitch_peak": null,
+      "streamers": 0,
+      "news_count": 0,
+      "has_news": false,
+      "dev_best_peak": 2,
+      "dev_best_reviews": null,
+      "web_news": null,
+      "web_views": null,
+      "web_reach": null,
+      "is_free": false,
+      "header_image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4287840/7a4f33db799d07cb29638ddf4aad14aa24afd454/header.jpg?t=1778450497",
+      "has_japanese": false,
+      "genres": [
+        "Indie",
+        "Strategy"
+      ],
+      "price": null,
+      "review": {
+        "positive": 0,
+        "total": 0,
+        "pct": null
+      },
+      "detail": {
+        "developers": [
+          "Parnassus Games"
+        ],
+        "publishers": [
+          "Parnassus Games"
+        ],
+        "genres": [
+          "Indie",
+          "Strategy"
+        ],
+        "categories": [
+          "Single-player",
+          "Adjustable Text Size",
+          "Camera Comfort",
+          "Custom Volume Controls",
+          "Mouse Only Option",
+          "#category_playable_at_your_own_pace",
+          "Playable without Timed Input"
+        ],
+        "dlc_count": 0,
+        "release": "Coming soon",
+        "website": null,
+        "siblings": [
+          {
+            "appid": 4288610,
+            "name": "Cold Decks (Demo)",
             "ccu": 1
           }
         ],
