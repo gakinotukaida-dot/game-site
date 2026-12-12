@@ -2,7 +2,7 @@
   "view": "prediction_scorecard",
   "schema": "prediction_scorecard_v1",
   "note": "羽根予想の答え合わせ（as-of・リーク無し）。holdout=過去を70/30分割しtrainだけで学習しtestを採点（honestなバックテスト）。live=発売前に記録した予測→発売後の結果（最も硬い真のout-of-sample・日々増える）。calibration は「◯%と予測した群が実際に何%跳ねたか」＝予測と実測が近いほど信頼できる。",
-  "generated_at": "2026-12-11T22:42:34.184060+00:00",
+  "generated_at": "2026-12-12T21:20:33.608436+00:00",
   "params": {
     "lookback_days": 180,
     "outcome_days": 14,
@@ -18,20 +18,20 @@
     ]
   },
   "holdout": {
-    "n_pairs": 13025,
-    "train_n": 9204,
-    "test_n": 3821,
+    "n_pairs": 13220,
+    "train_n": 9340,
+    "test_n": 3880,
     "ready": true,
     "metrics": {
-      "n": 3821,
-      "hits": 108,
-      "base_rate": 0.02826,
-      "top_decile_n": 382,
-      "top_decile_rate": 0.17801,
-      "top_decile_lift": 6.3,
-      "brier": 0.02148,
-      "high_conf_n": 282,
-      "high_conf_rate": 0.22695
+      "n": 3880,
+      "hits": 111,
+      "base_rate": 0.02861,
+      "top_decile_n": 388,
+      "top_decile_rate": 0.18041,
+      "top_decile_lift": 6.31,
+      "brier": 0.0216,
+      "high_conf_n": 270,
+      "high_conf_rate": 0.24074
     },
     "calibration": [
       {
@@ -39,54 +39,54 @@
           0.0,
           0.02
         ],
-        "n": 2890,
-        "pred_mean": 0.0075,
-        "actual_rate": 0.0052
+        "n": 2935,
+        "pred_mean": 0.0076,
+        "actual_rate": 0.0055
       },
       {
         "range": [
           0.02,
           0.05
         ],
-        "n": 394,
-        "pred_mean": 0.0338,
-        "actual_rate": 0.0381
+        "n": 486,
+        "pred_mean": 0.0364,
+        "actual_rate": 0.0412
       },
       {
         "range": [
           0.05,
           0.1
         ],
-        "n": 283,
-        "pred_mean": 0.0605,
-        "actual_rate": 0.0565
+        "n": 197,
+        "pred_mean": 0.0629,
+        "actual_rate": 0.0558
       },
       {
         "range": [
           0.1,
           0.2
         ],
-        "n": 141,
-        "pred_mean": 0.1419,
-        "actual_rate": 0.1348
+        "n": 149,
+        "pred_mean": 0.1411,
+        "actual_rate": 0.1342
       },
       {
         "range": [
           0.2,
           0.4
         ],
-        "n": 57,
-        "pred_mean": 0.2742,
-        "actual_rate": 0.2632
+        "n": 56,
+        "pred_mean": 0.2804,
+        "actual_rate": 0.2679
       },
       {
         "range": [
           0.4,
           1.0
         ],
-        "n": 56,
-        "pred_mean": 0.6544,
-        "actual_rate": 0.5
+        "n": 57,
+        "pred_mean": 0.6677,
+        "actual_rate": 0.5088
       }
     ],
     "examples": [
@@ -94,7 +94,7 @@
         "appid": 3259780,
         "name": "FINAL FANTASY RESONANCE",
         "release": "2026-10-22",
-        "pred": 0.9998,
+        "pred": 0.9999,
         "hit": true,
         "launch_peak": 42885
       },
@@ -102,7 +102,7 @@
         "appid": 1551980,
         "name": "Clive Barker's Hellraiser: Revival",
         "release": "2026-10-08",
-        "pred": 0.9994,
+        "pred": 0.9997,
         "hit": true,
         "launch_peak": 9475
       },
@@ -110,7 +110,7 @@
         "appid": 2638890,
         "name": "Onimusha: Way of the Sword",
         "release": "2026-09-03",
-        "pred": 0.9986,
+        "pred": 0.9994,
         "hit": true,
         "launch_peak": 84889
       },
@@ -118,7 +118,7 @@
         "appid": 4225980,
         "name": "Trails in the Sky 2nd Chapter",
         "release": "2026-09-16",
-        "pred": 0.9984,
+        "pred": 0.9989,
         "hit": true,
         "launch_peak": 15335
       },
@@ -126,7 +126,7 @@
         "appid": 4487060,
         "name": "Northgard Battlegrounds",
         "release": "2026-10-27",
-        "pred": 0.9859,
+        "pred": 0.9907,
         "hit": false,
         "launch_peak": 588
       },
@@ -134,7 +134,7 @@
         "appid": 2764460,
         "name": "Sandustry",
         "release": "2026-08-13",
-        "pred": 0.9656,
+        "pred": 0.9769,
         "hit": true,
         "launch_peak": 12531
       },
@@ -142,7 +142,7 @@
         "appid": 3808690,
         "name": "Pathogenic",
         "release": "2026-07-16",
-        "pred": 0.9654,
+        "pred": 0.9735,
         "hit": true,
         "launch_peak": 5893
       },
@@ -150,7 +150,7 @@
         "appid": 3883570,
         "name": "Invokyr",
         "release": "2026-10-08",
-        "pred": 0.9552,
+        "pred": 0.9677,
         "hit": true,
         "launch_peak": 10009
       },
@@ -158,15 +158,31 @@
         "appid": 3024130,
         "name": "Pao Pao",
         "release": "2026-10-26",
-        "pred": 0.9524,
+        "pred": 0.9525,
         "hit": true,
         "launch_peak": 5729
+      },
+      {
+        "appid": 5527800,
+        "name": "No Asteroids",
+        "release": "2026-11-24",
+        "pred": 0.9523,
+        "hit": true,
+        "launch_peak": 18449
+      },
+      {
+        "appid": 2870790,
+        "name": "Dumpster Gang",
+        "release": "2026-12-03",
+        "pred": 0.9523,
+        "hit": true,
+        "launch_peak": 12624
       },
       {
         "appid": 3669870,
         "name": "CONTROL Resonant",
         "release": "2026-09-24",
-        "pred": 0.9436,
+        "pred": 0.9469,
         "hit": true,
         "launch_peak": 42770
       },
@@ -174,74 +190,58 @@
         "appid": 4183130,
         "name": "DOPAMINE",
         "release": "2026-11-20",
-        "pred": 0.9302,
+        "pred": 0.9301,
         "hit": false,
         "launch_peak": 213
-      },
-      {
-        "appid": 5527800,
-        "name": "No Asteroids",
-        "release": "2026-11-24",
-        "pred": 0.9213,
-        "hit": true,
-        "launch_peak": 18449
       },
       {
         "appid": 2936290,
         "name": "The Life and Suffering of Prince Jerian",
         "release": "2026-07-20",
-        "pred": 0.8998,
+        "pred": 0.9059,
         "hit": true,
         "launch_peak": 1775
       },
       {
-        "appid": 3010850,
-        "name": "Gears of War: E-Day",
-        "release": "2026-10-06",
-        "pred": 0.899,
-        "hit": true,
-        "launch_peak": 28695
-      },
-      {
-        "appid": 3949550,
-        "name": "1666: Amsterdam",
-        "release": "2026-08-25",
-        "pred": 0.8697,
-        "hit": true,
-        "launch_peak": 1456
+        "appid": 5085740,
+        "name": "Needle in a Haystack",
+        "release": "2026-09-29",
+        "pred": 0.9038,
+        "hit": false,
+        "launch_peak": 547
       }
     ]
   },
   "live": {
     "counts": {
       "settling": {
-        "n": 457,
+        "n": 447,
         "hits": 0
       },
       "pending": {
-        "n": 2097,
+        "n": 2110,
         "hits": 0
       },
       "resolved": {
-        "n": 7396,
+        "n": 7402,
         "hits": 265
       },
       "unobserved": {
-        "n": 3826,
+        "n": 3830,
         "hits": 0
       }
     },
-    "pending": 2097,
-    "settling": 457,
-    "resolved": 7396,
+    "pending": 2110,
+    "settling": 447,
+    "resolved": 7402,
     "metrics": {
-      "n": 7396,
+      "n": 7402,
       "hits": 265,
-      "base_rate": 0.03583,
-      "top_decile_n": 739,
-      "top_decile_rate": 0.23139,
-      "top_decile_lift": 6.46,
-      "brier": 0.02689,
+      "base_rate": 0.0358,
+      "top_decile_n": 740,
+      "top_decile_rate": 0.22973,
+      "top_decile_lift": 6.42,
+      "brier": 0.02687,
       "high_conf_n": 457,
       "high_conf_rate": 0.32823
     },
@@ -251,7 +251,7 @@
           0.0,
           0.02
         ],
-        "n": 5734,
+        "n": 5740,
         "pred_mean": 0.0052,
         "actual_rate": 0.0105
       },
