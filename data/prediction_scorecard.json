@@ -2,7 +2,7 @@
   "view": "prediction_scorecard",
   "schema": "prediction_scorecard_v1",
   "note": "羽根予想の答え合わせ（as-of・リーク無し）。holdout=過去を70/30分割しtrainだけで学習しtestを採点（honestなバックテスト）。live=発売前に記録した予測→発売後の結果（最も硬い真のout-of-sample・日々増える）。calibration は「◯%と予測した群が実際に何%跳ねたか」＝予測と実測が近いほど信頼できる。",
-  "generated_at": "2026-12-16T01:46:43.903682+00:00",
+  "generated_at": "2026-12-16T16:31:19.173408+00:00",
   "params": {
     "lookback_days": 180,
     "outcome_days": 14,
@@ -18,18 +18,18 @@
     ]
   },
   "holdout": {
-    "n_pairs": 13348,
-    "train_n": 9427,
-    "test_n": 3921,
+    "n_pairs": 13362,
+    "train_n": 9439,
+    "test_n": 3923,
     "ready": true,
     "metrics": {
-      "n": 3921,
+      "n": 3923,
       "hits": 114,
-      "base_rate": 0.02907,
+      "base_rate": 0.02906,
       "top_decile_n": 392,
       "top_decile_rate": 0.18878,
-      "top_decile_lift": 6.49,
-      "brier": 0.02191,
+      "top_decile_lift": 6.5,
+      "brier": 0.02182,
       "high_conf_n": 274,
       "high_conf_rate": 0.24818
     },
@@ -39,7 +39,7 @@
           0.0,
           0.02
         ],
-        "n": 2965,
+        "n": 2967,
         "pred_mean": 0.0076,
         "actual_rate": 0.0051
       },
@@ -58,7 +58,7 @@
           0.1
         ],
         "n": 167,
-        "pred_mean": 0.0636,
+        "pred_mean": 0.0635,
         "actual_rate": 0.0599
       },
       {
@@ -85,7 +85,7 @@
           1.0
         ],
         "n": 58,
-        "pred_mean": 0.6662,
+        "pred_mean": 0.6743,
         "actual_rate": 0.5172
       }
     ],
@@ -182,7 +182,7 @@
         "appid": 3669870,
         "name": "CONTROL Resonant",
         "release": "2026-09-24",
-        "pred": 0.9488,
+        "pred": 0.9489,
         "hit": true,
         "launch_peak": 42770
       },
@@ -190,9 +190,17 @@
         "appid": 4183130,
         "name": "DOPAMINE",
         "release": "2026-11-20",
-        "pred": 0.9329,
+        "pred": 0.933,
         "hit": false,
         "launch_peak": 213
+      },
+      {
+        "appid": 3384600,
+        "name": "Professor Layton and the New World of Steam",
+        "release": "2026-12-09",
+        "pred": 0.9204,
+        "hit": true,
+        "launch_peak": 1985
       },
       {
         "appid": 2936290,
@@ -201,47 +209,39 @@
         "pred": 0.9153,
         "hit": true,
         "launch_peak": 1775
-      },
-      {
-        "appid": 3010850,
-        "name": "Gears of War: E-Day",
-        "release": "2026-10-06",
-        "pred": 0.9084,
-        "hit": true,
-        "launch_peak": 28695
       }
     ]
   },
   "live": {
     "counts": {
-      "pending": {
-        "n": 1872,
+      "settling": {
+        "n": 502,
         "hits": 0
       },
-      "settling": {
-        "n": 589,
+      "pending": {
+        "n": 1909,
         "hits": 0
       },
       "resolved": {
-        "n": 7574,
-        "hits": 268
+        "n": 7618,
+        "hits": 269
       },
       "unobserved": {
-        "n": 3963,
+        "n": 4006,
         "hits": 0
       }
     },
-    "pending": 1872,
-    "settling": 589,
-    "resolved": 7574,
+    "pending": 1909,
+    "settling": 502,
+    "resolved": 7618,
     "metrics": {
-      "n": 7574,
-      "hits": 268,
-      "base_rate": 0.03538,
-      "top_decile_n": 757,
-      "top_decile_rate": 0.22985,
-      "top_decile_lift": 6.5,
-      "brier": 0.02663,
+      "n": 7618,
+      "hits": 269,
+      "base_rate": 0.03531,
+      "top_decile_n": 761,
+      "top_decile_rate": 0.22865,
+      "top_decile_lift": 6.48,
+      "brier": 0.0266,
       "high_conf_n": 472,
       "high_conf_rate": 0.32415
     },
@@ -251,27 +251,27 @@
           0.0,
           0.02
         ],
-        "n": 5884,
+        "n": 5925,
         "pred_mean": 0.0052,
-        "actual_rate": 0.0104
+        "actual_rate": 0.0105
       },
       {
         "range": [
           0.02,
           0.05
         ],
-        "n": 815,
-        "pred_mean": 0.03,
-        "actual_rate": 0.0344
+        "n": 817,
+        "pred_mean": 0.0299,
+        "actual_rate": 0.0343
       },
       {
         "range": [
           0.05,
           0.1
         ],
-        "n": 389,
+        "n": 390,
         "pred_mean": 0.0683,
-        "actual_rate": 0.0643
+        "actual_rate": 0.0641
       },
       {
         "range": [
