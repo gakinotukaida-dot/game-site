@@ -1,0 +1,39 @@
+# Shadow comparison for the web source switch (stage 2 of the AppID switch = compare only).
+# Location: .github/workflows/prelaunch_websource_shadow.yml
+# Role: reads the same games four times (current name sources / web_views from AppID / web_reach from AppID /
+#       both from AppID), trains the same MODEL_KIND with the same EXCLUDE_FEATURES as production on the same
+#       70/30 split, and prints test metrics, the pre-registered criteria (Notion game-site 1015-2144-G9) and how
+#       many rows have no value. Manual run only (workflow_dispatch).
+# Safety: DB read-only (SELECT only). Writes only a temp JSON inside the runner. Nothing is committed,
+#         the site, data/*.json and the production model are not touched.
+# Undo: delete this file (and the SHADOW_WEB_SOURCE block in scripts/prelaunch_model.py if no longer needed).
+name: prelaunch web source shadow (name vs AppID)
+
+on:
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+jobs:
+  shadow:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: pip install "psycopg2-binary>=2.9"
+      - name: Compare name vs AppID web sources (DB read-only / temp output only)
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          # Keep these two equal to prelaunch_model.yml so the comparison uses the production conditions.
+          MODEL_KIND: lr
+          EXCLUDE_FEATURES: twitch_peak,streamers
+          SHADOW_WEB_SOURCE: "1"
+          OUT_PATH: ${{ runner.temp }}/prelaunch_websource_shadow.json
+        run: python scripts/prelaunch_model.py
+      - name: Print comparison JSON
+        env:
+          OUT_PATH: ${{ runner.temp }}/prelaunch_websource_shadow.json
+        run: python -c "import json,os; print(json.dumps(json.load(open(os.environ['OUT_PATH']))['shadow_web_source_compare'], ensure_ascii=False, indent=1))"

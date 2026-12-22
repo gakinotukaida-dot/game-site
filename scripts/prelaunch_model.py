@@ -53,6 +53,11 @@ SHADOW_COMPARE = (os.environ.get("SHADOW_COMPARE") or "").strip().lower() in ("1
 # Same 70/30 split, same MODEL_KIND: "current" (EXCLUDE_FEATURES as set) vs "excluded" (plus SHADOW_EXCLUDE).
 SHADOW_EXCLUDE = sorted({x.strip() for x in (os.environ.get("SHADOW_EXCLUDE") or "").split(",")
                          if x.strip() in F.EXCLUDABLE})
+# Shadow comparison for the web source switch (env SHADOW_WEB_SOURCE=1; default off = unchanged).
+# Stage 2 of the AppID switch (Notion game-site 1015-2144-G9): re-read the same games with web_views / web_reach /
+# both taken from the AppID sources, train the same MODEL_KIND with the same EXCLUDE_FEATURES on the same 70/30 split,
+# and report test metrics, the pre-registered criteria and how many rows lose their value. Read-only.
+SHADOW_WEB_SOURCE = (os.environ.get("SHADOW_WEB_SOURCE") or "").strip().lower() in ("1", "true", "yes")
 # lr の正則化の候補（交差検証で1つ選ぶ）。大きいほど重みを0へ縮める＝材料の薄い区切りを控えめにする。
 LR_L2_GRID = [float(x) for x in (os.environ.get("LR_L2_GRID") or "0.03,0.1,0.3,1,3,10,30,100").split(",") if x.strip()]
 # lr の係数をそろえる基準区切り（＝「材料なし」）。各特徴量でこの区切りの係数を0にし、差分は切片へ移す。
@@ -467,6 +472,138 @@ def shadow_exclude_compare(train, test, base, extra):
     return out
 
 
+# ---------------------------------------------------------------------------
+# SHADOW_WEB_SOURCE: name sources vs AppID sources (stage 2 = compare only; production is not switched here).
+# Pre-registered criteria (owner confirmed, Notion game-site 1015-2144-G9, same as the 10/9 Twitch comparison):
+#   (1) top band (pred >= 40%): |pred - actual| may get worse by at most 0.02
+#   (2) top-decile lift >= 0.9x the current one
+#   (3) Brier <= 1.02x the current one
+#   if either top band has n < 20: no verdict, hand back to the owner
+#   also report the share of rows whose value is missing
+# ---------------------------------------------------------------------------
+WEB_SOURCE_VARIANTS = {
+    "views_appid": {"web_views": "appid", "web_reach": "name"},
+    "reach_appid": {"web_views": "name", "web_reach": "appid"},
+    "both_appid": {"web_views": "appid", "web_reach": "appid"},
+}
+WS_GAP_WORSEN_MAX = 0.02
+WS_LIFT_MIN_RATIO = 0.9
+WS_BRIER_MAX_RATIO = 1.02
+
+
+def _with_web_source(choice, fn):
+    """Run fn() with F.WEB_SOURCE temporarily set to choice (restored afterwards)."""
+    saved = dict(F.WEB_SOURCE)
+    F.WEB_SOURCE.update(choice)
+    try:
+        return fn()
+    finally:
+        F.WEB_SOURCE.clear()
+        F.WEB_SOURCE.update(saved)
+
+
+def _rows_from_records(cols, recs):
+    rows = []
+    for rec in recs:
+        d = dict(zip(cols, rec))
+        lp = d.get("launch_peak")
+        if lp is None:
+            continue
+        row = {name: d.get(name) for name in F.SQL_FEATURES}
+        row["appid"] = d.get("appid")
+        row["genres"] = _genres_list(d.get("genres"))
+        row["hit"] = int(lp) >= HIT_THRESHOLD
+        rows.append(row)
+    return rows
+
+
+def _fetch_rows(web_ok):
+    conn = psycopg2.connect(DATABASE_URL)
+    try:
+        conn.set_session(readonly=True, autocommit=True)
+        with conn.cursor() as cur:
+            cur.execute(build_query(web_ok), {"lookback": LOOKBACK_DAYS, "outcome_days": OUTCOME_DAYS})
+            cols = [d[0] for d in cur.description]
+            recs = cur.fetchall()
+    finally:
+        conn.close()
+    return _rows_from_records(cols, recs)
+
+
+def _value_coverage(rows, feature):
+    n = len(rows)
+    missing = sum(1 for r in rows if r.get(feature) is None)
+    positive = sum(1 for r in rows if (r.get(feature) or 0) > 0)
+    return {"n": n, "missing": missing, "missing_share": round(missing / n, 4) if n else None,
+            "positive": positive, "positive_share": round(positive / n, 4) if n else None}
+
+
+def web_source_verdict(cur_m, var_m):
+    """Apply the pre-registered criteria to two _cmp_metrics() results (current vs variant)."""
+    cb, vb = cur_m["top_band"], var_m["top_band"]
+    if cb["n"] < TOP_BAND_MIN_N or vb["n"] < TOP_BAND_MIN_N:
+        return {"verdict": "判定せず（上位帯 n<20・本人へ）", "c1_gap_worsen_le_0.02": None,
+                "c2_lift_ge_0.9x": None, "c3_brier_le_1.02x": None,
+                "top_band_n": {"current": cb["n"], "variant": vb["n"]}}
+    c1 = (vb["abs_gap"] - cb["abs_gap"]) <= WS_GAP_WORSEN_MAX
+    c2 = (var_m["top_decile_lift"] >= WS_LIFT_MIN_RATIO * cur_m["top_decile_lift"]
+          if (var_m["top_decile_lift"] is not None and cur_m["top_decile_lift"] is not None) else None)
+    c3 = (var_m["brier"] <= WS_BRIER_MAX_RATIO * cur_m["brier"]
+          if (var_m["brier"] is not None and cur_m["brier"] is not None) else None)
+    conds = [c1, c2, c3]
+    verdict = "判定不能" if any(c is None for c in conds) else ("合格" if all(conds) else "不合格")
+    return {"verdict": verdict, "c1_gap_worsen_le_0.02": c1, "c2_lift_ge_0.9x": c2, "c3_brier_le_1.02x": c3,
+            "gap_change": round(vb["abs_gap"] - cb["abs_gap"], 4),
+            "top_band_n": {"current": cb["n"], "variant": vb["n"]}}
+
+
+def shadow_web_source_compare(rows_by_variant):
+    """rows_by_variant: {"current": rows, "<variant>": rows, ...}, each read with its own web sources.
+    Only games present in every read are used, split 70/30 by appid as in production."""
+    common = set.intersection(*[{r["appid"] for r in rs} for rs in rows_by_variant.values()])
+    out = {"kind": MODEL_KIND, "excluded_features": sorted(F.EXCLUDED_FEATURES),
+           "common_rows": len(common), "variants": {},
+           "criteria_note": ("事前登録（本人確定・game-site 1015-2144-G9）：上位帯（予測40%以上）の"
+                             "|予測−実測| の悪化 0.02 以内／上位10%の倍率 0.9倍以上／Brier 1.02倍以内／"
+                             "どちらかの上位帯が20件未満なら判定せず本人へ。")}
+    metrics = {}
+    for name, rows in rows_by_variant.items():
+        rs = sorted((r for r in rows if r["appid"] in common), key=lambda r: r["appid"])
+        train = [r for r in rs if _holdout_is_train(r["appid"])]
+        test = [r for r in rs if not _holdout_is_train(r["appid"])]
+        base = (sum(1 for r in rs if r["hit"]) / len(rs)) if rs else 0.0
+        entry = {"web_source": dict(WEB_SOURCE_VARIANTS.get(name) or F.WEB_SOURCE),
+                 "split": {"train_n": len(train), "test_n": len(test)},
+                 "coverage_all": {f: _value_coverage(rs, f) for f in ("web_views", "web_reach")},
+                 "coverage_test": {f: _value_coverage(test, f) for f in ("web_views", "web_reach")}}
+        if len(train) >= 50 and len(test) >= 20:
+            m = learn_model(train, base=base)
+            scored = [(F.score(m, {k: r.get(k) for k in F.SQL_FEATURES}, r["genres"])["prob"], r["hit"])
+                      for r in test]
+            metrics[name] = _cmp_metrics(scored)
+            entry["metrics"] = metrics[name]
+            entry["calibration"] = _calibration(scored)
+            if m.get("kind") == "lr":
+                entry["l2"] = m.get("l2")
+        out["variants"][name] = entry
+    for name in out["variants"]:
+        if name == "current":
+            continue
+        if "current" in metrics and name in metrics:
+            out["variants"][name]["criteria"] = web_source_verdict(metrics["current"], metrics[name])
+        else:
+            out["variants"][name]["criteria"] = {"verdict": "判定不能（件数不足）"}
+    return out
+
+
+def run_shadow_web_source(web_ok):
+    """Read the same games once per variant (current sources + the three AppID variants)."""
+    rows_by_variant = {"current": _with_web_source({}, lambda: _fetch_rows(web_ok))}
+    for name, choice in WEB_SOURCE_VARIANTS.items():
+        rows_by_variant[name] = _with_web_source(choice, lambda: _fetch_rows(web_ok))
+    return shadow_web_source_compare(rows_by_variant)
+
+
 def main():
     conn = psycopg2.connect(DATABASE_URL)
     try:
@@ -575,6 +712,16 @@ def main():
                   f" / Brier {mt['brier']} / top-decile {mt['top_decile_ref']}")
             print(f"  [exclude-shadow] {vname} calibration {json.dumps(e['calibration'])}")
         print(f"  [exclude-shadow] changes {json.dumps(cmp_x['changes'])}")
+
+    if SHADOW_WEB_SOURCE:
+        cmp_w = run_shadow_web_source(web_ok)
+        payload["shadow_web_source_compare"] = cmp_w
+        for vname, e in cmp_w["variants"].items():
+            mt = e.get("metrics") or {}
+            print(f"  [web-source-shadow] {vname} {e['web_source']}: top band {mt.get('top_band')} / "
+                  f"lift x{mt.get('top_decile_lift')} / Brier {mt.get('brier')} / coverage_test {json.dumps(e['coverage_test'])}")
+            if "criteria" in e:
+                print(f"  [web-source-shadow] {vname} criteria {json.dumps(e['criteria'], ensure_ascii=False)}")
 
     out_dir = os.path.dirname(OUT_PATH)
     if out_dir:
