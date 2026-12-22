@@ -114,8 +114,8 @@
 | `news_count` / `has_news` | 整数 / 真偽 | 告知・ニュースの本数と有無 |
 | `dev_best_peak` / `dev_best_reviews` | 整数 / null | 開発元の過去作の最高同接／レビュー数 |
 | `web_news` | 整数 / null | 世界の多言語ニュース記事数（GDELT）。★2026-10 から収集を停止（API の制限で大半が取得失敗のため）。以後は null |
-| `web_views` | 整数 / null | 全言語版 Wikipedia の直近ページビュー合計 |
-| `web_reach` | 整数 / null | 言語版 Wikipedia の数（Wikidata） |
+| `web_views` | 整数 / null | 全言語版 Wikipedia の直近ページビュー合計。★2026-12-22 から、作品を Steam の AppID（Wikidata P1733）で特定した値（以前は作品名で検索した値で、別の記事を拾うことがあった） |
+| `web_reach` | 整数 / null | 言語版 Wikipedia の数（Wikidata）。★`web_views` と同じく 2026-12-22 から AppID で特定した値 |
 
 > **`web_news` / `web_views` / `web_reach` は設計上ほとんど埋まりません。** 外部APIの制限と対象抽出の偏りによるもので、**空欄は「話題になっていない」を意味しません**。これらを理由づけに使わないでください。
 

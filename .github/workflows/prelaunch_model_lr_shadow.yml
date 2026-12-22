@@ -31,6 +31,12 @@ jobs:
         env:
           DATABASE_URL: ${{ secrets.DATABASE_URL }}
           MODEL_KIND: lr
+          # 1222 (owner approved stage 3, comparison run 51071793575): read web_views / web_reach from the AppID
+          # (Wikidata P1733) sources. Keep these two lines identical in prelaunch_model.yml, prediction_scorecard.yml,
+          # export_upcoming.yml, prelaunch_model_lr_shadow.yml and prelaunch_exclude_shadow.yml.
+          # Undo = delete these two lines in all five files (back to the name-search sources).
+          WEB_VIEWS_SOURCE: appid
+          WEB_REACH_SOURCE: appid
           SHADOW_COMPARE: "1"
           OUT_PATH: data/prelaunch_model_lr.json
         run: python scripts/prelaunch_model.py
