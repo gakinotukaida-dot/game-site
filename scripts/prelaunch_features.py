@@ -98,6 +98,31 @@ def dev_best_cte(self_from, asof_expr, name="dev_best"):
 # （2026-10 に定時収集を止めたため、これが無いと最後の値が推論で使われ続ける）。
 GDELT_FRESH_DAYS = 8
 
+# Which web_mentions source each web feature reads (stage 2 of the AppID switch, 1015-2144-G9).
+# "name" = the original name-search sources (default = unchanged behaviour).
+# "appid" = the Steam AppID (Wikidata P1733) sources written by web_mentions_sweep / web_backfill (BACKFILL_SOURCE=appid).
+# env WEB_VIEWS_SOURCE / WEB_REACH_SOURCE. Unknown values fall back to "name" (the conservative side).
+# Undo = remove the two env lines; nothing in the repository sets them by default.
+WEB_SOURCE_KEYS = {
+    "web_views": {"name": "wikipedia_pageviews", "appid": "wikipedia_pageviews_appid"},
+    "web_reach": {"name": "wikidata_sitelinks", "appid": "wikidata_sitelinks_appid"},
+}
+
+
+def _source_choice(env_name):
+    v = (os.environ.get(env_name) or "name").strip().lower()
+    return v if v in ("name", "appid") else "name"
+
+
+# Mutable on purpose (like EXCLUDED_FEATURES) so a shadow comparison can switch it temporarily.
+WEB_SOURCE = {"web_views": _source_choice("WEB_VIEWS_SOURCE"),
+              "web_reach": _source_choice("WEB_REACH_SOURCE")}
+
+
+def web_source_key(feature):
+    """The web_mentions.source value read for feature ('web_views' or 'web_reach') under the current WEB_SOURCE."""
+    return WEB_SOURCE_KEYS[feature][WEB_SOURCE[feature]]
+
 
 def web_feature_sql(asof, web_ok):
     """web_mentions（分離テーブル）から web_news/web_reach を **asof より前の最新スナップショット**で as-of 参照する列。
@@ -112,10 +137,10 @@ def web_feature_sql(asof, web_ok):
           AND wm.recorded_at >= {asof} - interval '{GDELT_FRESH_DAYS} days'
         ORDER BY wm.recorded_at DESC LIMIT 1) AS web_news,
       (SELECT wm.mentions FROM web_mentions wm
-        WHERE wm.appid = g.appid AND wm.source = 'wikipedia_pageviews' AND wm.recorded_at < {asof}
+        WHERE wm.appid = g.appid AND wm.source = '{web_source_key("web_views")}' AND wm.recorded_at < {asof}
         ORDER BY wm.recorded_at DESC LIMIT 1) AS web_views,
       (SELECT wm.mentions FROM web_mentions wm
-        WHERE wm.appid = g.appid AND wm.source = 'wikidata_sitelinks' AND wm.recorded_at < {asof}
+        WHERE wm.appid = g.appid AND wm.source = '{web_source_key("web_reach")}' AND wm.recorded_at < {asof}
         ORDER BY wm.recorded_at DESC LIMIT 1) AS web_reach"""
 
 
