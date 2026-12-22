@@ -26,6 +26,12 @@ jobs:
       - name: Run export_upcoming (DB read-only / JSON書き出し)
         env:
           DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          # 1222 (owner approved stage 3, comparison run 51071793575): read web_views / web_reach from the AppID
+          # (Wikidata P1733) sources. Keep these two lines identical in prelaunch_model.yml, prediction_scorecard.yml,
+          # export_upcoming.yml, prelaunch_model_lr_shadow.yml and prelaunch_exclude_shadow.yml.
+          # Undo = delete these two lines in all five files (back to the name-search sources).
+          WEB_VIEWS_SOURCE: appid
+          WEB_REACH_SOURCE: appid
           # NEWS_DAYS: "30"
           # LIMIT: "200"
           # ⑰ 付随物（DLC・サントラ・壁紙…）の除外。既定は "game" のみ通す（app_type IS NULL は常に通す）。

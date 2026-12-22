@@ -33,6 +33,12 @@ jobs:
           # 1009 (owner approved, comparison run 37936712703): drop the two Twitch features from learning.
           # Undo = delete this line (and the same line in prediction_scorecard.yml; keep both in sync).
           EXCLUDE_FEATURES: twitch_peak,streamers
+          # 1222 (owner approved stage 3, comparison run 51071793575): read web_views / web_reach from the AppID
+          # (Wikidata P1733) sources. Keep these two lines identical in prelaunch_model.yml, prediction_scorecard.yml,
+          # export_upcoming.yml, prelaunch_model_lr_shadow.yml and prelaunch_exclude_shadow.yml.
+          # Undo = delete these two lines in all five files (back to the name-search sources).
+          WEB_VIEWS_SOURCE: appid
+          WEB_REACH_SOURCE: appid
           # LOOKBACK_DAYS: "180"
           # OUTCOME_DAYS: "14"
           # HIT_THRESHOLD: "1000"
