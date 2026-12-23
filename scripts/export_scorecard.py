@@ -22,6 +22,7 @@
 env：LOOKBACK_DAYS / OUTCOME_DAYS / HIT_THRESHOLD / EXAMPLES。
 """
 import json
+import math
 import os
 from datetime import datetime
 
@@ -41,6 +42,24 @@ EXAMPLES = int(os.environ.get("EXAMPLES") or "15")
 
 # 較正ビン（予測確率の絶対区切り。base(≈0.036) 前後を細かく見る）。
 CALIB_EDGES = [0.0, 0.02, 0.05, 0.10, 0.20, 0.40, 1.01]
+
+# live（実運用）の成績を、予測を出したモデルの方式ごとに分けるための切り替え時刻（2026-12-23 追加）。
+# prediction_log は凍結時のモデルの生成時刻（model_gen_at）を持つ＝それで方式が決まる。
+# 値は「その方式の最初の data/prelaunch_model.json の generated_at」（git の履歴で確認した実測値）。
+#   nb       ＝Naive-Bayes（〜PR #61）／ lr_name＝ロジスティック回帰・web は名前検索版／ lr_appid＝同・web は AppID 版
+#   lr_mixed ＝AppID 版で学習したモデルに、記録だけ名前検索版の値を入れていた期間（PR #82 で prediction_log.yml が漏れた）。
+#              サイトに出した予想%と一致しないことがある＝どちらの方式の成績にも数えない。
+# ★方式を変えたら末尾に1行足す。足し忘れても数字は壊れない（最後の方式に数えられるだけ）。
+LIVE_MODEL_ERAS = [
+    ("nb", None),
+    ("lr_name", "2026-10-02T14:00:30+00:00"),
+    ("lr_appid", "2026-12-22T13:47:05+00:00"),
+]
+# 記録側が AppID 版を読み始めた時刻。lr_appid のモデルでも、最後の記録（last_pred_at）がこれより前なら lr_mixed。
+# ★prediction_log.yml の修正を取り込んだ後、最初の記録の実行より前の時刻であること（取り込みが遅れたら直す）。
+LIVE_APPID_LOG_SINCE = "2026-12-24T00:00:00+00:00"
+TOP_BAND_LO = M.TOP_BAND_LO   # 上位帯＝予測40%以上（prelaunch_model と同じ）
+
 
 # holdout 用：発売済み＋as-of 特徴量＋発売後ピーク（prelaunch_model.build_query と同じ定義。name/release_date を追加）。
 def build_query(web_ok):
@@ -127,6 +146,64 @@ def _metrics(scored):
     }
 
 
+def _wilson(h, n, z=1.96):
+    """割合 h/n の95%の幅（Wilson）。件数が少ないほど広い＝1点の数字だけで判断しないため。"""
+    if not n:
+        return None
+    p, d = h / n, 1 + z * z / n
+    c = (p + z * z / (2 * n)) / d
+    w = z * math.sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / d
+    return [round(max(0.0, c - w), 4), round(min(1.0, c + w), 4)]
+
+
+def _live_era(model_gen_at, last_pred_at=None):
+    """model_gen_at（文字列）と最後の記録時刻 → 方式の名前。読めない値は unknown。"""
+    try:
+        t = datetime.fromisoformat(str(model_gen_at).strip().replace("Z", "+00:00"))
+        if t.tzinfo is None:
+            return "unknown"
+    except ValueError:
+        return "unknown"
+    name = LIVE_MODEL_ERAS[0][0]
+    for era, start in LIVE_MODEL_ERAS[1:]:
+        if t >= datetime.fromisoformat(start):
+            name = era
+    if name == "lr_appid" and (last_pred_at is None or last_pred_at < datetime.fromisoformat(LIVE_APPID_LOG_SINCE)):
+        return "lr_mixed"
+    return name
+
+
+def _live_by_model(rows):
+    """rows: [(model_gen_at, last_pred_at, status, prob, hit)] → 方式ごとの件数・指標・上位帯（予測平均・実測・95%の幅）・較正。
+    合計の live は方式が混ざる＝「直ったか」は分からない。切り替え後の答え合わせはここを見る。"""
+    groups = {}
+    for gen, last, status, prob, hit in rows:
+        g = groups.setdefault(_live_era(gen, last), {"counts": {}, "scored": []})
+        g["counts"][status] = g["counts"].get(status, 0) + 1
+        if status == "resolved":
+            g["scored"].append((float(prob), bool(hit)))
+    order = ["nb", "lr_name", "lr_mixed"] + [e for e, _ in LIVE_MODEL_ERAS[2:]] + ["unknown"]
+    since = dict(LIVE_MODEL_ERAS)
+    since["lr_mixed"], since["lr_appid"] = since["lr_appid"], LIVE_APPID_LOG_SINCE
+    out = []
+    for era in order:
+        g = groups.get(era)
+        if g is None:
+            continue
+        band = [(p, h) for p, h in g["scored"] if p >= TOP_BAND_LO]
+        n, h = len(band), sum(1 for _, x in band if x)
+        out.append({
+            "model": era, "since": since.get(era), "counts": g["counts"],
+            "metrics": _metrics(g["scored"]),
+            "top_band": {"lo": TOP_BAND_LO, "n": n, "hits": h,
+                         "pred_mean": round(sum(p for p, _ in band) / n, 4) if n else None,
+                         "actual_rate": round(h / n, 4) if n else None,
+                         "actual_rate_ci95": _wilson(h, n)},
+            "calibration": _calibration(g["scored"]) if g["scored"] else [],
+        })
+    return out
+
+
 def holdout_scorecard(cur):
     """過去の発売済みを 70/30 分割し、train だけで学習→test を採点（honest なバックテスト）。"""
     web_ok = F.web_mentions_exists(cur)   # web_mentions が無ければ web_* は NULL（無影響）
@@ -202,6 +279,8 @@ def live_scorecard(cur):
             "launch_peak": int(peak) if peak is not None else None,
             "predicted_at": fpa.astimezone().isoformat() if fpa is not None else None,
         })
+    cur.execute("SELECT model_gen_at, last_pred_at, status, spike_prob, hit FROM prediction_log WHERE spike_prob IS NOT NULL")
+    by_model = _live_by_model(cur.fetchall())
     return {
         "counts": counts,
         "pending": counts.get("pending", {}).get("n", 0),
@@ -210,6 +289,7 @@ def live_scorecard(cur):
         "metrics": _metrics(scored),
         "calibration": _calibration(scored) if scored else [],
         "examples": examples[:EXAMPLES],
+        "by_model": by_model,   # 方式ごとの内訳（合計は方式が混ざる）
     }
 
 
@@ -271,6 +351,10 @@ def main():
                   f" 実測 {b['actual_rate']} n={b['n']}")
         else:
             print("    live 較正の帯なし")
+        for g in live.get("by_model") or []:
+            t = g["top_band"]
+            print(f"    live 方式別 {g['model']}: 確定 {g['counts'].get('resolved', 0)} 件・上位帯 n={t['n']}"
+                  f" 予測平均 {t['pred_mean']} 実測 {t['actual_rate']}（95%の幅 {t['actual_rate_ci95']}）")
 
 
 if __name__ == "__main__":
