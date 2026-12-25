@@ -2,7 +2,7 @@
   "view": "prediction_scorecard",
   "schema": "prediction_scorecard_v1",
   "note": "羽根予想の答え合わせ（as-of・リーク無し）。holdout=過去を70/30分割しtrainだけで学習しtestを採点（honestなバックテスト）。live=発売前に記録した予測→発売後の結果（最も硬い真のout-of-sample・日々増える）。calibration は「◯%と予測した群が実際に何%跳ねたか」＝予測と実測が近いほど信頼できる。",
-  "generated_at": "2026-12-24T12:59:26.542759+00:00",
+  "generated_at": "2026-12-25T12:52:41.251968+00:00",
   "params": {
     "lookback_days": 180,
     "outcome_days": 14,
@@ -18,18 +18,18 @@
     ]
   },
   "holdout": {
-    "n_pairs": 13949,
-    "train_n": 9839,
-    "test_n": 4110,
+    "n_pairs": 13981,
+    "train_n": 9860,
+    "test_n": 4121,
     "ready": true,
     "metrics": {
-      "n": 4110,
+      "n": 4121,
       "hits": 121,
-      "base_rate": 0.02944,
-      "top_decile_n": 411,
-      "top_decile_rate": 0.18248,
+      "base_rate": 0.02936,
+      "top_decile_n": 412,
+      "top_decile_rate": 0.18204,
       "top_decile_lift": 6.2,
-      "brier": 0.02157,
+      "brier": 0.02151,
       "high_conf_n": 260,
       "high_conf_rate": 0.26154
     },
@@ -39,7 +39,7 @@
           0.0,
           0.02
         ],
-        "n": 2961,
+        "n": 2969,
         "pred_mean": 0.0069,
         "actual_rate": 0.0054
       },
@@ -48,18 +48,18 @@
           0.02,
           0.05
         ],
-        "n": 664,
+        "n": 668,
         "pred_mean": 0.0304,
-        "actual_rate": 0.0392
+        "actual_rate": 0.0389
       },
       {
         "range": [
           0.05,
           0.1
         ],
-        "n": 234,
+        "n": 233,
         "pred_mean": 0.0612,
-        "actual_rate": 0.0513
+        "actual_rate": 0.0515
       },
       {
         "range": [
@@ -67,7 +67,7 @@
           0.2
         ],
         "n": 141,
-        "pred_mean": 0.134,
+        "pred_mean": 0.1341,
         "actual_rate": 0.1206
       },
       {
@@ -76,7 +76,7 @@
           0.4
         ],
         "n": 52,
-        "pred_mean": 0.2823,
+        "pred_mean": 0.2822,
         "actual_rate": 0.2885
       },
       {
@@ -126,7 +126,7 @@
         "appid": 3669870,
         "name": "CONTROL Resonant",
         "release": "2026-09-24",
-        "pred": 0.9871,
+        "pred": 0.987,
         "hit": true,
         "launch_peak": 42770
       },
@@ -150,7 +150,7 @@
         "appid": 3384600,
         "name": "Professor Layton and the New World of Steam",
         "release": "2026-12-09",
-        "pred": 0.971,
+        "pred": 0.9708,
         "hit": true,
         "launch_peak": 1985
       },
@@ -158,7 +158,7 @@
         "appid": 3010850,
         "name": "Gears of War: E-Day",
         "release": "2026-10-06",
-        "pred": 0.971,
+        "pred": 0.9708,
         "hit": true,
         "launch_peak": 28695
       },
@@ -166,7 +166,7 @@
         "appid": 2764460,
         "name": "Sandustry",
         "release": "2026-08-13",
-        "pred": 0.9702,
+        "pred": 0.9701,
         "hit": true,
         "launch_peak": 12531
       },
@@ -174,7 +174,7 @@
         "appid": 3808690,
         "name": "Pathogenic",
         "release": "2026-07-16",
-        "pred": 0.9626,
+        "pred": 0.9627,
         "hit": true,
         "launch_peak": 5893
       },
@@ -182,17 +182,9 @@
         "appid": 3883570,
         "name": "Invokyr",
         "release": "2026-10-08",
-        "pred": 0.9569,
+        "pred": 0.957,
         "hit": true,
         "launch_peak": 10009
-      },
-      {
-        "appid": 3751950,
-        "name": "Assassin's Creed Black Flag Resynced",
-        "release": "2026-07-09",
-        "pred": 0.9396,
-        "hit": true,
-        "launch_peak": 104679
       },
       {
         "appid": 4080220,
@@ -203,47 +195,55 @@
         "launch_peak": 96022
       },
       {
-        "appid": 2870790,
-        "name": "Dumpster Gang",
-        "release": "2026-12-03",
-        "pred": 0.9362,
+        "appid": 3751950,
+        "name": "Assassin's Creed Black Flag Resynced",
+        "release": "2026-07-09",
+        "pred": 0.9396,
         "hit": true,
-        "launch_peak": 12624
+        "launch_peak": 104679
+      },
+      {
+        "appid": 5527800,
+        "name": "No Asteroids",
+        "release": "2026-11-24",
+        "pred": 0.936,
+        "hit": true,
+        "launch_peak": 18449
       }
     ]
   },
   "live": {
     "counts": {
       "settling": {
-        "n": 413,
+        "n": 351,
         "hits": 0
       },
       "pending": {
-        "n": 1762,
+        "n": 1824,
         "hits": 0
       },
       "resolved": {
-        "n": 7988,
-        "hits": 287
+        "n": 8042,
+        "hits": 291
       },
       "unobserved": {
-        "n": 4324,
+        "n": 4353,
         "hits": 0
       }
     },
-    "pending": 1762,
-    "settling": 413,
-    "resolved": 7988,
+    "pending": 1824,
+    "settling": 351,
+    "resolved": 8042,
     "metrics": {
-      "n": 7988,
-      "hits": 287,
-      "base_rate": 0.03593,
-      "top_decile_n": 798,
-      "top_decile_rate": 0.22682,
-      "top_decile_lift": 6.31,
-      "brier": 0.02704,
-      "high_conf_n": 481,
-      "high_conf_rate": 0.32848
+      "n": 8042,
+      "hits": 291,
+      "base_rate": 0.03619,
+      "top_decile_n": 804,
+      "top_decile_rate": 0.22761,
+      "top_decile_lift": 6.29,
+      "brier": 0.02728,
+      "high_conf_n": 485,
+      "high_conf_rate": 0.32784
     },
     "calibration": [
       {
@@ -251,17 +251,17 @@
           0.0,
           0.02
         ],
-        "n": 6229,
+        "n": 6274,
         "pred_mean": 0.0053,
-        "actual_rate": 0.0116
+        "actual_rate": 0.0118
       },
       {
         "range": [
           0.02,
           0.05
         ],
-        "n": 857,
-        "pred_mean": 0.0301,
+        "n": 858,
+        "pred_mean": 0.0302,
         "actual_rate": 0.0338
       },
       {
@@ -269,27 +269,27 @@
           0.05,
           0.1
         ],
-        "n": 401,
+        "n": 404,
         "pred_mean": 0.0679,
-        "actual_rate": 0.0648
+        "actual_rate": 0.0668
       },
       {
         "range": [
           0.1,
           0.2
         ],
-        "n": 156,
-        "pred_mean": 0.1452,
-        "actual_rate": 0.1474
+        "n": 160,
+        "pred_mean": 0.1454,
+        "actual_rate": 0.1437
       },
       {
         "range": [
           0.2,
           0.4
         ],
-        "n": 120,
-        "pred_mean": 0.2747,
-        "actual_rate": 0.2083
+        "n": 121,
+        "pred_mean": 0.2753,
+        "actual_rate": 0.2149
       },
       {
         "range": [
@@ -531,21 +531,21 @@
         "model": "lr_name",
         "since": "2026-10-02T14:00:30+00:00",
         "counts": {
-          "unobserved": 2435,
-          "pending": 675,
-          "resolved": 3656,
-          "settling": 406
+          "unobserved": 2464,
+          "pending": 663,
+          "resolved": 3710,
+          "settling": 333
         },
         "metrics": {
-          "n": 3656,
-          "hits": 103,
-          "base_rate": 0.02817,
-          "top_decile_n": 365,
-          "top_decile_rate": 0.16438,
-          "top_decile_lift": 5.83,
-          "brier": 0.02166,
-          "high_conf_n": 165,
-          "high_conf_rate": 0.31515
+          "n": 3710,
+          "hits": 107,
+          "base_rate": 0.02884,
+          "top_decile_n": 371,
+          "top_decile_rate": 0.16712,
+          "top_decile_lift": 5.79,
+          "brier": 0.02226,
+          "high_conf_n": 169,
+          "high_conf_rate": 0.31361
         },
         "top_band": {
           "lo": 0.4,
@@ -564,45 +564,45 @@
               0.0,
               0.02
             ],
-            "n": 2982,
+            "n": 3027,
             "pred_mean": 0.006,
-            "actual_rate": 0.0121
+            "actual_rate": 0.0126
           },
           {
             "range": [
               0.02,
               0.05
             ],
-            "n": 334,
-            "pred_mean": 0.029,
-            "actual_rate": 0.021
+            "n": 335,
+            "pred_mean": 0.0291,
+            "actual_rate": 0.0209
           },
           {
             "range": [
               0.05,
               0.1
             ],
-            "n": 180,
+            "n": 183,
             "pred_mean": 0.0611,
-            "actual_rate": 0.0444
+            "actual_rate": 0.0492
           },
           {
             "range": [
               0.1,
               0.2
             ],
-            "n": 68,
-            "pred_mean": 0.1409,
-            "actual_rate": 0.2059
+            "n": 72,
+            "pred_mean": 0.1416,
+            "actual_rate": 0.1944
           },
           {
             "range": [
               0.2,
               0.4
             ],
-            "n": 42,
-            "pred_mean": 0.2631,
-            "actual_rate": 0.2619
+            "n": 43,
+            "pred_mean": 0.265,
+            "actual_rate": 0.2791
           },
           {
             "range": [
@@ -637,7 +637,8 @@
         "model": "lr_appid",
         "since": "2026-12-24T00:00:00+00:00",
         "counts": {
-          "pending": 800
+          "pending": 874,
+          "settling": 11
         },
         "metrics": {},
         "top_band": {
