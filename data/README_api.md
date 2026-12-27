@@ -93,12 +93,12 @@
 | `spike_prob` | 0〜1 / null | **跳ね確率**＝発売直後14日で**最大同接が `model.hit_threshold`（現在1,000）人以上**になる確率。モデルが使えない作品は `null`。★**額面通りに読まないこと → §6-2 を必ず参照** |
 | `expect` | `high`/`mid`/`low` | 表示用の粗い3段。`spike_prob` が**基準率（`model.base_rate`）**の何倍か（3倍以上＝`high`／1.5倍以上＝`mid`／それ未満＝`low`）。`spike_prob` が `null` の作品は体験版の同接とニュースの有無で代替 |
 | `conf` | `high`/`mid`/`low`/`na` | **予測の確からしさ。** `na`＝`spike_prob` が無い／`high`＝`model.readiness` が `validated` かつ `active_signals` が2以上／`mid`＝`active_signals` が1以上／`low`＝それ以外 |
-| `active_signals` | 整数 | その作品で実際に効いたシグナルの本数。**0 なら予想はほぼ基準率に寄っている**（材料が無い） |
+| `active_signals` | 整数 | 材料のある特徴量の本数（区切りが `none`/`na`/`paid` 以外のもの。確率を**下げる**材料も数える）。**0＝材料が無い。** このときの `spike_prob` は `prelaunch_model.json` の `intercept` だけで決まり、2026-10-02（`prelaunch_model_v2`）からは基準率（`model.base_rate`）より低く出ています |
 | `factors` | 配列 | 確率を**押し上げた**要因の上位3つまで。下記 |
 
 `factors` の各要素は `{"name", "dir", "bucket"}`。
 
-- `name`＝要因の名前。実測の値域＝`is_free` / `dev_best_peak` / `dev_best_reviews` / `genre` / `news_count` / `demo_ccu` / `web_reach` / `web_news`
+- `name`＝要因の名前。実測の値域＝`is_free` / `dev_best_peak` / `dev_best_reviews` / `genre` / `news_count` / `demo_ccu` / `web_reach` / `web_news` / `web_views`
 - `dir`＝向き。**押し上げ要因だけを出しているので、実質つねに `up` です。** `dir` を見て判断する読み方はできません（**押し下げ要因はこのデータに出てきません**）
 - `bucket`＝その要因のどの帯で効いたか。**数値の大小帯（`high`/`mid`/`low`）とカテゴリ値（`free`/`hot` 等）が混在します。** ★2026-10-02（`prelaunch_model_v2`）からは「**材料なし（`none`/`na`/`paid`）と比べて押し上げた**」要因だけが出ます。それより前のデータにある `{"name":"is_free","bucket":"paid"}`（有料であることが押し上げ要因）は、v2 では出ません
 
