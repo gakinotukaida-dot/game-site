@@ -356,7 +356,9 @@ def cause_sets(cur, ids):
     except Exception as e:
         print(f"  ⚠ cause[news] skip: {type(e).__name__}: {e}")
     try:
+        # last_seen_at＝終了日の分からない配布が、終わった後も点灯し続けないように（export_free_promos と同じ12時間）。
         cur.execute("SELECT DISTINCT appid FROM free_promos WHERE appid = ANY(%s) "
+                    "AND last_seen_at > now() - interval '12 hours' "
                     "AND (discount_end_date IS NULL OR discount_end_date >= now())", (ids,))
         free = {r[0] for r in cur.fetchall()}
     except Exception as e:

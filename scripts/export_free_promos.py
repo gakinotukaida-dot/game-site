@@ -25,10 +25,12 @@ from datetime import datetime, timezone
 
 import psycopg2
 
+from _filters import not_adult
+
 DATABASE_URL = os.environ["DATABASE_URL"]
 OUT_PATH = os.environ.get("FREE_OUT_PATH") or "data/free_promos.json"
 
-STEAM_SQL = """
+STEAM_SQL = f"""
 SELECT g.name,
        fp.discount_end_date,
        'https://store.steampowered.com/app/' || fp.appid AS url
@@ -37,6 +39,7 @@ JOIN games g ON g.appid = fp.appid
 WHERE fp.kind = 'keep'
   AND fp.last_seen_at > now() - interval '12 hours'
   AND (fp.discount_end_date IS NULL OR fp.discount_end_date > now())
+  AND {not_adult("g")}
 ORDER BY (fp.discount_end_date IS NULL), fp.discount_end_date ASC NULLS LAST, fp.last_seen_at DESC
 """
 

@@ -2,12 +2,19 @@
 0円配布監視（Free to Keep＝100%オフ・もらえば永久所有）を公式情報だけで拾う。free weekend は v1 対象外。
 2経路を併用して free_promos（現在状態テーブル）へ upsert する：
 
- (A) price_scan … 既存 price_snapshots の「各appidの最新値」が final=0 かつ discount_percent=100、
-     かつ games.is_free が真でない（＝F2Pでない有料ゲームが100%オフ）行を拾う。DBのみ・Steam無アクセス。
+ (A) price_scan … 既存 price_snapshots の「各appidの最新値」が discount_percent=100、
+     かつ games.is_free が真でない（＝F2Pでない有料ゲームが100%オフ）行を候補にし、appdetails を1件1コール
+     叩いて「いまも100%オフ」と確かめたものだけを採用する（候補は通常0〜数件）。
      幅（appdetailsが触れた範囲）は広いが、終了日は分からず（NULL）、鮮度は appdetails ローリング次第。
  (B) featured … store.steampowered.com/api/featuredcategories を1コール叩き、掲載中の配布
-     （final_price=0 かつ discount_percent=100）を拾う。**discount_expiration＝終了日が取れる**のが要点。
+     （discount_percent=100）を拾う。**discount_expiration＝終了日が取れる**のが要点。
      掲載中の数本に限られる（網羅でない）が、終了日つき・高頻度で「生きてるうちに」拾える。
+
+★値段の欄(final)は判定に使わない（2026-12-27）。無料配布中の Steam は discount_percent=100 でも final に
+  定価（または直前のセール価格）を返す。2026-06〜11月の100%オフの記録15件は final=0 が0件で、
+  「final=0 かつ 100%」という以前の条件では本物の配布を1件も拾えていなかった。
+★確認が要る理由：価格の記録は約8日おき（中央値）。配布が終わった後も最新の記録は100%のまま残るため、
+  確かめずに載せると、終わった配布を何日も「配布中」と出してしまう。
 
 なぜこの2本立てか（一次情報の制約・2026-06-06調査）：
  - appdetails の price_overview は currency/initial/final/discount_percent のみ＝**終了日は入っていない**。
@@ -49,6 +56,10 @@ MIN_INTERVAL_HOURS = int(os.environ.get("MIN_INTERVAL_HOURS") or "2")  # 暫定�
 FORCE = (os.environ.get("FORCE") or "").strip().lower() in ("1", "true", "yes")
 
 FEATURED_API = "https://store.steampowered.com/api/featuredcategories"
+APPDETAILS_API = "https://store.steampowered.com/api/appdetails"
+CONFIRM_CAP = int(os.environ.get("FREE_PROMO_CONFIRM_CAP") or "30")     # 1回に確かめる候補の上限（新しい記録から）
+CONFIRM_WAIT = float(os.environ.get("FREE_PROMO_CONFIRM_WAIT") or "2")  # 確認の間隔（秒）。appdetails と同じ 0.5/s
+CONFIRM_MAX_SEC = 300                                                   # 確認にかける時間の上限（秒）
 
 
 def should_run():
@@ -104,7 +115,7 @@ def _to_int(v):
 
 def fetch_featured():
     """featuredcategories を1コール叩き、(appid, discount_end_date|None) のリストを返す。
-       Free to Keep の判定＝ final_price==0 かつ discount_percent==100（F2Pは discount_percent=0 なので除外）。"""
+       Free to Keep の判定＝ discount_percent==100（F2Pは discount_percent=0 なので除外）。"""
     url = FEATURED_API + "?" + urllib.parse.urlencode({"cc": CC, "l": LANG})
     req = urllib.request.Request(url, headers={"User-Agent": "game-site-free-promo/0.1"})
     data = None
@@ -140,10 +151,11 @@ def fetch_featured():
             appid = _to_int(it.get("id"))
             if appid is None:
                 continue
-            final_price = it.get("final_price")
-            discount_percent = it.get("discount_percent")
-            # Free to Keep のみ採用（final=0 かつ 100%オフ）。free weekend は v1 対象外。
-            if final_price == 0 and discount_percent == 100:
+            # type は 0=ゲーム単体 / 1=package / 2=bundle。単体以外の id は appid と番号が偶然重なりうるので採らない。
+            if it.get("type") not in (None, 0):
+                continue
+            # Free to Keep のみ採用（100%オフ）。free weekend は v1 対象外。
+            if it.get("discount_percent") == 100:
                 end = None
                 ts = it.get("discount_expiration")
                 if isinstance(ts, int) and ts > 0:
@@ -156,20 +168,21 @@ def fetch_featured():
 
 
 def fetch_price_scan():
-    """price_snapshots の各appid最新値が final=0 & 100%オフ & 有料(is_free!=true) の appid を返す（DBのみ）。"""
+    """price_snapshots の各appid最新値が 100%オフ & 有料(is_free!=true) の appid を、記録の新しい順に返す（DBのみ）。"""
     conn = psycopg2.connect(DATABASE_URL)
     try:
         with conn, conn.cursor() as cur:
             cur.execute(
                 "WITH latest AS ("
-                "  SELECT DISTINCT ON (appid) appid, final, discount_percent "
+                "  SELECT DISTINCT ON (appid) appid, discount_percent, recorded_at "
                 "  FROM price_snapshots "
                 "  ORDER BY appid, recorded_at DESC"
                 ") "
                 "SELECT l.appid FROM latest l "
                 "JOIN games g ON g.appid = l.appid "
-                "WHERE l.final = 0 AND l.discount_percent = 100 "
-                "  AND (g.is_free IS DISTINCT FROM TRUE)"
+                "WHERE l.discount_percent = 100 "
+                "  AND (g.is_free IS DISTINCT FROM TRUE) "
+                "ORDER BY l.recorded_at DESC"
             )
             rows = [r[0] for r in cur.fetchall()]
     finally:
@@ -178,10 +191,48 @@ def fetch_price_scan():
     return rows
 
 
+def is_free_now(appid):
+    """appdetails を叩き、いまも100%オフなら True、違えば False、確かめられなければ None を返す。"""
+    url = APPDETAILS_API + "?" + urllib.parse.urlencode({"appids": appid, "cc": CC, "l": LANG})
+    req = urllib.request.Request(url, headers={"User-Agent": "game-site-free-promo/0.1"})
+    for _ in range(2):
+        try:
+            with urllib.request.urlopen(req, timeout=TIMEOUT) as r:
+                entry = (json.load(r) or {}).get(str(appid)) or {}
+            if not entry.get("success"):
+                return None
+            po = (entry.get("data") or {}).get("price_overview")
+            return isinstance(po, dict) and po.get("discount_percent") == 100
+        except Exception as e:
+            print(f"[confirm] appid={appid} 取得エラー（{e}）。")
+            time.sleep(CONFIRM_WAIT)
+    return None
+
+
+def confirm(appids):
+    """候補のうち「いまも100%オフ」と確かめられた appid だけを返す。
+    確かめられなかったものは載せない（前回までに載せた分は last_seen_at が進まず、12時間で表示から外れる）。"""
+    if len(appids) > CONFIRM_CAP:
+        print(f"[confirm] 候補 {len(appids)} 件のうち、新しい {CONFIRM_CAP} 件だけを確かめます。")
+    ok, ended, unknown = [], [], []
+    limit = time.monotonic() + CONFIRM_MAX_SEC
+    for i, aid in enumerate(appids[:CONFIRM_CAP]):
+        if time.monotonic() > limit:      # Steam が応答しないときに、実行枠(15分)で打ち切られないように
+            unknown += appids[i:CONFIRM_CAP]
+            break
+        if i:
+            time.sleep(CONFIRM_WAIT)
+        res = is_free_now(aid)
+        (ok if res else unknown if res is None else ended).append(aid)
+    print(f"[confirm] 配布中 {len(ok)} 件 {ok} / 終了 {len(ended)} 件 {ended} / 確認できず {len(unknown)} 件 {unknown}")
+    return ok
+
+
 def upsert(rows):
     """rows = [(appid, source, discount_end_date|None), ...] を free_promos へ upsert。
        games に存在する appid のみ採用（featured の package/bundle 等のノイズを落とす）。
-       discount_end_date は COALESCE で温存（後の price_scan が NULL で終了日を潰さない）。"""
+       discount_end_date は温存する（後の price_scan が NULL で終了日を潰さない）。ただし、過ぎた終了日は
+       残さない（同じ作品が後日また配布されたとき、前回の終了日のせいで表示されなくなるため）。"""
     if not rows:
         return 0
     params = [(aid, "keep", src, end, aid) for (aid, src, end) in rows]
@@ -195,7 +246,8 @@ def upsert(rows):
                 "WHERE EXISTS (SELECT 1 FROM games g WHERE g.appid = %s) "
                 "ON CONFLICT (appid, kind) DO UPDATE SET "
                 "  source = EXCLUDED.source, "
-                "  discount_end_date = COALESCE(EXCLUDED.discount_end_date, free_promos.discount_end_date), "
+                "  discount_end_date = COALESCE(EXCLUDED.discount_end_date, "
+                "    CASE WHEN free_promos.discount_end_date > now() THEN free_promos.discount_end_date END), "
                 "  last_seen_at = now()",
                 params, page_size=200,
             )
@@ -207,12 +259,12 @@ def upsert(rows):
 def main():
     if not should_run():
         return
-    # featured を先（終了日をセット）→ price_scan（終了日は COALESCE で温存）。
+    # featured を先（終了日をセット）→ price_scan（いまも配布中か確かめてから。終了日は温存）。
     featured = fetch_featured()                 # [(appid, end|None), ...]
     scan = fetch_price_scan()                   # [appid, ...]
     rows = [(aid, "featured", end) for (aid, end) in featured]
     feat_ids = {aid for (aid, _) in featured}
-    rows += [(aid, "price_scan", None) for aid in scan if aid not in feat_ids]
+    rows += [(aid, "price_scan", None) for aid in confirm([a for a in scan if a not in feat_ids])]
 
     n = upsert(rows)
     print(f"free_promos へ upsert 対象: {len(rows)} 件（featured {len(featured)} / price_scan単独 {len(rows)-len(featured)}）。"
