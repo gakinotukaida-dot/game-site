@@ -78,6 +78,9 @@ REV_SURGE_MODE    = (os.environ.get("REV_SURGE_MODE") or "abs").strip().lower()
 REV_BASELINE_DAYS = int(os.environ.get("REV_BASELINE_DAYS") or "14")  # relative時の平常窓（14=2週=曜日効果を相殺）
 REV_REL_MULT      = float(os.environ.get("REV_REL_MULT")    or "3")   # 平常週ペースの何倍で急増とみなすか
 REV_ABS_FLOOR     = int(os.environ.get("REV_ABS_FLOOR")     or "15")  # 極小ゲームのノイズ除け（最低増加数）
+# 「今週の増加」の比較相手（REV_DAYS 日前の記録）として認める古さの余裕（日）。全名簿の一巡（約20日）に合わせた暫定値。
+# これが無いと、収集が長く止まった後（2026-09-24〜12月）に、数か月分の増加が「今週の増加」に見えて一斉に点灯する。
+REV_REF_SLACK_DAYS = int(os.environ.get("REV_REF_SLACK_DAYS") or "20")
 # 上限付きブースト（暫定の足場・案2で学習予定）
 BOOST_SALE   = float(os.environ.get("BOOST_SALE")   or "0.05")
 BOOST_NEWS   = float(os.environ.get("BOOST_NEWS")   or "0.05")
@@ -363,9 +366,10 @@ def cause_sets(cur, ids):
                     "WHERE appid = ANY(%s) ORDER BY appid, recorded_at DESC), "
                     "ro AS (SELECT DISTINCT ON (appid) appid, total_reviews FROM review_snapshots "
                     "WHERE appid = ANY(%s) AND recorded_at <= now() - make_interval(days => %s) "
+                    "AND recorded_at > now() - make_interval(days => %s) "
                     "ORDER BY appid, recorded_at DESC) "
                     "SELECT rn.appid, rn.total_reviews - COALESCE(ro.total_reviews, rn.total_reviews) "
-                    "FROM rn LEFT JOIN ro USING (appid)", (ids, ids, REV_DAYS))
+                    "FROM rn LEFT JOIN ro USING (appid)", (ids, ids, REV_DAYS, REV_DAYS + REV_REF_SLACK_DAYS))
         for a, dl in cur.fetchall():
             revd[a] = dl or 0
     except Exception as e:
