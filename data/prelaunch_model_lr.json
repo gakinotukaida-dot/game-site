@@ -2,7 +2,7 @@
   "view": "prelaunch_model",
   "schema": "prelaunch_model_v2",
   "note": "羽根予想モデル（ロジスティック回帰・L2正則化・自社実績で学習）。全特徴量を同時に当てはめ、重なった特徴量の効き目を分け合う。woe 欄は回帰係数（切片は intercept）。強さ指標 top_decile_lift は 70/30 ホールドアウトの out-of-sample。readiness=collecting の間は控えめ運用。",
-  "generated_at": "2026-12-27T11:22:26.371758+00:00",
+  "generated_at": "2026-12-28T13:36:02.187234+00:00",
   "params": {
     "lookback_days": 180,
     "outcome_days": 14,
@@ -11,9 +11,9 @@
     "min_pairs": 300
   },
   "readiness": "validated",
-  "n_pairs": 14154,
-  "hits": 441,
-  "base_rate": 0.031157,
+  "n_pairs": 14194,
+  "hits": 443,
+  "base_rate": 0.03121,
   "features": [
     "demo_ccu",
     "twitch_peak",
@@ -29,189 +29,189 @@
   ],
   "woe": {
     "demo_ccu": {
-      "high": 4.44642,
-      "low": -1.29617,
-      "mid": 1.63055,
+      "high": 4.44147,
+      "low": -1.30581,
+      "mid": 1.621,
       "none": 0.0
     },
     "twitch_peak": {
-      "high": 4.40146,
-      "low": 6.63534,
-      "mid": 5.55124,
+      "high": 4.40596,
+      "low": 6.64582,
+      "mid": 5.54996,
       "none": 0.0
     },
     "streamers": {
       "none": 0.0
     },
     "news_count": {
-      "high": 2.23023,
-      "low": 1.38757,
+      "high": 2.2341,
+      "low": 1.38004,
       "none": 0.0
     },
     "web_news": {
-      "high": -0.0256,
-      "low": 0.24778,
-      "mid": -0.79337,
+      "high": -0.02558,
+      "low": 0.24868,
+      "mid": -0.78948,
       "none": 0.0
     },
     "web_views": {
-      "high": 4.23386,
-      "low": 2.17254,
-      "mid": 2.11653,
+      "high": 4.22386,
+      "low": 2.16754,
+      "mid": 2.11349,
       "none": 0.0
     },
     "web_reach": {
-      "high": -1.39391,
-      "low": -0.97334,
-      "mid": 0.80932,
+      "high": -1.39204,
+      "low": -0.96699,
+      "mid": 0.81174,
       "none": 0.0
     },
     "dev_best_peak": {
-      "high": 0.64118,
-      "low": -0.24594,
-      "mid": 0.68581,
+      "high": 0.62898,
+      "low": -0.25541,
+      "mid": 0.67339,
       "none": 0.0
     },
     "dev_best_reviews": {
-      "high": 1.65083,
-      "low": 0.36742,
+      "high": 1.64837,
+      "low": 0.36508,
       "none": 0.0
     },
     "is_free": {
-      "free": 0.08119,
+      "free": 0.09246,
       "paid": 0.0
     },
     "genre": {
-      "cold": -1.27868,
-      "hot": 1.19166,
+      "cold": -1.27453,
+      "hot": 1.20605,
       "na": 0.0,
-      "warm": 0.23034
+      "warm": 0.24318
     }
   },
   "genre_rates": {
-    "Action": {
-      "n": 4127,
-      "hits": 180,
-      "rate": 0.04359
+    "Casual": {
+      "n": 6648,
+      "hits": 175,
+      "rate": 0.02633
+    },
+    "Indie": {
+      "n": 10451,
+      "hits": 266,
+      "rate": 0.02546
+    },
+    "Free To Play": {
+      "n": 1640,
+      "hits": 53,
+      "rate": 0.03231
+    },
+    "Simulation": {
+      "n": 5096,
+      "hits": 206,
+      "rate": 0.04041
+    },
+    "Early Access": {
+      "n": 1826,
+      "hits": 70,
+      "rate": 0.0383
+    },
+    "RPG": {
+      "n": 2627,
+      "hits": 169,
+      "rate": 0.06423
+    },
+    "Strategy": {
+      "n": 4003,
+      "hits": 122,
+      "rate": 0.03048
     },
     "Adventure": {
       "n": 3949,
       "hits": 144,
       "rate": 0.03645
     },
-    "Indie": {
-      "n": 10421,
-      "hits": 265,
-      "rate": 0.02543
-    },
-    "Casual": {
-      "n": 6626,
-      "hits": 174,
-      "rate": 0.02627
-    },
-    "RPG": {
-      "n": 2623,
-      "hits": 168,
-      "rate": 0.06395
-    },
-    "Sports": {
-      "n": 530,
-      "hits": 23,
-      "rate": 0.04321
-    },
-    "Strategy": {
-      "n": 3988,
-      "hits": 122,
-      "rate": 0.03059
-    },
-    "Massively Multiplayer": {
-      "n": 345,
-      "hits": 24,
-      "rate": 0.06869
-    },
-    "Early Access": {
-      "n": 1821,
-      "hits": 68,
-      "rate": 0.03732
-    },
-    "Free To Play": {
-      "n": 1633,
-      "hits": 52,
-      "rate": 0.03184
-    },
-    "Animation & Modeling": {
-      "n": 45,
-      "hits": 2,
-      "rate": 0.04244
-    },
-    "Audio Production": {
-      "n": 28,
-      "hits": 0,
-      "rate": 0.00692
+    "Utilities": {
+      "n": 176,
+      "hits": 3,
+      "rate": 0.01766
     },
     "Video Production": {
-      "n": 25,
+      "n": 24,
       "hits": 0,
-      "rate": 0.00755
+      "rate": 0.0078
     },
-    "Simulation": {
-      "n": 5072,
-      "hits": 205,
-      "rate": 0.0404
+    "Action": {
+      "n": 4139,
+      "hits": 180,
+      "rate": 0.04347
     },
-    "Software Training": {
-      "n": 7,
-      "hits": 0,
-      "rate": 0.01662
-    },
-    "Utilities": {
-      "n": 175,
-      "hits": 3,
-      "rate": 0.01776
+    "Sports": {
+      "n": 534,
+      "hits": 24,
+      "rate": 0.04474
     },
     "Racing": {
       "n": 314,
       "hits": 11,
       "rate": 0.03494
     },
+    "Massively Multiplayer": {
+      "n": 350,
+      "hits": 24,
+      "rate": 0.06774
+    },
+    "Animation & Modeling": {
+      "n": 45,
+      "hits": 2,
+      "rate": 0.04245
+    },
     "Design & Illustration": {
       "n": 61,
       "hits": 1,
       "rate": 0.01811
     },
+    "Game Development": {
+      "n": 30,
+      "hits": 1,
+      "rate": 0.03289
+    },
+    "Audio Production": {
+      "n": 27,
+      "hits": 0,
+      "rate": 0.00713
+    },
     "Education": {
       "n": 25,
       "hits": 0,
-      "rate": 0.00755
+      "rate": 0.00757
     },
     "Photo Editing": {
       "n": 11,
       "hits": 1,
-      "rate": 0.06575
+      "rate": 0.06577
     },
-    "Game Development": {
-      "n": 30,
-      "hits": 1,
-      "rate": 0.03288
+    "Software Training": {
+      "n": 7,
+      "hits": 0,
+      "rate": 0.01665
     },
     "Web Publishing": {
       "n": 6,
       "hits": 1,
-      "rate": 0.08923
+      "rate": 0.08926
     },
     "Accounting": {
       "n": 1,
       "hits": 0,
-      "rate": 0.0277
+      "rate": 0.02774
     }
   },
   "validation_oos": {
-    "eval_n": 4182,
-    "eval_base": 0.02869,
-    "top_decile_rate": 0.18182,
-    "top_decile_lift": 6.34,
-    "mean_prob_hit": 0.30356,
-    "mean_prob_miss": 0.02297
+    "eval_n": 4188,
+    "eval_base": 0.02865,
+    "top_decile_rate": 0.18421,
+    "top_decile_lift": 6.43,
+    "mean_prob_hit": 0.30085,
+    "mean_prob_miss": 0.02304
   },
   "feature_report": {
     "demo_ccu": {
@@ -219,24 +219,24 @@
         "n": 51,
         "hits": 45,
         "rate": 0.8824,
-        "woe": 4.44642
+        "woe": 4.44147
       },
       "low": {
-        "n": 2712,
+        "n": 2722,
         "hits": 34,
         "rate": 0.0125,
-        "woe": -1.29617
+        "woe": -1.30581
       },
       "mid": {
-        "n": 334,
+        "n": 335,
         "hits": 86,
-        "rate": 0.2575,
-        "woe": 1.63055
+        "rate": 0.2567,
+        "woe": 1.621
       },
       "none": {
-        "n": 11057,
-        "hits": 276,
-        "rate": 0.025,
+        "n": 11086,
+        "hits": 278,
+        "rate": 0.0251,
         "woe": 0.0
       }
     },
@@ -245,52 +245,52 @@
         "n": 6,
         "hits": 6,
         "rate": 1.0,
-        "woe": 4.40146
+        "woe": 4.40596
       },
       "low": {
         "n": 2,
         "hits": 2,
         "rate": 1.0,
-        "woe": 6.63534
+        "woe": 6.64582
       },
       "mid": {
         "n": 5,
         "hits": 5,
         "rate": 1.0,
-        "woe": 5.55124
+        "woe": 5.54996
       },
       "none": {
-        "n": 14141,
-        "hits": 428,
+        "n": 14181,
+        "hits": 430,
         "rate": 0.0303,
         "woe": 0.0
       }
     },
     "streamers": {
       "none": {
-        "n": 14154,
-        "hits": 441,
+        "n": 14194,
+        "hits": 443,
         "rate": 0.0312,
         "woe": 0.0
       }
     },
     "news_count": {
       "high": {
-        "n": 2621,
-        "hits": 285,
-        "rate": 0.1087,
-        "woe": 2.23023
+        "n": 2619,
+        "hits": 286,
+        "rate": 0.1092,
+        "woe": 2.2341
       },
       "low": {
-        "n": 2685,
+        "n": 2694,
         "hits": 88,
-        "rate": 0.0328,
-        "woe": 1.38757
+        "rate": 0.0327,
+        "woe": 1.38004
       },
       "none": {
-        "n": 8848,
-        "hits": 68,
-        "rate": 0.0077,
+        "n": 8881,
+        "hits": 69,
+        "rate": 0.0078,
         "woe": 0.0
       }
     },
@@ -299,24 +299,24 @@
         "n": 32,
         "hits": 5,
         "rate": 0.1562,
-        "woe": -0.0256
+        "woe": -0.02558
       },
       "low": {
         "n": 60,
         "hits": 13,
         "rate": 0.2167,
-        "woe": 0.24778
+        "woe": 0.24868
       },
       "mid": {
         "n": 24,
         "hits": 4,
         "rate": 0.1667,
-        "woe": -0.79337
+        "woe": -0.78948
       },
       "none": {
-        "n": 14038,
-        "hits": 419,
-        "rate": 0.0298,
+        "n": 14078,
+        "hits": 421,
+        "rate": 0.0299,
         "woe": 0.0
       }
     },
@@ -325,24 +325,24 @@
         "n": 28,
         "hits": 26,
         "rate": 0.9286,
-        "woe": 4.23386
+        "woe": 4.22386
       },
       "low": {
         "n": 82,
         "hits": 29,
         "rate": 0.3537,
-        "woe": 2.17254
+        "woe": 2.16754
       },
       "mid": {
         "n": 56,
         "hits": 29,
         "rate": 0.5179,
-        "woe": 2.11653
+        "woe": 2.11349
       },
       "none": {
-        "n": 13988,
-        "hits": 357,
-        "rate": 0.0255,
+        "n": 14028,
+        "hits": 359,
+        "rate": 0.0256,
         "woe": 0.0
       }
     },
@@ -351,23 +351,23 @@
         "n": 1,
         "hits": 0,
         "rate": 0.0,
-        "woe": -1.39391
+        "woe": -1.39204
       },
       "low": {
         "n": 9,
         "hits": 3,
         "rate": 0.3333,
-        "woe": -0.97334
+        "woe": -0.96699
       },
       "mid": {
         "n": 3,
         "hits": 3,
         "rate": 1.0,
-        "woe": 0.80932
+        "woe": 0.81174
       },
       "none": {
-        "n": 14141,
-        "hits": 435,
+        "n": 14181,
+        "hits": 437,
         "rate": 0.0308,
         "woe": 0.0
       }
@@ -377,57 +377,57 @@
         "n": 46,
         "hits": 23,
         "rate": 0.5,
-        "woe": 0.64118
+        "woe": 0.62898
       },
       "low": {
-        "n": 5206,
+        "n": 5233,
         "hits": 194,
-        "rate": 0.0373,
-        "woe": -0.24594
+        "rate": 0.0371,
+        "woe": -0.25541
       },
       "mid": {
-        "n": 146,
+        "n": 147,
         "hits": 53,
-        "rate": 0.363,
-        "woe": 0.68581
+        "rate": 0.3605,
+        "woe": 0.67339
       },
       "none": {
-        "n": 8756,
-        "hits": 171,
-        "rate": 0.0195,
+        "n": 8768,
+        "hits": 173,
+        "rate": 0.0197,
         "woe": 0.0
       }
     },
     "dev_best_reviews": {
       "high": {
-        "n": 790,
+        "n": 792,
         "hits": 157,
-        "rate": 0.1987,
-        "woe": 1.65083
+        "rate": 0.1982,
+        "woe": 1.64837
       },
       "low": {
-        "n": 3344,
+        "n": 3348,
         "hits": 84,
         "rate": 0.0251,
-        "woe": 0.36742
+        "woe": 0.36508
       },
       "none": {
-        "n": 10020,
-        "hits": 200,
-        "rate": 0.02,
+        "n": 10054,
+        "hits": 202,
+        "rate": 0.0201,
         "woe": 0.0
       }
     },
     "is_free": {
       "free": {
-        "n": 3650,
-        "hits": 54,
-        "rate": 0.0148,
-        "woe": 0.08119
+        "n": 3663,
+        "hits": 55,
+        "rate": 0.015,
+        "woe": 0.09246
       },
       "paid": {
-        "n": 10504,
-        "hits": 387,
+        "n": 10531,
+        "hits": 388,
         "rate": 0.0368,
         "woe": 0.0
       }
@@ -437,13 +437,13 @@
         "n": 69,
         "hits": 0,
         "rate": 0.0,
-        "woe": -1.27868
+        "woe": -1.27453
       },
       "hot": {
-        "n": 2787,
-        "hits": 178,
-        "rate": 0.0639,
-        "woe": 1.19166
+        "n": 2795,
+        "hits": 179,
+        "rate": 0.064,
+        "woe": 1.20605
       },
       "na": {
         "n": 101,
@@ -452,74 +452,74 @@
         "woe": 0.0
       },
       "warm": {
-        "n": 11197,
-        "hits": 262,
+        "n": 11229,
+        "hits": 263,
         "rate": 0.0234,
-        "woe": 0.23034
+        "woe": 0.24318
       }
     }
   },
   "kind": "lr",
-  "intercept": -5.553014,
+  "intercept": -5.553895,
   "l2": 0.1,
   "cv": [
     {
       "l2": 0.03,
-      "logloss": 0.090059
+      "logloss": 0.090356
     },
     {
       "l2": 0.1,
-      "logloss": 0.090051
+      "logloss": 0.090348
     },
     {
       "l2": 0.3,
-      "logloss": 0.090075
+      "logloss": 0.090372
     },
     {
       "l2": 1.0,
-      "logloss": 0.090262
+      "logloss": 0.090558
     },
     {
       "l2": 3.0,
-      "logloss": 0.090874
+      "logloss": 0.091168
     },
     {
       "l2": 10.0,
-      "logloss": 0.092803
+      "logloss": 0.093091
     },
     {
       "l2": 30.0,
-      "logloss": 0.097039
+      "logloss": 0.097308
     },
     {
       "l2": 100.0,
-      "logloss": 0.10627
+      "logloss": 0.106502
     }
   ],
   "l2_at_edge": false,
   "shadow_compare": {
     "split": {
-      "train_n": 9972,
-      "test_n": 4182
+      "train_n": 10006,
+      "test_n": 4188
     },
     "models": {
       "nb": {
         "metrics": {
-          "n": 4182,
+          "n": 4188,
           "hits": 120,
-          "base_rate": 0.02869,
-          "top_decile_lift": 6.5,
-          "brier": 0.026354,
+          "base_rate": 0.02865,
+          "top_decile_lift": 6.6,
+          "brier": 0.026443,
           "top_band": {
-            "n": 164,
-            "pred_mean": 0.7011,
-            "actual_rate": 0.3598,
-            "abs_gap": 0.3413
+            "n": 166,
+            "pred_mean": 0.6964,
+            "actual_rate": 0.3554,
+            "abs_gap": 0.3409
           },
           "top_decile_ref": {
             "n": 418,
-            "pred_mean": 0.3634,
-            "actual_rate": 0.1866
+            "pred_mean": 0.3636,
+            "actual_rate": 0.189
           }
         },
         "calibration": [
@@ -528,74 +528,74 @@
               0.0,
               0.02
             ],
-            "n": 3082,
-            "pred_mean": 0.0045,
-            "actual_rate": 0.0065
+            "n": 3077,
+            "pred_mean": 0.0046,
+            "actual_rate": 0.0068
           },
           {
             "range": [
               0.02,
               0.05
             ],
-            "n": 622,
-            "pred_mean": 0.0335,
-            "actual_rate": 0.0273
+            "n": 615,
+            "pred_mean": 0.0329,
+            "actual_rate": 0.0244
           },
           {
             "range": [
               0.05,
               0.1
             ],
-            "n": 187,
-            "pred_mean": 0.0836,
-            "actual_rate": 0.0588
+            "n": 198,
+            "pred_mean": 0.0813,
+            "actual_rate": 0.0606
           },
           {
             "range": [
               0.1,
               0.2
             ],
-            "n": 65,
-            "pred_mean": 0.1411,
-            "actual_rate": 0.0615
+            "n": 73,
+            "pred_mean": 0.1404,
+            "actual_rate": 0.0548
           },
           {
             "range": [
               0.2,
               0.4
             ],
-            "n": 62,
-            "pred_mean": 0.2614,
-            "actual_rate": 0.1452
+            "n": 59,
+            "pred_mean": 0.261,
+            "actual_rate": 0.1525
           },
           {
             "range": [
               0.4,
               1.0
             ],
-            "n": 164,
-            "pred_mean": 0.7011,
-            "actual_rate": 0.3598
+            "n": 166,
+            "pred_mean": 0.6964,
+            "actual_rate": 0.3554
           }
         ]
       },
       "lr": {
         "metrics": {
-          "n": 4182,
+          "n": 4188,
           "hits": 120,
-          "base_rate": 0.02869,
-          "top_decile_lift": 6.34,
-          "brier": 0.020927,
+          "base_rate": 0.02865,
+          "top_decile_lift": 6.43,
+          "brier": 0.021036,
           "top_band": {
             "n": 57,
-            "pred_mean": 0.7153,
+            "pred_mean": 0.713,
             "actual_rate": 0.614,
-            "abs_gap": 0.1013
+            "abs_gap": 0.099
           },
           "top_decile_ref": {
             "n": 418,
-            "pred_mean": 0.2037,
-            "actual_rate": 0.1818
+            "pred_mean": 0.2032,
+            "actual_rate": 0.1842
           }
         },
         "calibration": [
@@ -604,8 +604,8 @@
               0.0,
               0.02
             ],
-            "n": 3014,
-            "pred_mean": 0.0068,
+            "n": 3007,
+            "pred_mean": 0.0069,
             "actual_rate": 0.0053
           },
           {
@@ -613,36 +613,36 @@
               0.02,
               0.05
             ],
-            "n": 695,
-            "pred_mean": 0.0305,
-            "actual_rate": 0.036
+            "n": 761,
+            "pred_mean": 0.0318,
+            "actual_rate": 0.0355
           },
           {
             "range": [
               0.05,
               0.1
             ],
-            "n": 222,
-            "pred_mean": 0.0615,
-            "actual_rate": 0.0541
+            "n": 163,
+            "pred_mean": 0.0642,
+            "actual_rate": 0.0613
           },
           {
             "range": [
               0.1,
               0.2
             ],
-            "n": 141,
-            "pred_mean": 0.1319,
-            "actual_rate": 0.1206
+            "n": 145,
+            "pred_mean": 0.1284,
+            "actual_rate": 0.1172
           },
           {
             "range": [
               0.2,
               0.4
             ],
-            "n": 53,
-            "pred_mean": 0.2822,
-            "actual_rate": 0.283
+            "n": 55,
+            "pred_mean": 0.2787,
+            "actual_rate": 0.2727
           },
           {
             "range": [
@@ -650,7 +650,7 @@
               1.0
             ],
             "n": 57,
-            "pred_mean": 0.7153,
+            "pred_mean": 0.713,
             "actual_rate": 0.614
           }
         ],
@@ -658,35 +658,35 @@
         "cv": [
           {
             "l2": 0.03,
-            "logloss": 0.09178
+            "logloss": 0.092245
           },
           {
             "l2": 0.1,
-            "logloss": 0.091621
+            "logloss": 0.092086
           },
           {
             "l2": 0.3,
-            "logloss": 0.091537
+            "logloss": 0.092002
           },
           {
             "l2": 1.0,
-            "logloss": 0.091727
+            "logloss": 0.092192
           },
           {
             "l2": 3.0,
-            "logloss": 0.092619
+            "logloss": 0.09308
           },
           {
             "l2": 10.0,
-            "logloss": 0.095547
+            "logloss": 0.095992
           },
           {
             "l2": 30.0,
-            "logloss": 0.101426
+            "logloss": 0.101834
           },
           {
             "l2": 100.0,
-            "logloss": 0.112768
+            "logloss": 0.113122
           }
         ]
       }
