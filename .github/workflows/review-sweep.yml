@@ -8,12 +8,16 @@ on:
         default: "50000"
         required: false
       rate:
-        description: "毎秒リクエスト数（ストアフロントは控えめに。詰まるなら下げる）"
-        default: "8"
+        description: "毎秒リクエスト数（上限は非公表。429 が多いなら下げる）"
+        default: "4"
         required: false
       force:
         description: "true でクールダウン無視・必ず実行（手動テストは false にするとガードを確認できる）"
         default: "true"
+        required: false
+      dry_run:
+        description: "true でお試し（最大30件を調べて表示するだけ。データベースには書かない）"
+        default: "false"
         required: false
   # GitHubの無料スケジュールは遅延・取りこぼしが多い。1日に複数回（6時間ごと・
   # 混雑する :00 を外す）起動を試み、Python側のガード（直近20h以内に成功して
@@ -30,10 +34,11 @@ jobs:
       - name: Focused review snapshot sweep
         env:
           DATABASE_URL: ${{ secrets.DATABASE_URL }}
-          # STEAM_API_KEY は不要（store の appreviews はキーなし・別系統）。
+          # STEAM_API_KEY は不要（GetAppReviews はキーなしで使える・CCUのキー枠を使わない）。
           REVIEW_CAP: ${{ github.event.inputs.cap || '50000' }}
-          REVIEW_RATE: ${{ github.event.inputs.rate || '8' }}
+          REVIEW_RATE: ${{ github.event.inputs.rate || '4' }}
           FORCE: ${{ github.event.inputs.force || '' }}
+          DRY_RUN: ${{ github.event.inputs.dry_run || '' }}
           PYTHONUNBUFFERED: "1"
         run: |
           pip install psycopg2-binary --quiet
