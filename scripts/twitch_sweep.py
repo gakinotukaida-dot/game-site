@@ -17,6 +17,7 @@ twitch_sweep ── Twitch視聴の時系列を保存する収集（書き込み
 import os
 import json
 import time
+import urllib.error
 import urllib.parse
 import urllib.request
 
@@ -116,8 +117,24 @@ def _get(url, token):
 def get_token():
     data = urllib.parse.urlencode({"client_id": CLIENT_ID, "client_secret": CLIENT_SECRET,
                                    "grant_type": "client_credentials"}).encode()
-    with urllib.request.urlopen("https://id.twitch.tv/oauth2/token", data=data, timeout=30) as r:
-        return json.load(r)["access_token"]
+    for attempt in range(3):
+        try:
+            with urllib.request.urlopen("https://id.twitch.tv/oauth2/token", data=data, timeout=30) as r:
+                return json.load(r)["access_token"]
+        except urllib.error.HTTPError as exc:
+            if exc.code != 429 and not 500 <= exc.code < 600:
+                raise
+            if attempt == 2:
+                raise
+            wait = (5, 15)[attempt]
+            print(f"{type(exc).__name__} HTTP={exc.code} wait={wait}")
+            time.sleep(wait)
+        except (urllib.error.URLError, TimeoutError, ConnectionError) as exc:
+            if attempt == 2:
+                raise
+            wait = (5, 15)[attempt]
+            print(f"{type(exc).__name__} HTTP=None wait={wait}")
+            time.sleep(wait)
 
 
 def main():
