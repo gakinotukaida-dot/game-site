@@ -5,6 +5,7 @@ import threading
 import urllib.parse
 import urllib.request
 import urllib.error
+from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 
 import psycopg2
@@ -36,6 +37,7 @@ FORCE = (os.environ.get("FORCE") or "").strip().lower() in ("1", "true", "yes") 
 
 _lock = threading.Lock()
 _next = [0.0]
+_why = {}
 _interval = 1.0 / RATE_PER_SEC
 
 
@@ -55,13 +57,17 @@ def fetch_ccu(appid):
         try:
             with urllib.request.urlopen(url, timeout=30) as r:
                 pc = json.load(r).get("response", {}).get("player_count")
+            if not isinstance(pc, int):
+                _why[appid] = "人数なし"
             return appid, (pc if isinstance(pc, int) else None)
         except urllib.error.HTTPError as e:
+            _why[appid] = f"HTTP {e.code}"
             if e.code == 429:
                 time.sleep(min(int(e.headers.get("Retry-After", "60") or "60"), 120))
                 continue
             return appid, None
-        except Exception:
+        except Exception as e:
+            _why[appid] = type(e).__name__
             time.sleep(2)
     return appid, None
 
@@ -198,6 +204,12 @@ def main():
     dormant_set = set(dormant)
     revived = sum(1 for (a, _pc) in above if a in dormant_set)
     print(f"取得成功: {len(checked)} 件 / 保存(同接{FLOOR}以上): {len(above)} 件 / 休眠から復帰: {revived} 件")
+    failed = {a for a, pc in results if pc is None}
+    for label, group in (("active", active), ("dormant再観測", dormant)):
+        reasons = Counter(_why.get(a, "不明") for a in group if a in failed)
+        detail = " / ".join(f"{reason} {n}" for reason, n in reasons.most_common()) or "なし"
+        print(f"取得できず（{label}）: {sum(reasons.values())} 件（{detail}）")
+    print(f"取得できず（active の先頭 10000 件のうち）: {sum(a in failed for a in active[:10000])} 件")
     demoted = write_results(checked, above)
     print(f"dormant へ格下げ: {demoted} 件")
     mark_success()
