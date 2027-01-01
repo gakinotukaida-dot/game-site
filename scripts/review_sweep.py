@@ -429,8 +429,12 @@ def run_sweep(targets, t0):
             streak += 1
             no_ok = not got and (streak >= FAIL_FAST or time.monotonic() - t0 > NO_OK_MINUTES * 60)
             if why is None and _remaining() > 0 and (no_ok or streak >= FAIL_STREAK):
-                why = f"{streak} 件続けて取得に失敗したため打ち切りました（取得口の変更・停止の可能性）"
-                _deadline[0] = time.monotonic()   # 残りのワーカーも新しい観測を始めずに終わる
+                if fetch_summary(730)[1] is not None:
+                    print(f"[確認] {streak} 件続けて取得に失敗しましたが、CS2 は取れたので続けます。")
+                    got, streak = got + 1, 0
+                elif _remaining() > 0:
+                    why = f"{streak} 件続けて取得に失敗したため打ち切りました（取得口の変更・停止の可能性）"
+                    _deadline[0] = time.monotonic()   # 残りのワーカーも新しい観測を始めずに終わる
         else:
             got, streak = got + 1, 0
             tp, tn, tr, rs, _guess = summ
