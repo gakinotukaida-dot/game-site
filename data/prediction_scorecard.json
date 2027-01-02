@@ -2,7 +2,7 @@
   "view": "prediction_scorecard",
   "schema": "prediction_scorecard_v1",
   "note": "羽根予想の答え合わせ（as-of・リーク無し）。holdout=過去を70/30分割しtrainだけで学習しtestを採点（honestなバックテスト）。live=発売前に記録した予測→発売後の結果（最も硬い真のout-of-sample・日々増える）。calibration は「◯%と予測した群が実際に何%跳ねたか」＝予測と実測が近いほど信頼できる。",
-  "generated_at": "2027-01-01T14:14:24.828036+00:00",
+  "generated_at": "2027-01-02T12:50:30.936118+00:00",
   "params": {
     "lookback_days": 180,
     "outcome_days": 14,
@@ -18,20 +18,20 @@
     ]
   },
   "holdout": {
-    "n_pairs": 14482,
-    "train_n": 10183,
-    "test_n": 4299,
+    "n_pairs": 14477,
+    "train_n": 10181,
+    "test_n": 4296,
     "ready": true,
     "metrics": {
-      "n": 4299,
+      "n": 4296,
       "hits": 121,
-      "base_rate": 0.02815,
+      "base_rate": 0.02817,
       "top_decile_n": 429,
       "top_decile_rate": 0.17716,
       "top_decile_lift": 6.29,
-      "brier": 0.02057,
-      "high_conf_n": 274,
-      "high_conf_rate": 0.24818
+      "brier": 0.0206,
+      "high_conf_n": 276,
+      "high_conf_rate": 0.24638
     },
     "calibration": [
       {
@@ -39,7 +39,7 @@
           0.0,
           0.02
         ],
-        "n": 3346,
+        "n": 3342,
         "pred_mean": 0.0078,
         "actual_rate": 0.0057
       },
@@ -48,27 +48,27 @@
           0.02,
           0.05
         ],
-        "n": 511,
+        "n": 508,
         "pred_mean": 0.0373,
-        "actual_rate": 0.0509
+        "actual_rate": 0.0512
       },
       {
         "range": [
           0.05,
           0.1
         ],
-        "n": 179,
-        "pred_mean": 0.0611,
-        "actual_rate": 0.0503
+        "n": 181,
+        "pred_mean": 0.0609,
+        "actual_rate": 0.0497
       },
       {
         "range": [
           0.1,
           0.2
         ],
-        "n": 149,
-        "pred_mean": 0.1317,
-        "actual_rate": 0.1074
+        "n": 151,
+        "pred_mean": 0.1312,
+        "actual_rate": 0.106
       },
       {
         "range": [
@@ -76,7 +76,7 @@
           0.4
         ],
         "n": 54,
-        "pred_mean": 0.2787,
+        "pred_mean": 0.2783,
         "actual_rate": 0.2593
       },
       {
@@ -85,7 +85,7 @@
           1.0
         ],
         "n": 60,
-        "pred_mean": 0.7099,
+        "pred_mean": 0.7095,
         "actual_rate": 0.6167
       }
     ],
@@ -163,14 +163,6 @@
         "launch_peak": 12531
       },
       {
-        "appid": 3384600,
-        "name": "Professor Layton and the New World of Steam",
-        "release": "2026-12-09",
-        "pred": 0.966,
-        "hit": true,
-        "launch_peak": 1985
-      },
-      {
         "appid": 3010850,
         "name": "Gears of War: E-Day",
         "release": "2026-10-06",
@@ -179,10 +171,18 @@
         "launch_peak": 28695
       },
       {
+        "appid": 3384600,
+        "name": "Professor Layton and the New World of Steam",
+        "release": "2026-12-09",
+        "pred": 0.966,
+        "hit": true,
+        "launch_peak": 1985
+      },
+      {
         "appid": 3808690,
         "name": "Pathogenic",
         "release": "2026-07-16",
-        "pred": 0.9556,
+        "pred": 0.9555,
         "hit": true,
         "launch_peak": 5893
       },
@@ -190,15 +190,15 @@
         "appid": 5588000,
         "name": "AFK Throne",
         "release": "2026-12-30",
-        "pred": 0.9549,
+        "pred": 0.9547,
         "hit": true,
-        "launch_peak": 18798
+        "launch_peak": 23680
       },
       {
         "appid": 3883570,
         "name": "Invokyr",
         "release": "2026-10-08",
-        "pred": 0.9534,
+        "pred": 0.9529,
         "hit": true,
         "launch_peak": 10009
       },
@@ -206,7 +206,7 @@
         "appid": 5527800,
         "name": "No Asteroids",
         "release": "2026-11-24",
-        "pred": 0.9406,
+        "pred": 0.9409,
         "hit": true,
         "launch_peak": 18449
       }
@@ -215,33 +215,33 @@
   "live": {
     "counts": {
       "pending": {
-        "n": 2036,
+        "n": 2025,
         "hits": 0
       },
       "settling": {
-        "n": 352,
+        "n": 395,
         "hits": 0
       },
       "resolved": {
-        "n": 8297,
+        "n": 8302,
         "hits": 295
       },
       "unobserved": {
-        "n": 4549,
+        "n": 4556,
         "hits": 0
       }
     },
-    "pending": 2036,
-    "settling": 352,
-    "resolved": 8297,
+    "pending": 2025,
+    "settling": 395,
+    "resolved": 8302,
     "metrics": {
-      "n": 8297,
+      "n": 8302,
       "hits": 295,
-      "base_rate": 0.03556,
-      "top_decile_n": 829,
-      "top_decile_rate": 0.22316,
-      "top_decile_lift": 6.28,
-      "brier": 0.02691,
+      "base_rate": 0.03553,
+      "top_decile_n": 830,
+      "top_decile_rate": 0.22289,
+      "top_decile_lift": 6.27,
+      "brier": 0.02689,
       "high_conf_n": 502,
       "high_conf_rate": 0.32072
     },
@@ -251,7 +251,7 @@
           0.0,
           0.02
         ],
-        "n": 6486,
+        "n": 6491,
         "pred_mean": 0.0053,
         "actual_rate": 0.0117
       },
@@ -531,19 +531,19 @@
         "model": "lr_name",
         "since": "2026-10-02T14:00:30+00:00",
         "counts": {
-          "unobserved": 2648,
-          "resolved": 3954,
-          "settling": 225,
-          "pending": 318
+          "unobserved": 2654,
+          "resolved": 3959,
+          "settling": 229,
+          "pending": 301
         },
         "metrics": {
-          "n": 3954,
+          "n": 3959,
           "hits": 111,
-          "base_rate": 0.02807,
+          "base_rate": 0.02804,
           "top_decile_n": 395,
           "top_decile_rate": 0.16203,
-          "top_decile_lift": 5.77,
-          "brier": 0.02186,
+          "top_decile_lift": 5.78,
+          "brier": 0.02183,
           "high_conf_n": 184,
           "high_conf_rate": 0.29348
         },
@@ -564,7 +564,7 @@
               0.0,
               0.02
             ],
-            "n": 3230,
+            "n": 3235,
             "pred_mean": 0.0061,
             "actual_rate": 0.0124
           },
@@ -619,9 +619,10 @@
         "model": "lr_mixed",
         "since": "2026-12-22T13:47:05+00:00",
         "counts": {
-          "settling": 48,
+          "unobserved": 1,
           "resolved": 1,
-          "pending": 11
+          "settling": 48,
+          "pending": 10
         },
         "metrics": {
           "n": 1,
@@ -703,10 +704,10 @@
         "model": "lr_appid",
         "since": "2026-12-24T00:00:00+00:00",
         "counts": {
-          "pending": 1489,
+          "pending": 1496,
           "resolved": 8,
           "unobserved": 11,
-          "settling": 75
+          "settling": 114
         },
         "metrics": {
           "n": 8,
